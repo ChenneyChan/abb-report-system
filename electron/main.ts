@@ -1,10 +1,15 @@
-import { app, BrowserWindow } from 'electron'
+import { app, BrowserWindow, ipcMain } from 'electron'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
 createRequire(import.meta.url)
 import remote  from "@electron/remote/main"
+import dataToXlsx from './services/xlsx'
+import { loadConfig, writeConfig } from './config-manager'
+import { IpcMainEvent } from 'electron/main'
+import { exportFatalRecords, printSound, printWorkflow } from './services/printer'
+import { ConfigDef, FaltalRecord, ReportEventData, ReportEventResult, SoundReport } from '../types'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -29,6 +34,71 @@ process.env.VITE_PUBLIC = VITE_DEV_SERVER_URL ? path.join(process.env.APP_ROOT, 
 let win: BrowserWindow | null
 
 remote.initialize()
+
+function initIpc() {
+  ipcMain.on('m-event', (e, data) => {
+    console.log('Process m-event', data)
+    if (data === 'min') {
+      if (!this.mainWindow.isMinimized()) {
+        this.mainWindow.minimize()
+      }
+    } else if (data === 'max') {
+      if (!this.mainWindow.isMaximized()) {
+        this.mainWindow.maximize()
+      } else {
+        this.mainWindow.unmaximize()
+      }
+    } else if (data === 'close') {
+      this.mainWindow.close()
+    }
+  })
+
+  ipcMain.on('m-event-report', (e, data: ReportEventData) => {
+    console.log(data)
+    console.log('before dataToXlsx')
+    const success = dataToXlsx(data.template, data.values, data.outfile)
+    e.returnValue = { success } as ReportEventResult
+  })
+
+  ipcMain.on('m-event-load-config', (e) => {
+    console.log('m-event-load-config')
+    e.returnValue = loadConfig()
+  })
+
+  ipcMain.on('m-event-write-config', (e, config: ConfigDef) => {
+    console.log('m-event-write-config')
+    writeConfig(config)
+  })
+
+  ipcMain.on('m-event-print-workflow', async (e: IpcMainEvent, data: string) => {
+    console.log('m-event-print-workflow, data = ')
+    printWorkflow(data, (err: any, success?: boolean) => {
+      if (err) {
+        e.reply('m-event-print-workflow-reply', false)
+      } else {
+        e.reply('m-event-print-workflow-reply', success)
+      }
+    })
+  })
+
+  ipcMain.on('m-event-export-fatals', (e, data: ReportEventData) => {
+    const values = data.values as FaltalRecord[]
+    console.log('m-event-export-fatals', values.length, data.outfile)
+    const success = exportFatalRecords(values, data.outfile)
+    e.returnValue = { success } as ReportEventResult
+  })
+
+  ipcMain.on('m-event-print-sound', async (e: IpcMainEvent, data: string) => {
+    console.log('m-event-print-sound')
+    printSound(data, (error, success) => {
+      if (error) {
+        e.reply('m-event-print-sound-reply', false)
+      } else {
+        e.reply('m-event-print-sound-reply', success)
+      }
+    })
+  })
+}
 
 function createWindow() {
   win = new BrowserWindow({
@@ -55,6 +125,7 @@ function createWindow() {
     win.loadFile(path.join(RENDERER_DIST, 'index.html'))
   }
   remote.enable(win.webContents)
+  initIpc()
 }
 
 // Quit when all windows are closed, except on macOS. There, it's common
