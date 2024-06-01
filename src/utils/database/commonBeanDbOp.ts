@@ -1,0 +1,186 @@
+import { getConnectionAsync } from './index'
+import { MysqlError, OkPacket, PoolConnection } from 'mysql'
+import { BeanFieldDef } from '@renderer/types/bean'
+import { genSqlFieldMaskIgnoreKey, valueOfKey } from '@renderer/utils'
+import { getLogger } from '@renderer/utils/logger'
+
+const logger = getLogger('bean-db-op')
+
+class CommonBeanDbOp<T> {
+  tableName: string
+  constructor(table: string) {
+    this.tableName = table
+  }
+
+  /**
+   * query db records
+   * @param conditionKey custom condition like 'name = cheney and age = 10', or key field name
+   * @param keyValue if condition is key field name, this is non null as key field value, or this is null
+   */
+  public query(conditionKey: string, keyValue?: number | string): Promise<T[]> {
+    return new Promise((resolve, reject) => {
+      getConnectionAsync()
+        .then((connection: PoolConnection) => {
+          let condition = ''
+          if (keyValue == null) {
+            condition = conditionKey
+          } else {
+            if (typeof keyValue === 'string') {
+              condition = `binary ${conditionKey} = '${keyValue}'`
+            } else if (typeof keyValue === 'number') {
+              condition = `${conditionKey} = ${keyValue}`
+            } else {
+              logger.error('invalid type of condition')
+            }
+          }
+
+          logger.log(`QueryKey ${condition}`)
+          connection.query(`SELECT * FROM ${this.tableName} WHERE ${condition}`, function (error, results: T[]) {
+            connection.release()
+            if (error) {
+              reject(error)
+              return
+            }
+            logger.info(`result size ${results.length}`)
+            resolve(results)
+          })
+        })
+        .catch((err) => logger.error('fail to connect to db', err))
+    })
+  }
+
+  public getAll(start: number | null, limit: number | null): Promise<T[]> {
+    return new Promise((resolve, reject) => {
+      getConnectionAsync()
+        .then((connection: PoolConnection) => {
+          let sql = `SELECT * FROM ${this.tableName} `
+          if (start && limit) {
+            sql += ` limit ${start}, ${limit}`
+          }
+
+          connection.query(sql, function (error, results: T[]) {
+            connection.release()
+            if (error) {
+              reject(error)
+              return
+            }
+            logger.info(`result size ${results.length}`)
+            resolve(results)
+          })
+        })
+        .catch((err) => logger.error('fail to connect to db', err))
+    })
+  }
+
+  private updateInsert(beanItem, beanFieldDef: BeanFieldDef[], isNew: boolean): Promise<OkPacket> {
+    return new Promise((resolve, reject) => {
+      const keyDefs = beanFieldDef.filter((i) => i.key)
+      if (keyDefs.length != 1) {
+        logger.info(`key size error for table ${this.tableName}, keySize = ${keyDefs.length}`)
+        reject(new Error(`invalid key size ${keyDefs.length}`))
+        return
+      }
+      //   const keyDef = keyDefs[0]
+      const beanDef = beanFieldDef
+      const [fields, masks] = genSqlFieldMaskIgnoreKey(beanDef)
+
+      let sqlOption = ''
+      const sqlFieldValues = []
+      if (isNew) {
+        sqlOption = `INSERT INTO ${this.tableName} (${fields}) VALUES(${masks})`
+
+        for (let index = 0; index < beanDef.length; index++) {
+          //   if (!beanDef[index].key) {
+          sqlFieldValues.push(valueOfKey(beanItem, beanDef[index].name))
+          //   }
+        }
+      } else {
+        sqlOption = `UPDATE ${this.tableName} SET `
+
+        let keyDef = null
+        let first = true
+        for (let index = 0; index < beanDef.length; index++) {
+          if (beanDef[index].key) {
+            keyDef = beanDef[index]
+            continue
+          }
+          if (first) {
+            first = false
+          } else {
+            sqlOption += ', '
+          }
+          sqlOption += `${beanDef[index].name} = ?`
+          sqlFieldValues.push(valueOfKey(beanItem, beanDef[index].name))
+        }
+
+        sqlOption += ` WHERE ${keyDef.name} = ?`
+        sqlFieldValues.push(valueOfKey(beanItem, keyDef.name))
+      }
+      logger.info(`sql = ${sqlOption}`)
+
+      getConnectionAsync()
+        .then((connection: PoolConnection) => {
+          connection.query(sqlOption, sqlFieldValues, function (err, result: OkPacket) {
+            connection.release()
+            if (err) {
+              reject(err)
+              return
+            }
+            resolve(result)
+          })
+        })
+        .catch((e) => {
+          logger.error('fail to connect to db', e)
+        })
+    })
+  }
+
+  /**
+   * remove by conditionKey
+   * @param conditionKey custom conditionKey like 'name = cheney and age = 10', or key field name
+   * @param keyValue if conditionKey is key field name, this is non null as key field value, or this is null
+   */
+  public remove(conditionKey: string, keyValue?: number | string): Promise<OkPacket> {
+    return new Promise((resolve, reject) => {
+      getConnectionAsync()
+        .then((connection: PoolConnection) => {
+          connection.query(
+            `DELETE FROM ${this.tableName} WHERE ${
+              keyValue == null ? conditionKey : '' + conditionKey + ' = ' + keyValue
+            }`,
+            (error: MysqlError | null, result: OkPacket) => {
+              connection.release()
+              if (error) {
+                reject(error)
+                return
+              }
+              resolve(result)
+            }
+          )
+        })
+        .catch((e) => logger.error('fail to connect to db', e))
+    })
+  }
+
+  /**
+   * update specified value
+   * @param beanItem
+   * @param beanFieldDef
+   */
+  public update(beanItem, beanFieldDef: BeanFieldDef[]): Promise<OkPacket> {
+    const beanFieldDefFiltered = beanFieldDef.filter((v) => v.db_ignore == null || !v.db_ignore)
+    return this.updateInsert(beanItem, beanFieldDefFiltered, false)
+  }
+
+  /**
+   * insert with specified value
+   * @param beanItem
+   * @param beanFieldDef
+   */
+  public insert(beanItem, beanFieldDef: BeanFieldDef[]): Promise<OkPacket> {
+    const beanFieldDefFiltered = beanFieldDef.filter((v) => v.db_ignore == null || !v.db_ignore)
+    return this.updateInsert(beanItem, beanFieldDefFiltered, true)
+  }
+}
+
+export default CommonBeanDbOp

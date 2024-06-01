@@ -2,8 +2,15 @@ import { defineConfig } from 'vite'
 import path from 'node:path'
 import electron from 'vite-plugin-electron/simple'
 import vue from '@vitejs/plugin-vue'
-
+import { join } from 'path'
 // https://vitejs.dev/config/
+
+// I'm so lazy using other package, so make here :((
+  function resolve(dir: string): string {
+    return join(__dirname, './', dir)
+  }
+  
+const root = resolve('src/')
 export default defineConfig({
   plugins: [
     vue(),
@@ -26,4 +33,9 @@ export default defineConfig({
         : {},
     }),
   ],
+  resolve: {
+    alias: {
+      '@renderer': root,
+    },
+  },
 })
