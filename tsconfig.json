@@ -23,6 +23,7 @@
     "paths": {
       "@renderer/*": ["./src/*"],
     },
+    "types": ["element-plus/global"]
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue", "electron", "types/**/*.ts"],
   "references": [{ "path": "./tsconfig.node.json" }]
