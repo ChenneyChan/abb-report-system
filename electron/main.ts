@@ -39,17 +39,17 @@ function initIpc() {
   ipcMain.on('m-event', (e, data) => {
     console.log('Process m-event', data)
     if (data === 'min') {
-      if (!this.mainWindow.isMinimized()) {
-        this.mainWindow.minimize()
+      if (!win.isMinimized()) {
+        win.minimize()
       }
     } else if (data === 'max') {
-      if (!this.mainWindow.isMaximized()) {
-        this.mainWindow.maximize()
+      if (!win.isMaximized()) {
+        win.maximize()
       } else {
-        this.mainWindow.unmaximize()
+        win.unmaximize()
       }
     } else if (data === 'close') {
-      this.mainWindow.close()
+      win.close()
     }
   })
 
@@ -102,6 +102,14 @@ function initIpc() {
 
 function createWindow() {
   win = new BrowserWindow({
+    height: 800,
+    useContentSize: true,
+    width: 1700,
+    minWidth: 800,
+    minHeight: 600,
+    show: true,
+    frame: true,
+    titleBarStyle: 'hidden',
     icon: path.join(process.env.VITE_PUBLIC, 'electron-vite.svg'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.mjs'),
@@ -126,6 +134,12 @@ function createWindow() {
   }
   remote.enable(win.webContents)
   initIpc()
+
+  // open dev tools
+  win.webContents.openDevTools({
+    mode: 'right',
+    activate: true
+  })
 }
 
 // Quit when all windows are closed, except on macOS. There, it's common

@@ -25,7 +25,6 @@
             v-model="dateFilter"
             type="date"
             placeholder="过滤日期"
-            clearable="true"
             format="YYYY/MM/DD"
             value-format="YYYY-MM-DD"
             style="margin-right: 5px"
