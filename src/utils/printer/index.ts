@@ -8,7 +8,7 @@ import { PartialDischarge } from '../bean/partial-discharge'
 import { Pressure } from '../bean/pressure'
 import { VoltageRatio } from '../bean/voltage-ratio'
 import { getLogger } from '../logger'
-import { FaltalRecord, ReportEventData, SoundReport, TestingReports } from '../../../../types'
+import { FaltalRecord, ReportEventData, SoundReport, TestingReports } from '../../../types'
 import { assignValueToReports } from '@renderer/utils/dataProcessor'
 
 const logger = getLogger('config')

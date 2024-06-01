@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
-const require = createRequire(import.meta.url)
+createRequire(import.meta.url)
 import remote  from "@electron/remote/main"
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))

@@ -2,7 +2,7 @@ import { WorkflowDef } from '@renderer/types'
 import { Insulation, InsulationDef } from './bean/insulation'
 import { Pressure, PressureDef } from './bean/pressure'
 import { getLogger } from './logger'
-import { TestingReports } from '../../../types'
+import { TestingReports } from '../../types'
 import { DCResistanceDef } from '@renderer/utils/bean/d-c-resistance'
 import { VoltageRatioDef } from '@renderer/utils/bean/voltage-ratio'
 import { LoadDef } from '@renderer/utils/bean/load'
@@ -522,7 +522,7 @@ function assignNoLoad(noLoad: NoLoadDef, workflow: WorkflowDef) {
     noLoad.dlyd = isNaN(dlyd) ? '' : floatFormat(dlyd, 2)
   })
 }
-function assignInsulation(insulation: InsulationDef, dcResistance: DCResistanceDef, workflow: WorkflowDef) {
+function assignInsulation(insulation: InsulationDef, dcResistance: DCResistanceDef, _workflow: WorkflowDef) {
   if (insulation == null) {
     return
   }
@@ -555,7 +555,7 @@ function assignInsulation(insulation: InsulationDef, dcResistance: DCResistanceD
     insulation.jywd = dcResistance.rwd
   }
 }
-function assignInduction(induction: InductionDef, workflow: WorkflowDef) {
+function assignInduction(induction: InductionDef, _workflow: WorkflowDef) {
   if (induction == null) {
     return
   }

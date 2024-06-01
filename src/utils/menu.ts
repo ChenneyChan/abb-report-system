@@ -1,4 +1,5 @@
-const { Menu } = require('electron').remote
+const { Menu } = require("@electron/remote")
+
 
 const template = [
   {

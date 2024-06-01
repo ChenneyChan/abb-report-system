@@ -215,7 +215,7 @@
   import workflowDbOp from '../utils/database/workflow-db-op'
   import { dataFormat } from '@renderer/utils'
 
-  const {BrowserWindow, dialog} = require("@electron/remote")
+  const { dialog } = require("@electron/remote")
 
   export default defineComponent({
     name: 'MainPage',

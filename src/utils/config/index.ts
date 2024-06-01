@@ -1,4 +1,4 @@
-import { ConfigDatabaseDef, ConfigDef } from 'types'
+import { ConfigDatabaseDef, ConfigDef } from '../../../types'
 import { getLogger } from '@renderer/utils/logger'
 const ipcRenderer = require('electron').ipcRenderer
 

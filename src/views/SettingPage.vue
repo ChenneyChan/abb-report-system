@@ -32,7 +32,7 @@
   import { defineComponent, onMounted, reactive, ref } from 'vue'
   import { useRouter } from 'vue-router'
   import { configuration, writeConfig } from '@renderer/utils/config'
-  import { ConfigDatabaseDef } from 'types'
+  import { ConfigDatabaseDef } from '../../types'
   import { ElMessage } from 'element-plus'
   import BeanDetailHead from '@renderer/components/CommonlHeader.vue'
   import { getLogger } from '@renderer/utils/logger'

@@ -150,11 +150,11 @@
   import { Pressure, PressureDef, PressureFieldsDef } from '@renderer/utils/bean/pressure'
   import { Insulation, InsulationDef, InsulationFieldsDef } from '@renderer/utils/bean/insulation'
   import { getLogger } from '@renderer/utils/logger'
-  const {BrowserWindow, dialog} = require("@electron/remote")
+  const { dialog } = require("@electron/remote")
   import { ElMessage } from 'element-plus'
   import { MysqlError, OkPacket } from 'mysql'
   import { printWorkflow, printSound } from '@renderer/utils/printer'
-  import { SoundReport, TestingReports } from '../../../types'
+  import { SoundReport, TestingReports } from '../../types'
   import { assignValueToReports } from '@renderer/utils/dataProcessor'
 
   export default defineComponent({

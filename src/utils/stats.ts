@@ -6,6 +6,20 @@
 
 import Scheduler from './scheduler'
 
+interface memoryInfo {
+  jsHeapSizeLimit: number
+  totalJSHeapSize: number
+  usedJSHeapSize: number
+}
+
+interface Window {
+  performance: {
+    memory: memoryInfo
+  }
+  __lib: string
+  __static: string
+}
+
 class Stats {
   startExecute(name = '') {
     const timer = Scheduler.start()
