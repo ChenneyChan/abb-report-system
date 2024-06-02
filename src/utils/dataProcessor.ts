@@ -116,7 +116,7 @@ function getMiddleResistance(dcResistance: DCResistanceDef, workflow: WorkflowDe
   let i = 1
   for (const voltage of voltages) {
     i++
-    if (voltage.trim() == workflow.RatedVoltageHv) {
+    if (getNumber(voltage.trim()) == workflow.RatedVoltageHv) {
       const pose = i
       const values = [] as number[]
       values.push(parseFloat(dcResistance['rab' + pose]))
@@ -163,9 +163,9 @@ function assignDCResistance(dcResistance: DCResistanceDef, workflow: WorkflowDef
   processIgnoreError(() => {
     const dycz = getValueByMaterial(workflow.LVMaterial)
     const baseValue = (dycz + 75) / (dycz + parseFloat(dcResistance.rwd))
-    const ao = baseValue * parseFloat(dcResistance.rao_dup) - parseFloat(workflow.ResistanceAO)
-    const bo = baseValue * parseFloat(dcResistance.rbo_dup) - parseFloat(workflow.ResistanceBO)
-    const co = baseValue * parseFloat(dcResistance.rco_dup) - parseFloat(workflow.ResistanceCO)
+    const ao = baseValue * parseFloat(dcResistance.rao_dup) - workflow.ResistanceAO
+    const bo = baseValue * parseFloat(dcResistance.rbo_dup) - workflow.ResistanceBO
+    const co = baseValue * parseFloat(dcResistance.rco_dup) - workflow.ResistanceCO
     const obj = { ao, bo, co }
     const bbhcl1 = calculateResistanceNoBalance(obj, 'ao', 'bo', 'co')
     dcResistance.bbhcl1 = bbhcl1 != null ? floatFormat(bbhcl1, 2) : ''
@@ -178,7 +178,7 @@ function assignVoltageRatio(voltageRatio: VoltageRatioDef, workflow: WorkflowDef
   try {
     let range = 0.5
     // viewData.standardValue = '±0.5'
-    const v = parseFloat(workflow.ImpedanceS) * 0.1
+    const v = workflow.ImpedanceS * 0.1
     if (v < 0.5) {
       // viewData.standardValue = '±' + v
       range = v
@@ -231,7 +231,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
   processIgnoreError(() => {
     const resistances = getMiddleResistance(dcResistance, workflow)
     // (RAB3+RBC3+RCA3)/3*1.5*HA^2
-    const ha = parseFloat(workflow.RatedCurrentHv)
+    const ha = workflow.RatedCurrentHv
     const sumResistance = resistances[0] + resistances[1] + resistances[2]
     const value1 = (sumResistance / 3) * 1.5 * ha * ha
 
@@ -244,7 +244,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
     const value3 = (dycz + parseFloat(load.fzwd)) / (dycz + parseFloat(dcResistance.rwd))
 
     // (Rab+Rbc+Rca)/3*1.5*LA^2
-    const la = parseFloat(workflow.RatedCurrentLv)
+    const la = workflow.RatedCurrentLv
     let value4 = parseFloat(dcResistance.rab) + parseFloat(dcResistance.rbc) + parseFloat(dcResistance.rca)
     value4 = (value4 / 3) * 1.5 * la * la
 
@@ -253,17 +253,17 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
 
     if (workflow.WorkflowType === '双低压') {
       // (RAB3+RBC3+RCA3)*1.5*(1000*RL1/HV/SQRT(3))^2
-      let temp = (1000 * parseFloat(workflow.RatedPower1)) / parseFloat(workflow.RatedVoltageHv) / Math.sqrt(3)
+      let temp = (1000 * workflow.RatedPower1) /workflow.RatedVoltageHv / Math.sqrt(3)
       let value11 = (sumResistance / 3) * 1.5 * temp * temp
       let finalValue = value11 * value2 + value4 * value3
       load.fpr1 = isNaN(finalValue) ? '' : floatFormat(finalValue, 2)
 
       // (RAB3+RBC3+RCA3)*1.5*(1000*RL2/HV/SQRT(3))^2
-      temp = (1000 * parseFloat(workflow.RatedPower2)) / parseFloat(workflow.RatedVoltageHv) / Math.sqrt(3)
+      temp = (1000 * workflow.RatedPower2) / workflow.RatedVoltageHv / Math.sqrt(3)
       value11 = (sumResistance / 3) * 1.5 * temp * temp
 
       // (Rab2+Rbc2+Rca2)*1.5*LA2^2
-      const la2 = parseFloat(workflow.RatedCurrentYv)
+      const la2 = workflow.RatedCurrentYv
       value4 = parseFloat(dcResistance.rab2_dup) + parseFloat(dcResistance.rbc2_dup) + parseFloat(dcResistance.rca2_dup)
       value4 = (value4 / 3) * 1.5 * la2 * la2
       finalValue = value11 * value2 + value4 * value3
@@ -276,7 +276,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    * FPJ1=(HA/FIABC)^2*FP
    */
   processIgnoreError(() => {
-    let value = parseFloat(workflow.RatedCurrentHv) / parseFloat(load.fiabc)
+    let value = workflow.RatedCurrentHv / parseFloat(load.fiabc)
     value = value * value * parseFloat(load.fp)
     load.fpj1 = isNaN(value) ? '' : floatFormat(value, 2)
   })
@@ -291,8 +291,8 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
     }
     // (1000*RL1/HV/SQRT(3))/FIABC-1
     const temp =
-      (1000 * parseFloat(workflow.RatedPower1)) /
-      parseFloat(workflow.RatedVoltageHv) /
+      (1000 * workflow.RatedPower1) /
+      workflow.RatedVoltageHv /
       Math.sqrt(3) /
       parseFloat(load.fiabc_1)
     const value = temp * temp * parseFloat(load.fp_1)
@@ -309,8 +309,8 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
     }
     // (1000*RL2/HV/SQRT(3))/FIABC-2
     const temp =
-      (1000 * parseFloat(workflow.RatedPower2)) /
-      parseFloat(workflow.RatedVoltageHv) /
+      (1000 * workflow.RatedPower2) /
+      workflow.RatedVoltageHv /
       Math.sqrt(3) /
       parseFloat(load.fiabc_2)
     const value = temp * temp * parseFloat(load.fp_2)
@@ -358,7 +358,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    * FSYD=(FPJ2/FSBZ-1)*100
    */
   processIgnoreError(() => {
-    const value = (parseFloat(load.fpj2) / getNumber(load.fsbz) - 1) * 100
+    const value = (parseFloat(load.fpj2) / load.fsbz - 1) * 100
     load.fsyd = isNaN(value) ? '' : floatFormat(value, 2)
   })
 
@@ -369,12 +369,12 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
   processIgnoreError(() => {
     // (HA/FIABC)*FUABC/HV*100)
     const value1 =
-      (((parseFloat(workflow.RatedCurrentHv) / parseFloat(load.fiabc)) * parseFloat(load.fuabc)) /
-        parseFloat(workflow.RatedVoltageHv)) *
+      (((workflow.RatedCurrentHv / parseFloat(load.fiabc)) * parseFloat(load.fuabc)) /
+        workflow.RatedVoltageHv) *
       100
 
     // (FPJ1/10RL)^2*(K^2-1))
-    let value2 = parseFloat(load.fpj1) / 10 / parseFloat(workflow.RatedPower)
+    let value2 = parseFloat(load.fpj1) / 10 / workflow.RatedPower
     value2 = value2 * value2 * (K * K - 1)
 
     const value = Math.sqrt(value1 * value1 + value2)
@@ -401,16 +401,16 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
     }
     // ((1000*RL1/HV/SQRT(3))/FIABC-1)
     const value1 =
-      (1000 * parseFloat(workflow.RatedPower1)) /
-      parseFloat(workflow.RatedVoltageHv) /
+      (1000 * workflow.RatedPower1) /
+      workflow.RatedVoltageHv /
       Math.sqrt(3) /
       parseFloat(load.fiabc_1)
 
     // FUABC-1/HV*100
-    const value2 = (parseFloat(load.fuabc_1) / parseFloat(workflow.RatedVoltageHv)) * 100
+    const value2 = (parseFloat(load.fuabc_1) / workflow.RatedVoltageHv) * 100
 
     // (FPJ1/10RL1)
-    const value3 = parseFloat(load.fpj1) / 10 / parseFloat(workflow.RatedPower1)
+    const value3 = parseFloat(load.fpj1) / 10 / workflow.RatedPower1
 
     // (K^2-1)
     const value4 = K * K - 1
@@ -429,16 +429,16 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
     }
     // ((1000*RL2/HV/SQRT(3))/FIABC-2)
     const value1 =
-      (1000 * parseFloat(workflow.RatedPower2)) /
-      parseFloat(workflow.RatedVoltageHv) /
+      (1000 * workflow.RatedPower2) /
+      workflow.RatedVoltageHv /
       Math.sqrt(3) /
       parseFloat(load.fiabc_2)
 
     // FUABC-2/HV*100
-    const value2 = (parseFloat(load.fuabc_2) / parseFloat(workflow.RatedVoltageHv)) * 100
+    const value2 = (parseFloat(load.fuabc_2) / workflow.RatedVoltageHv) * 100
 
     // (FPJ2/10RL2)
-    const value3 = parseFloat(load.fpj2) / 10 / parseFloat(workflow.RatedPower2)
+    const value3 = parseFloat(load.fpj2) / 10 / workflow.RatedPower2
 
     // (K^2-1)
     const value4 = K * K - 1
@@ -452,7 +452,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    * DYYD=(FUK/ZKBZ-1)*100
    */
   processIgnoreError(() => {
-    const value = (parseFloat(load.fuk) / getNumber(load.zkbz) - 1) * 100
+    const value = (parseFloat(load.fuk) / load.zkbz - 1) * 100
     load.dyyd = isNaN(value) ? '' : floatFormat(value, 2)
   })
 
@@ -464,7 +464,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
     if (workflow.WorkflowType !== '双低压') {
       return
     }
-    const value = (parseFloat(load.fuk_1) / getNumber(load.zkbz) - 1) * 100
+    const value = (parseFloat(load.fuk_1) / load.zkbz - 1) * 100
     load.dyyd_1 = isNaN(value) ? '' : floatFormat(value, 2)
   })
 
@@ -476,7 +476,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
     if (workflow.WorkflowType !== '双低压') {
       return
     }
-    const value = (parseFloat(load.fuk_2) / getNumber(load.zkbz1) - 1) * 100
+    const value = (parseFloat(load.fuk_2) / load.zkbz1 - 1) * 100
     load.dyyd_2 = isNaN(value) ? '' : floatFormat(value, 2)
   })
 }
@@ -491,7 +491,7 @@ function assignNoLoad(noLoad: NoLoadDef, workflow: WorkflowDef) {
    * KPJ=LV/KUABC*KPABC
    */
   processIgnoreError(() => {
-    const kpj = (parseFloat(workflow.RatedVoltageLv) / parseFloat(noLoad.kuabc)) * parseFloat(noLoad.kpabc)
+    const kpj = (workflow.RatedVoltageLv / parseFloat(noLoad.kuabc)) * parseFloat(noLoad.kpabc)
     noLoad.kpj = isNaN(kpj) ? '' : Math.round(kpj).toString()
   })
 
@@ -500,7 +500,7 @@ function assignNoLoad(noLoad: NoLoadDef, workflow: WorkflowDef) {
    * KSYD=(KPJ/KSBZ-1)*100
    */
   processIgnoreError(() => {
-    const ksyd = (parseFloat(noLoad.kpj) / getNumber(noLoad.ksbz) - 1) * 100
+    const ksyd = (parseFloat(noLoad.kpj) / noLoad.ksbz - 1) * 100
     noLoad.ksyd = isNaN(ksyd) ? '' : floatFormat(ksyd, 2)
   })
 
@@ -509,7 +509,7 @@ function assignNoLoad(noLoad: NoLoadDef, workflow: WorkflowDef) {
    * KIO=KIABC/LA*100
    */
   processIgnoreError(() => {
-    const kio = (parseFloat(noLoad.kiabc) / parseFloat(workflow.RatedCurrentLv)) * 100
+    const kio = (parseFloat(noLoad.kiabc) / workflow.RatedCurrentLv) * 100
     noLoad.kio = isNaN(kio) ? '' : floatFormat(kio, 2)
   })
 
@@ -518,7 +518,7 @@ function assignNoLoad(noLoad: NoLoadDef, workflow: WorkflowDef) {
    * DLYD=（KIO/IOBZ-1）*100
    */
   processIgnoreError(() => {
-    const dlyd = (parseFloat(noLoad.kio) / getNumber(noLoad.iobz) - 1) * 100
+    const dlyd = (parseFloat(noLoad.kio) / noLoad.iobz - 1) * 100
     noLoad.dlyd = isNaN(dlyd) ? '' : floatFormat(dlyd, 2)
   })
 }
@@ -576,8 +576,8 @@ function assignPartialDischarge(partialDischarge: PartialDischargeDef, workflow:
     return
   }
   partialDischarge.jfbz = workflow.PartialDischarge
-  partialDischarge.jfdy1 = parseFloat(workflow.RatedVoltageHv) * 1.8 + ''
-  partialDischarge.jfdy2 = parseFloat(workflow.RatedVoltageHv) * 1.3 + ''
+  partialDischarge.jfdy1 = workflow.RatedVoltageHv * 1.8 + ''
+  partialDischarge.jfdy2 = workflow.RatedVoltageHv * 1.3 + ''
   partialDischarge.t1 = '30'
   partialDischarge.t2 = '180'
 

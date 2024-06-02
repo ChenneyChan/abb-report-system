@@ -8,8 +8,8 @@ const noLoadTableName = 'noLoadRecord'
  */
 export class NoLoadDef {
   workflow_id: string
-  iobz: string // 空载电流标准值
-  ksbz: string // 空载损耗标准值
+  iobz: number // 空载电流标准值
+  ksbz: number // 空载损耗标准值
   kuab: string //  空载试验ab相电压
   kubc: string //  空载试验bc相电压
   kuca: string //  空载试验ca相电压

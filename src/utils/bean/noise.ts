@@ -10,7 +10,7 @@ const noiseTableName = 'noiseRecord'
  */
 export class NoiseDef {
   workflow_id: string
-  zsdy: string //  噪声试验施加电压
+  zsdy: number //  噪声试验施加电压
   zsbz: string //  标准噪声值
   zsxz: string //  环境修正值
   zsd1: number //  实测噪声值点1

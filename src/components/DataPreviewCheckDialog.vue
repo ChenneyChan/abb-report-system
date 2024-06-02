@@ -229,7 +229,7 @@
         viewData = previewData.value[Index.idVoltageRatioDeviation]
         try {
           let range = 0.5
-          const v = parseFloat(workflow.ImpedanceS) * 0.1
+          const v = workflow.ImpedanceS * 0.1
           if (v < 0.5) {
             range = v
           }
@@ -292,7 +292,7 @@
         // 感应耐压
         viewData = previewData.value[Index.idGYPressure]
         try {
-          const standard = parseFloat(workflow.RatedVoltageLv) * 2
+          const standard = workflow.RatedVoltageLv * 2
           viewData.standardValue = standard
           if (reports.induction != null) {
             const value = reports.induction
@@ -315,7 +315,7 @@
             const ksbz = value.ksbz
             // KSYD判断合格依据：KSBZ有<或者<=号的，KSYD大于+0%不合格；
             // KSBZ只有数值的标准+15%，KPJ大于不合格;如果KSBZ没有值不计算不判断合格不合格
-            if (ksbz == null || ksbz.length === 0) {
+            if (ksbz == null) {
               viewData.conclusion = null
             } else if (
               ksbz.indexOf('<') >= 0 ||
@@ -325,7 +325,7 @@
             ) {
               viewData.conclusion = parseFloat(value.ksyd) <= 0
             } else {
-              viewData.conclusion = parseFloat(value.kpj) <= parseFloat(ksbz) * 1.15
+              viewData.conclusion = parseFloat(value.kpj) <= ksbz * 1.15
             }
 
             // 空载电流
@@ -336,7 +336,7 @@
             const iobz = value.iobz
             // IOBZ没有值不判断合格不合格；
             // IOBZ只有数值的标准+30%，DLYD大于不合格；IOBZ有<或者<=的，DLYD大于+0%不合格
-            if (iobz == null || iobz.length == 0) {
+            if (iobz == null) {
               viewData.conclusion = null
             } else if (
               iobz.indexOf('<') >= 0 ||
@@ -344,7 +344,7 @@
               iobz.indexOf('≦') >= 0 ||
               iobz.indexOf('≤') >= 0
             ) {
-              viewData.conclusion = parseFloat(value.dlyd) <= parseFloat(iobz) * 1.3
+              viewData.conclusion = parseFloat(value.dlyd) <= iobz * 1.3
             } else {
               viewData.conclusion = parseFloat(value.dlyd) <= 0
             }
@@ -364,7 +364,7 @@
             const fsbz = value.fsbz
             // FSYD判断合格依据：FSBZ有<或者<=号的，FSYD大于+0%不合格；
             // FSBZ只有数值的标准+15%，FSYD大于不合格;如果FSBZ没有值不计算不判断合格不合格
-            if (fsbz == null || fsbz.length == 0) {
+            if (fsbz == null) {
               viewData.conclusion = null
             } else if (
               fsbz.indexOf('<') >= 0 ||
@@ -374,7 +374,7 @@
             ) {
               viewData.conclusion = parseFloat(value.fsyd) <= 0
             } else {
-              viewData.conclusion = parseFloat(value.fpj2) <= parseFloat(fsbz) * 1.15
+              viewData.conclusion = parseFloat(value.fpj2) <= fsbz * 1.15
             }
           }
         } catch (err) {
@@ -393,7 +393,7 @@
             // 负载试验阻抗电压余度——ZKBZ为空不进行判断，ZKBZ数值小于10时则DYYD在±10%范围内判断合格，
             // ZKBZ数值大于10时则DYYD在±7.5%范围内判断合格，ZKBZ数值有小于号时则DYYD在＜0%范围内判断合格，
             // 如果ZKBZ是个区间（如6~7）的，DYYD超过这个区间不合格
-            if (zkbz == null || zkbz.length === 0) {
+            if (zkbz == null) {
               viewData.conclusion = null
             } else {
               const v = parseFloat(value.fuk)
@@ -402,11 +402,11 @@
                 const rangeFrom = parseFloat(ranges[0])
                 const rangeTo = parseFloat(ranges[1])
                 viewData.conclusion = v >= rangeFrom && v <= rangeTo
-              } else if (parseFloat(zkbz) < 10) {
-                let bz = parseFloat(zkbz)
+              } else if (zkbz < 10) {
+                let bz = zkbz
                 viewData.conclusion = v <= bz * 1.1 && v >= bz * 0.9
               } else {
-                let bz = parseFloat(zkbz)
+                let bz = zkbz
                 viewData.conclusion = v <= bz * 1.075 && v >= bz * (1 - 0.075)
               }
             }
@@ -439,11 +439,11 @@
             const totalLoss = parseFloat(valueNoLoad.kpj) + parseFloat(valueLoad.fpj2)
             viewData.fieldValue = totalLoss
             // ((KPJ+FPJ2)/ZSH-1)*100
-            const deviation = ((parseFloat(valueNoLoad.kpj) + parseFloat(valueLoad.fpj2)) / getNumber(zsh) - 1) * 100
+            const deviation = ((parseFloat(valueNoLoad.kpj) + parseFloat(valueLoad.fpj2)) / zsh - 1) * 100
             viewData.deviation = floatFormat(deviation, 2)
             // 判断合格依据：ZSH有<或者<=号的，偏差大于+0%不合格；
             // ZSH只有数值的标准+10%，偏差大于不合格;如果ZSH没有值不计算不判断合格不合格
-            if (zsh == null || zsh.length == 0) {
+            if (zsh == null) {
               viewData.conclusion = null
             } else if (
               zsh.indexOf('<') >= 0 ||
@@ -453,7 +453,7 @@
             ) {
               viewData.conclusion = deviation <= 0
             } else {
-              viewData.conclusion = totalLoss <= getNumber(zsh) * 1.1
+              viewData.conclusion = totalLoss <= zsh * 1.1
             }
           }
         } catch (err) {

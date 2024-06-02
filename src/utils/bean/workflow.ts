@@ -72,23 +72,25 @@ class Workflow extends WorkflowDef {
     console.log('isDLVSamePower ' + isDLVSamePower)
 
     if (type == '常规产品' || isDLVSamePower) {
-      this.RatedPower = parseCell(sheet, 'Q6')
-      this.RatedVoltageHv = parseCell(sheet, 'F13')
-      this.RatedVoltageLv = parseCell(sheet, 'F14')
-      this.RatedCurrentHv = parseCell(sheet, 'F15')
-      this.RatedCurrentLv = parseCell(sheet, 'F18')
+      this.RatedPower = getNumber(parseCell(sheet, 'Q6'))
+      this.RatedVoltageHv = getNumber(parseCell(sheet, 'F13'))
+      var  ratedVoltageLv = parseCell(sheet, 'F14')
+      this.RatedVoltageLv = getNumber(ratedVoltageLv)
+      this.RatedCurrentHv = getNumber(parseCell(sheet, 'F15'))
+      var  ratedCurrentLv = parseCell(sheet, 'F18')
+      this.RatedCurrentLv = getNumber(ratedCurrentLv)
       this.RatedVoltageInterval = parseCell(sheet, 'C3')
       if (isDLVSamePower) {
-        this.RatedPower = getNumber(this.RatedPower).toString()
-        const v = getNumber(this.RatedPower)
-        this.RatedPower1 = (v / 2).toString()
-        this.RatedPower2 = (v / 2).toString()
-        const ratedVoltageLvs = this.RatedVoltageLv.split('-')
-        this.RatedVoltageLv = ratedVoltageLvs[0]
-        this.RatedVoltageYv = ratedVoltageLvs.length > 1 ? ratedVoltageLvs[1] : null
-        const ratedCurrentLvs = this.RatedCurrentLv.split('-')
-        this.RatedCurrentLv = ratedCurrentLvs[0]
-        this.RatedCurrentYv = ratedCurrentLvs.length > 1 ? ratedCurrentLvs[1] : null
+        this.RatedPower = this.RatedPower
+        const v = this.RatedPower
+        this.RatedPower1 = (v / 2)
+        this.RatedPower2 = (v / 2)
+        const ratedVoltageLvs = ratedVoltageLv.split('-')
+        this.RatedVoltageLv = getNumber(ratedVoltageLvs[0])
+        this.RatedVoltageYv = ratedVoltageLvs.length > 1 ? getNumber(ratedVoltageLvs[1]) : null
+        const ratedCurrentLvs = ratedCurrentLv.split('-')
+        this.RatedCurrentLv = getNumber(ratedCurrentLvs[0])
+        this.RatedCurrentYv = ratedCurrentLvs.length > 1 ? getNumber(ratedCurrentLvs[1]) : null
         if (this.RatedVoltageInterval == '' || this.RatedVoltageInterval == null) {
           const RatedVoltageInterval = parseCell(sheet, 'A3')
           const begin = RatedVoltageInterval.indexOf('+')
@@ -103,19 +105,19 @@ class Workflow extends WorkflowDef {
       }
     } else if (type == '双低压') {
       const RatedPower = parseCell(sheet, 'Q6')
-      this.RatedPower = RatedPower.split('(')[0]
+      this.RatedPower = getNumber(RatedPower.split('(')[0])
       let begin = RatedPower.indexOf('(')
       let end = RatedPower.indexOf(')')
       const SubRatedPower = RatedPower.substring(begin + 1, end)
       const SubRatedPowers = SubRatedPower.split('+')
-      this.RatedPower1 = SubRatedPowers[0]
-      this.RatedPower2 = SubRatedPowers.length > 1 ? SubRatedPowers[1] : ''
-      this.RatedVoltageHv = parseCell(sheet, 'F13')
-      this.RatedVoltageLv = parseCell(sheet, 'F14')
-      this.RatedVoltageYv = parseCell(sheet, 'F15')
-      this.RatedCurrentHv = parseCell(sheet, 'F16')
-      this.RatedCurrentLv = parseCell(sheet, 'F17')
-      this.RatedCurrentYv = parseCell(sheet, 'F18')
+      this.RatedPower1 = getNumber(SubRatedPowers[0])
+      this.RatedPower2 = SubRatedPowers.length > 1 ? getNumber(SubRatedPowers[1]) : null
+      this.RatedVoltageHv = getNumber(parseCell(sheet, 'F13'))
+      this.RatedVoltageLv = getNumber(parseCell(sheet, 'F14'))
+      this.RatedVoltageYv = getNumber(parseCell(sheet, 'F15'))
+      this.RatedCurrentHv = getNumber(parseCell(sheet, 'F16'))
+      this.RatedCurrentLv = getNumber(parseCell(sheet, 'F17'))
+      this.RatedCurrentYv = getNumber(parseCell(sheet, 'F18'))
       const RatedVoltageInterval = parseCell(sheet, 'A3')
       begin = RatedVoltageInterval.indexOf('+')
       end = RatedVoltageInterval.indexOf('/')
@@ -126,10 +128,7 @@ class Workflow extends WorkflowDef {
     this.CAL = parseCell(sheet, 'F11')
     this.Type = parseCell(sheet, 'F5')
     this.Phase = parseCell(sheet, 'F7')
-    this.Frequency = parseCell(sheet, 'F8')
-    if (typeof this.Frequency === 'string') {
-      this.Frequency = this.Frequency.toLowerCase().replace('hz', '')
-    }
+    this.Frequency = getNumber(parseCell(sheet, 'F8'))
     this.CONNSymbol = parseCell(sheet, 'Q7')
     this.CoolingType = parseCell(sheet, 'Q8')
     this.Location = parseCell(sheet, 'Q9')
@@ -142,32 +141,33 @@ class Workflow extends WorkflowDef {
 
     this.SoundLevel = parseCell(sheet, 'H30')
     this.PartialDischarge = parseCell(sheet, 'H31')
-    this.NoLoadCurrentS = parseCell(sheet, 'H29')
-    this.NoLoadCurrentD = parseCell(sheet, 'L29')
-    this.ResistanceAO = parseCell(sheet, 'U26')
-    this.ResistanceBO = parseCell(sheet, 'U27')
-    this.ResistanceCO = parseCell(sheet, 'U28')
+    this.NoLoadCurrentS = getNumber(parseCell(sheet, 'H29'))
+    this.NoLoadCurrentD = getNumber(parseCell(sheet, 'L29'))
+    this.ResistanceAO = getNumber(parseCell(sheet, 'U26'))
+    this.ResistanceBO = getNumber(parseCell(sheet, 'U27'))
+    this.ResistanceCO = getNumber(parseCell(sheet, 'U28'))
 
     let loadLossIndex = ''
     let totalLossIndex = ''
     if (type == '常规产品' || isDLVSamePower) {
-      this.CoreTempRise = parseCell(sheet, 'H26')
-      this.HWTempRise = parseCell(sheet, 'H27')
-      this.LWTempRise = parseCell(sheet, 'H28')
-      this.ResistanceHW = !isDLVSamePower ? parseCell(sheet, 'Q22') : parseCell(sheet, 'Q22').split('-')[0]
+      this.CoreTempRise = getNumber(parseCell(sheet, 'H26'))
+      this.HWTempRise = getNumber(parseCell(sheet, 'H27'))
+      this.LWTempRise = getNumber(parseCell(sheet, 'H28'))
+      var ResistanceHW = !isDLVSamePower ? parseCell(sheet, 'Q22') : parseCell(sheet, 'Q22').split('-')[0]
+      this.ResistanceHW = getNumber(ResistanceHW) 
       if (!isDLVSamePower) {
         this.ResistanceYW = null
-        this.ResistanceLW = parseCell(sheet, 'Q24')
+        this.ResistanceLW = getNumber(parseCell(sheet, 'Q24'))
       } else {
         // 0.002065(d)-0.0006437(y)
         const v = parseCell(sheet, 'Q24').split('-')
-        this.ResistanceYW = getNumber(v[0]).toString()
-        this.ResistanceLW = v.length > 1 ? getNumber(v[1]).toString() : null
+        this.ResistanceYW = getNumber(v[0])
+        this.ResistanceLW = v.length > 1 ? getNumber(v[1]) : null
       }
-      this.NoLoadLossesS = parseCell(sheet, 'H23')
-      this.NoLoadLossesD = parseCell(sheet, 'L23')
-      this.ImpedanceS = parseCell(sheet, 'H25')
-      this.ImpedanceD = parseCell(sheet, 'L25')
+      this.NoLoadLossesS = getNumber(parseCell(sheet, 'H23'))
+      this.NoLoadLossesD = getNumber(parseCell(sheet, 'L23'))
+      this.ImpedanceD = getNumber(parseCell(sheet, 'L25'))
+      this.ImpedanceS = getNumber(parseCell(sheet, 'H25'))
       this.ImpedanceYS = !isDLVSamePower ? null : this.ImpedanceS
       this.ResistanceAO2 = !isDLVSamePower ? null : this.ResistanceAO
       this.ResistanceBO2 = !isDLVSamePower ? null : this.ResistanceBO
@@ -175,20 +175,20 @@ class Workflow extends WorkflowDef {
       loadLossIndex = '22'
       totalLossIndex = '24'
     } else if (type == '双低压') {
-      this.CoreTempRise = parseCell(sheet, 'H25')
-      this.HWTempRise = parseCell(sheet, 'H26')
-      this.LWTempRise = parseCell(sheet, 'H27')
-      this.ResistanceHW = parseCell(sheet, 'Q20')
-      this.ResistanceYW = parseCell(sheet, 'Q22')
-      this.ResistanceLW = parseCell(sheet, 'Q24')
-      this.NoLoadLossesS = parseCell(sheet, 'H21')
-      this.NoLoadLossesD = parseCell(sheet, 'L21')
-      this.ImpedanceS = parseCell(sheet, 'H23')
-      this.ImpedanceD = parseCell(sheet, 'L23')
-      this.ImpedanceYS = parseCell(sheet, 'H24')
-      this.ResistanceAO2 = parseCell(sheet, 'U29')
-      this.ResistanceBO2 = parseCell(sheet, 'U30')
-      this.ResistanceCO2 = parseCell(sheet, 'U31')
+      this.CoreTempRise = getNumber(parseCell(sheet, 'H25'))
+      this.HWTempRise = getNumber(parseCell(sheet, 'H26'))
+      this.LWTempRise = getNumber(parseCell(sheet, 'H27'))
+      this.ResistanceHW = getNumber(parseCell(sheet, 'Q20'))
+      this.ResistanceYW = getNumber(parseCell(sheet, 'Q22'))
+      this.ResistanceLW = getNumber(parseCell(sheet, 'Q24'))
+      this.NoLoadLossesS = getNumber(parseCell(sheet, 'H21'))
+      this.NoLoadLossesD = getNumber(parseCell(sheet, 'L21'))
+      this.ImpedanceS = getNumber(parseCell(sheet, 'H23'))
+      this.ImpedanceD = getNumber(parseCell(sheet, 'L23'))
+      this.ImpedanceYS = getNumber(parseCell(sheet, 'H24'))
+      this.ResistanceAO2 = getNumber(parseCell(sheet, 'U29'))
+      this.ResistanceBO2 = getNumber(parseCell(sheet, 'U30'))
+      this.ResistanceCO2 = getNumber(parseCell(sheet, 'U31'))
       loadLossIndex = '20'
       totalLossIndex = '22'
     }
@@ -215,23 +215,23 @@ class Workflow extends WorkflowDef {
       const totalLossH = parseCell(sheet, 'H' + totalLossIndex)
       const totalLoss = totalLossK && totalLossK.trim() != '' ? totalLossK : totalLossH
       if (getNumber(this.RefTemperature) == 75) {
-        this.LoadLosses75S = loadLoss
-        this.TotalLosses75S = totalLoss
+        this.LoadLosses75S = getNumber(loadLoss)
+        this.TotalLosses75S = getNumber(totalLoss)
       } else {
-        this.LoadLosses145S = loadLoss
-        this.TotalLosses145S = totalLoss
+        this.LoadLosses145S = getNumber(loadLoss)
+        this.TotalLosses145S = getNumber(totalLoss)
       }
       console.log('loass_k ' + loadLossK + ' ' + totalLossK)
       console.log('loass_h ' + loadLossH + ' ' + totalLossH)
     } else {
-      this.LoadLosses75S = parseCell(sheet, 'H' + loadLossIndex)
-      this.LoadLosses75D = parseCell(sheet, 'L' + loadLossIndex)
-      this.LoadLosses145S = parseCell(sheet, 'K' + loadLossIndex)
-      this.LoadLosses145D = parseCell(sheet, 'O' + loadLossIndex)
-      this.TotalLosses75S = parseCell(sheet, 'H' + totalLossIndex)
-      this.TotalLosses75D = parseCell(sheet, 'L' + totalLossIndex)
-      this.TotalLosses145S = parseCell(sheet, 'K' + totalLossIndex)
-      this.TotalLosses145D = parseCell(sheet, 'O' + totalLossIndex)
+      this.LoadLosses75S = getNumber(parseCell(sheet, 'H' + loadLossIndex))
+      this.LoadLosses75D = getNumber(parseCell(sheet, 'L' + loadLossIndex))
+      this.LoadLosses145S = getNumber(parseCell(sheet, 'K' + loadLossIndex))
+      this.LoadLosses145D = getNumber(parseCell(sheet, 'O' + loadLossIndex))
+      this.TotalLosses75S = getNumber(parseCell(sheet, 'H' + totalLossIndex))
+      this.TotalLosses75D = getNumber(parseCell(sheet, 'L' + totalLossIndex))
+      this.TotalLosses145S = getNumber(parseCell(sheet, 'K' + totalLossIndex))
+      this.TotalLosses145D = getNumber(parseCell(sheet, 'O' + totalLossIndex))
     }
 
     // 计算分接电压
@@ -260,9 +260,10 @@ class Workflow extends WorkflowDef {
     const soundLevel = parseCell(sheet, 'A30')
     this.SoundPowerLevel = soundLevel.indexOf('Power') >= 0
 
-    if (this.CoreTempRise?.trim().length == 0) {
-      this.CoreTempRise = undefined
-    }
+    // todo
+    // if (this.CoreTempRise?.trim().length == 0) {
+    //   this.CoreTempRise = undefined
+    // }
   }
 }
 
