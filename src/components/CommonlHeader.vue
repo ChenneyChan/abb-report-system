@@ -2,9 +2,9 @@
   <div class="m-header">
     <h1 style="display: inline-block">{{ title }}</h1>
     <el-button-group style="float: right">
-      <!--      icon="el-icon-back"-->
+      <!--      icon="Back"-->
       <el-button type="primary" @click="goBack"> 返回</el-button>
-      <el-button v-if="edit" type="primary" icon="el-icon-edit-outline" @click="switchEdit">
+      <el-button v-if="edit" type="primary" icon="Edit" @click="switchEdit">
         切换编辑状态
       </el-button>
       <el-button v-if="submit" type="primary" @click="onSubmit"> 提交 </el-button>

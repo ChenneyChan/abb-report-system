@@ -2,9 +2,9 @@
   <div class="ml-container">
     <div class="ml-header drag-item">
       <div class="menu-item">
-        <el-button type="text" icon="el-icon-minus" @click="handleMin" />
-        <el-button type="text" icon="el-icon-plus" @click="handleMax" />
-        <el-button type="text" icon="el-icon-close" @click="handleClose" />
+        <el-button type="text" icon="Minus" @click="handleMin" />
+        <el-button type="text" icon="Plus" @click="handleMax" />
+        <el-button type="text" icon="Close" @click="handleClose" />
       </div>
     </div>
     <div class="ml-main">

@@ -4,19 +4,19 @@
       <h1 style="margin-bottom: 10px" class="m-unselectable">工作令</h1>
       <div style="min-width: 800px">
         <!--      <el-button type='primary'-->
-        <!--                 @click="goBack" icon="el-icon-back">返回-->
+        <!--                 @click="goBack" icon="Back">返回-->
         <!--      </el-button>-->
-        <el-button type="primary" icon="el-icon-circle-plus-outline" @click="startImport"> 新建工作令 </el-button>
-        <el-button v-if="isManager" type="warning" icon="el-icon-delete" @click="handleDeleteSelect">
+        <el-button type="primary" icon="CirclePlus" @click="startImport"> 新建工作令 </el-button>
+        <el-button v-if="isManager" type="warning" icon="Delete" @click="handleDeleteSelect">
           删除所选
         </el-button>
 
-        <el-button type="warning" icon="el-icon-download" @click="handleExportFatals"> 导出异常记录 </el-button>
-        <el-button type="primary" icon="el-icon-s-custom" @click="handleLogout()"> 退出登录 </el-button>
-        <!-- <el-button type="warning" icon="el-icon-error" @click="doTest">测试</el-button> -->
-        <el-button type="warning" icon="el-icon-setting" @click="router.push('/setting')"> 设置 </el-button>
-        <!-- <el-button type="warning" icon="el-icon-copy-document" @click="handleCopyTicked"> 复制工作令 </el-button> -->
-        <!-- <el-button type="warning" icon="el-icon-printer" v-loading.fullscreen.lock="printing" @click="handlePrintTicked">
+        <el-button type="warning" icon="Download" @click="handleExportFatals"> 导出异常记录 </el-button>
+        <el-button type="primary" icon="SwitchButton" @click="handleLogout()"> 退出登录 </el-button>
+        <!-- <el-button type="warning" icon="Error" @click="doTest">测试</el-button> -->
+        <el-button type="warning" icon="Setting" @click="router.push('/setting')"> 设置 </el-button>
+        <!-- <el-button type="warning" icon="CopyDocument" @click="handleCopyTicked"> 复制工作令 </el-button> -->
+        <!-- <el-button type="warning" icon="Printer" v-loading.fullscreen.lock="printing" @click="handlePrintTicked">
           打印
         </el-button> -->
 
@@ -55,7 +55,7 @@
               </el-select>
             </template>
             <template #append>
-              <el-button type="primary" icon="el-icon-search" @click="onSearch"> 查询</el-button>
+              <el-button type="primary" icon="Search" @click="onSearch"> 查询</el-button>
             </template>
           </el-input>
         </div>

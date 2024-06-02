@@ -16,7 +16,7 @@
             <el-form-item label="工作令编号" required>
               <el-input v-model="workflow.ID" :disabled="!isImport">
                 <template v-if="!isImport" #append>
-                  <el-button icon="el-icon-setting" @click="dialogVisible = true"></el-button>
+                  <el-button icon="Setting" @click="dialogVisible = true"></el-button>
                 </template>
               </el-input>
             </el-form-item>
