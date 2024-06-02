@@ -17,6 +17,9 @@ function parseCell(sheet: Sheet, cellIndex: string): string {
   if (typeof data == 'number') {
     return data.toString()
   }
+  if (data != undefined && data != null && typeof data == 'string') {
+    return data.trim()
+  }
   return data
 }
 
@@ -154,7 +157,7 @@ class Workflow extends WorkflowDef {
       this.HWTempRise = getNumber(parseCell(sheet, 'H27'))
       this.LWTempRise = getNumber(parseCell(sheet, 'H28'))
       var ResistanceHW = !isDLVSamePower ? parseCell(sheet, 'Q22') : parseCell(sheet, 'Q22').split('-')[0]
-      this.ResistanceHW = getNumber(ResistanceHW) 
+      this.ResistanceHW = getNumber(ResistanceHW)
       if (!isDLVSamePower) {
         this.ResistanceYW = null
         this.ResistanceLW = getNumber(parseCell(sheet, 'Q24'))

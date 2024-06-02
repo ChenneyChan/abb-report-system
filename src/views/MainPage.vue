@@ -126,12 +126,13 @@
         <el-table-column prop="LVMaterial" label="低压材质" width="" />
         <el-table-column fixed="right" label="操作" :width="320">
           <template #default="scope">
-            <el-button type="text" size="small" @click="handleGotoData(scope.row)"> 测量数据 </el-button>
-            <el-button type="text" size="small" @click="handleGotoEdit(scope.row)"> SL数据 </el-button>
-            <el-button type="text" size="small" @click="handlePreview(scope.row)"> 结果预览 </el-button>
+            <el-button type="primary" size="small" text @click="handleGotoData(scope.row)"> 测量数据 </el-button>
+            <el-button type="primary" size="small" text @click="handleGotoEdit(scope.row)"> SL数据 </el-button>
+            <el-button type="primary" size="small" text @click="handlePreview(scope.row)"> 结果预览 </el-button>
             <el-button
-              type="text"
+              type="primary"
               size="small"
+              text
               :class="{ 'm-fatal': scope.row.FatalMark != null && scope.row.FatalMark !== '' }"
               @click="handleShowFatalMark(scope.row)"
             >
@@ -155,7 +156,7 @@
                 </el-button>
               </el-button-group>
               <template #reference>
-                <el-button size="small" type="text">其他操作</el-button>
+                <el-button size="small" type="primary" text>其他操作</el-button>
               </template>
             </el-popover>
           </template>
@@ -271,7 +272,7 @@
         if (!enableQueryKey && !enableFilterByFatal && !enbaleFilterByDate) {
           const today = dataFormat(new Date(), 'yyyy-MM-dd')
           console.log(`today ${today}`)
-          dbCondition = ' date_format(Date,"%Y-%m-%d") = "' + today + '"'
+          // dbCondition = ' date_format(Date,"%Y-%m-%d") = "' + today + '"' // todo
           return dbCondition
         }
         let isFirstCond = true

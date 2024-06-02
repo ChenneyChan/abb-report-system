@@ -257,7 +257,7 @@ function count(key?: string): Promise<number> {
     getConnectionAsync()
       .then((connection: PoolConnection) => {
         let sql = 'SELECT count(*) as COUNT FROM workflow'
-        if (key != null) sql += ' WHERE ' + key
+        if (key != null && key.length > 0) sql += ' WHERE ' + key
         connection.query(sql, (error: MysqlError | null, results: any) => {
           connection.release()
           if (error) {
