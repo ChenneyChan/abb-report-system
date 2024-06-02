@@ -50,9 +50,9 @@ export class WorkflowDef {
 
   ProtectionDegree = '' // 防护等级
   FirstOrderNo = '' // 图号的首次工作令
-  ResistanceHW = '' // 75°时高压线圈电阻
-  ResistanceLW = '' // 75°时低压线圈电阻
-  ResistanceYW = '' // 75°时低压线圈电阻
+  ResistanceHW:number = null // 75°时高压线圈电阻
+  ResistanceLW:number = null // 75°时低压线圈电阻
+  ResistanceYW:number = null // 75°时低压线圈电阻
   LoadLosses75S = '' // 负载损耗75°标准值
   LoadLosses75D = '' // 负载损耗75°设计值
   LoadLosses145S = '' // 负载损耗145°标准值

@@ -154,15 +154,15 @@ class Workflow extends WorkflowDef {
       this.HWTempRise = getNumber(parseCell(sheet, 'H27'))
       this.LWTempRise = getNumber(parseCell(sheet, 'H28'))
       var ResistanceHW = !isDLVSamePower ? parseCell(sheet, 'Q22') : parseCell(sheet, 'Q22').split('-')[0]
-      this.ResistanceHW = ResistanceHW 
+      this.ResistanceHW = getNumber(ResistanceHW) 
       if (!isDLVSamePower) {
         this.ResistanceYW = null
-        this.ResistanceLW = parseCell(sheet, 'Q24')
+        this.ResistanceLW = getNumber(parseCell(sheet, 'Q24'))
       } else {
         // 0.002065(d)-0.0006437(y)
         const v = parseCell(sheet, 'Q24').split('-')
-        this.ResistanceYW = v[0]
-        this.ResistanceLW = v.length > 1 ? v[1] : ''
+        this.ResistanceYW = getNumber(v[0])
+        this.ResistanceLW = v.length > 1 ? getNumber(v[1]) : null
       }
       this.NoLoadLossesS = parseCell(sheet, 'H23')
       this.NoLoadLossesD = parseCell(sheet, 'L23')
@@ -178,9 +178,9 @@ class Workflow extends WorkflowDef {
       this.CoreTempRise = getNumber(parseCell(sheet, 'H25'))
       this.HWTempRise = getNumber(parseCell(sheet, 'H26'))
       this.LWTempRise = getNumber(parseCell(sheet, 'H27'))
-      this.ResistanceHW = parseCell(sheet, 'Q20')
-      this.ResistanceYW = parseCell(sheet, 'Q22')
-      this.ResistanceLW = parseCell(sheet, 'Q24')
+      this.ResistanceHW = getNumber(parseCell(sheet, 'Q20'))
+      this.ResistanceYW = getNumber(parseCell(sheet, 'Q22'))
+      this.ResistanceLW = getNumber(parseCell(sheet, 'Q24'))
       this.NoLoadLossesS = parseCell(sheet, 'H21')
       this.NoLoadLossesD = parseCell(sheet, 'L21')
       this.ImpedanceS = parseCell(sheet, 'H23')
