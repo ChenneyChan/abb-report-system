@@ -1,0 +1,419 @@
+-- SET NAMES GBK;
+-- 1）设置客户端的字符集。
+set character_set_client=utf8;
+-- 2）设置连接器的字符集。
+set character_set_connection=utf8;
+-- 3）设置返回结果的字符集。
+set character_set_results=utf8;
+
+DROP DATABASE IF EXISTS testing_reports;
+
+CREATE DATABASE IF NOT EXISTS testing_reports
+    DEFAULT CHARACTER SET utf8;
+    /* DEFAULT COLLATE utf8_chinese_ci; */
+
+USE testing_reports;
+
+CREATE TABLE IF NOT EXISTS `Workflow` (
+ ID VARCHAR(16) NOT NULL COMMENT '工作令编号',
+ WorkflowType VARCHAR(28) COMMENT '工作令类型',
+ RatedPower INT COMMENT '额定容量',
+ RatedPower1 INT COMMENT '额定容量1',
+ RatedPower2 INT COMMENT '额定容量2',
+ RatedVoltageHv INT COMMENT '高压侧额定电压',
+ RatedVoltageLv INT COMMENT '低压侧额定电压',
+ RatedVoltageYv INT COMMENT '低压侧额定电压2',
+ RatedCurrentHv DOUBLE COMMENT '高压侧额定电流',
+ RatedCurrentLv DOUBLE COMMENT '低压侧额定电流',
+ RatedCurrentYv DOUBLE COMMENT '低压侧额定电流2',
+ No VARCHAR(32) COMMENT '图号',
+ Date VARCHAR(32) COMMENT '试验日期',
+ CAL VARCHAR(32) COMMENT '计算单号',
+ Type VARCHAR(32) COMMENT '型号',
+ Phase INT COMMENT '相数',
+ Frequency DOUBLE COMMENT '频率',
+ CONNSymbol VARCHAR(32) COMMENT '联结组别',
+ CoolingType VARCHAR(32) COMMENT '冷却方式',
+ Location VARCHAR(32) COMMENT '使用条件',
+ InsulationLevel VARCHAR(32) COMMENT '绝缘水平',
+ InsulationClass VARCHAR(4) COMMENT '绝缘等级',
+ CoreTempRise DOUBLE COMMENT '铁芯温升(K)',
+ HWTempRise DOUBLE COMMENT '高压线圈温升(K)',
+ LWTempRise DOUBLE COMMENT '低压线圈温升(K)',
+ SoundLevel VARCHAR(12) COMMENT '变压器噪声(dB)',
+ PartialDischarge VARCHAR(20) COMMENT '局放(pc)',
+ TecnicalStandard VARCHAR(64) COMMENT '参考标准',
+ ResistanceAO DOUBLE COMMENT 'AO结构电阻',
+ ResistanceBO DOUBLE COMMENT 'BO结构电阻',
+ ResistanceCO DOUBLE COMMENT 'CO结构电阻',
+ ResistanceAO2 DOUBLE COMMENT 'AO结构电阻2',
+ ResistanceBO2 DOUBLE COMMENT 'BO结构电阻2',
+ ResistanceCO2 DOUBLE COMMENT 'CO结构电阻2',
+ Operator VARCHAR(16) COMMENT '操作员',
+ ProtectionDegree VARCHAR(20) COMMENT   '防护等级',
+ FirstOrderNo DOUBLE COMMENT   '图号的首次工作令',
+ ResistanceHW DOUBLE COMMENT   '75°时高压线圈电阻',
+ ResistanceLW DOUBLE COMMENT   '75°时低压线圈电阻',
+ ResistanceYW DOUBLE COMMENT   '75°时低压线圈电阻2',
+ LoadLosses75S DOUBLE COMMENT   '负载损耗75°标准值',
+ LoadLosses75D DOUBLE COMMENT   '负载损耗75°设计值',
+ LoadLosses145S DOUBLE COMMENT   '负载损耗145°标准值',
+ LoadLosses145D DOUBLE COMMENT   '负载损耗145°设计值',
+ NoLoadLossesS DOUBLE COMMENT   '空载损耗标准值',
+ NoLoadLossesD DOUBLE COMMENT   '空载损耗设计值',
+ TotalLosses75S DOUBLE COMMENT   '总损耗75°标准值',
+ TotalLosses75D DOUBLE COMMENT   '总损耗75°设计值',
+ TotalLosses145S DOUBLE COMMENT   '总损耗145°标准值',
+ TotalLosses145D DOUBLE COMMENT   '总损耗145°设计值',
+ ImpedanceS DOUBLE COMMENT   '阻抗标准值',
+ ImpedanceD DOUBLE COMMENT   '阻抗设计值',
+ ImpedanceYS DOUBLE COMMENT   '阻抗设计值2',
+ NoLoadCurrentS DOUBLE COMMENT   '空载电流标准值(%)',
+ NoLoadCurrentD DOUBLE COMMENT   '空载电流设计值(%)',
+ RatedVoltageInterval VARCHAR(26) COMMENT '分接',
+ Remark VARCHAR(128) COMMENT '备注',
+ RefTemperature VARCHAR(20) COMMENT '参考温度',
+ TappingVoltages VARCHAR(80) COMMENT '分接电压(V)',
+ FatalMark VARCHAR(256) COMMENT '错误标记',
+ HVMaterial VARCHAR(4) COMMENT '高压材质',
+ LVMaterial VARCHAR(4) COMMENT '低压材质',
+ SoundPowerLevel BOOLEAN DEFAULT FALSE COMMENT '是否Power类型的SoundLevel',
+ PRIMARY KEY (ID)
+)ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE IF NOT EXISTS `userInfoTable`(
+  `id` BIGINT NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(20) NOT NULL,
+  `password` VARCHAR(20) NOT NULL,
+  `alias` VARCHAR(20),
+  `role` VARCHAR(20),
+  `lastLoginTime` DATETIME,
+  PRIMARY KEY (`id`))ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+INSERT INTO userInfoTable
+(id, name, password, role, alias, lastLoginTime)
+VALUES
+(0, 'chenjianlin', '123456789', 'manager', 'chenjianlin', NOW());
+
+INSERT INTO userInfoTable(id, name, password, role, alias, lastLoginTime) VALUES(0, 'liuhe', '123456', 'normal', '刘赫', NOW());
+INSERT INTO userInfoTable(id, name, password, role, alias, lastLoginTime) VALUES(0, 'yangzhonghua', '123456', 'normal', '杨忠华', NOW());
+INSERT INTO userInfoTable(id, name, password, role, alias, lastLoginTime) VALUES(0, 'wangguoqiang', '123456', 'normal', '王国强', NOW());
+INSERT INTO userInfoTable(id, name, password, role, alias, lastLoginTime) VALUES(0, 'liufangyang', '123456', 'normal', '刘芳扬', NOW());
+INSERT INTO userInfoTable(id, name, password, role, alias, lastLoginTime) VALUES(0, 'miaowenqing', '123456', 'normal', '缪文青', NOW());
+INSERT INTO userInfoTable(id, name, password, role, alias, lastLoginTime) VALUES(0, 'zhaoguang', '123456', 'normal', '赵光', NOW());
+INSERT INTO userInfoTable(id, name, password, role, alias, lastLoginTime) VALUES(0, 'yuanjianjie', '123456', 'normal', '袁剑杰', NOW());
+INSERT INTO userInfoTable(id, name, password, role, alias, lastLoginTime) VALUES(0, 'lijianming', '123456', 'normal', '李建明', NOW());
+INSERT INTO userInfoTable(id, name, password, role, alias, lastLoginTime) VALUES(0, 'hitachi-abb', '123456', 'normal', 'hitachi-abb', NOW());
+/* liuhe  yangzhonghua wangguoqiang liufangyang miaowenqing zhaoguang yuanjianjie lijianming hitachi-abb */
+
+CREATE TABLE IF NOT EXISTS `pressureRecord` (
+  `workflow_id` VARCHAR(16) NOT NULL,
+  `nyhl` VARCHAR(16),
+  `nylh` VARCHAR(16),
+  `nysj` VARCHAR(16),
+  `nylh2` VARCHAR(16),
+  `nyjl1` VARCHAR(16),
+  `nyjl2` VARCHAR(16),
+  `nyjl3` VARCHAR(16),
+  PRIMARY KEY (`workflow_id`),
+  FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
+  )ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+
+CREATE TABLE IF NOT EXISTS `voltageRatioRecord` (
+  `workflow_id` VARCHAR(16) NOT NULL,
+ `fjdy1` VARCHAR(16), `fjdy2` VARCHAR(16), `fjdy3` VARCHAR(16), `fjdy4` VARCHAR(16), `fjdy5` VARCHAR(16), `fjdy6` VARCHAR(16), `fjdy7` VARCHAR(16), `fjdy8` VARCHAR(16), `fjdy9` VARCHAR(16),
+ `bz1` VARCHAR(16), `bz2` VARCHAR(16), `bz3` VARCHAR(16), `bz4` VARCHAR(16), `bz5` VARCHAR(16), `bz6` VARCHAR(16), `bz7` VARCHAR(16), `bz8` VARCHAR(16), `bz9` VARCHAR(16),
+ `wca1` VARCHAR(16), `wcb1` VARCHAR(16), `wcc1` VARCHAR(16), `wca2` VARCHAR(16), `wcb2` VARCHAR(16), `wcc2` VARCHAR(16), `wca3` VARCHAR(16), `wcb3` VARCHAR(16), `wcc3` VARCHAR(16),
+ `wca4` VARCHAR(16), `wcb4` VARCHAR(16), `wcc4` VARCHAR(16), `wca5` VARCHAR(16), `wcb5` VARCHAR(16), `wcc5` VARCHAR(16), `wca6` VARCHAR(16), `wcb6` VARCHAR(16), `wcc6` VARCHAR(16),
+ `wca7` VARCHAR(16), `wcb7` VARCHAR(16), `wcc7` VARCHAR(16), `wca8` VARCHAR(16), `wcb8` VARCHAR(16), `wcc8` VARCHAR(16), `wca9` VARCHAR(16), `wcb9` VARCHAR(16), `wcc9` VARCHAR(16),
+ `fjdy1_2` VARCHAR(16), `fjdy2_2` VARCHAR(16), `fjdy3_2` VARCHAR(16), `fjdy4_2` VARCHAR(16), `fjdy5_2` VARCHAR(16), `fjdy6_2` VARCHAR(16), `fjdy7_2` VARCHAR(16), `fjdy8_2` VARCHAR(16), `fjdy9_2` VARCHAR(16),
+ `bz1_2` VARCHAR(16), `bz2_2` VARCHAR(16), `bz3_2` VARCHAR(16), `bz4_2` VARCHAR(16), `bz5_2` VARCHAR(16), `bz6_2` VARCHAR(16), `bz7_2` VARCHAR(16), `bz8_2` VARCHAR(16), `bz9_2` VARCHAR(16),
+ `wca1_2` VARCHAR(16), `wcb1_2` VARCHAR(16), `wcc1_2` VARCHAR(16), `wca2_2` VARCHAR(16), `wcb2_2` VARCHAR(16), `wcc2_2` VARCHAR(16), `wca3_2` VARCHAR(16), `wcb3_2` VARCHAR(16), `wcc3_2` VARCHAR(16),
+ `wca4_2` VARCHAR(16), `wcb4_2` VARCHAR(16), `wcc4_2` VARCHAR(16), `wca5_2` VARCHAR(16), `wcb5_2` VARCHAR(16), `wcc5_2` VARCHAR(16), `wca6_2` VARCHAR(16), `wcb6_2` VARCHAR(16), `wcc6_2` VARCHAR(16),
+ `wca7_2` VARCHAR(16), `wcb7_2` VARCHAR(16), `wcc7_2` VARCHAR(16), `wca8_2` VARCHAR(16), `wcb8_2` VARCHAR(16), `wcc8_2` VARCHAR(16), `wca9_2` VARCHAR(16), `wcb9_2` VARCHAR(16), `wcc9_2` VARCHAR(16),
+ `ljz1` VARCHAR(16), `ljz2` VARCHAR(16),
+  PRIMARY KEY (`workflow_id`),
+  FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
+  )ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+
+CREATE TABLE IF NOT EXISTS `dcResistanceRecord` (
+  `workflow_id` VARCHAR(16) NOT NULL,
+  `rwd` VARCHAR(16),
+  `rab1` VARCHAR(16),
+  `rbc1` VARCHAR(16),
+  `rca1` VARCHAR(16),
+  `rab2` VARCHAR(16),
+  `rbc2` VARCHAR(16),
+  `rca2` VARCHAR(16),
+  `rab3` VARCHAR(16),
+  `rbc3` VARCHAR(16),
+  `rca3` VARCHAR(16),
+  `rab4` VARCHAR(16),
+  `rbc4` VARCHAR(16),
+  `rca4` VARCHAR(16),
+  `rab5` VARCHAR(16),
+  `rbc5` VARCHAR(16),
+  `rca5` VARCHAR(16),
+  `rab6` VARCHAR(16),
+  `rbc6` VARCHAR(16),
+  `rca6` VARCHAR(16),
+  `rab7` VARCHAR(16),
+  `rbc7` VARCHAR(16),
+  `rca7` VARCHAR(16),
+  `rab8` VARCHAR(16),
+  `rbc8` VARCHAR(16),
+  `rca8` VARCHAR(16),
+  `rab9` VARCHAR(16),
+  `rbc9` VARCHAR(16),
+  `rca9` VARCHAR(16),
+  `rao` VARCHAR(16),
+  `rbo` VARCHAR(16),
+  `rco` VARCHAR(16),
+  `rao2` VARCHAR(16),
+  `rbo2` VARCHAR(16),
+  `rco2` VARCHAR(16),
+  `rab1_1` VARCHAR(16),
+  `rbc1_1` VARCHAR(16),
+  `rca1_1` VARCHAR(16),
+  `rab2_1` VARCHAR(16),
+  `rbc2_1` VARCHAR(16),
+  `rca2_1` VARCHAR(16),
+  `rab3_1` VARCHAR(16),
+  `rbc3_1` VARCHAR(16),
+  `rca3_1` VARCHAR(16),
+  `rab4_1` VARCHAR(16),
+  `rbc4_1` VARCHAR(16),
+  `rca4_1` VARCHAR(16),
+  `rab5_1` VARCHAR(16),
+  `rbc5_1` VARCHAR(16),
+  `rca5_1` VARCHAR(16),
+  `rab6_1` VARCHAR(16),
+  `rbc6_1` VARCHAR(16),
+  `rca6_1` VARCHAR(16),
+  `rab7_1` VARCHAR(16),
+  `rbc7_1` VARCHAR(16),
+  `rca7_1` VARCHAR(16),
+  `rab8_1` VARCHAR(16),
+  `rbc8_1` VARCHAR(16),
+  `rca8_1` VARCHAR(16),
+  `rab9_1` VARCHAR(16),
+  `rbc9_1` VARCHAR(16),
+  `rca9_1` VARCHAR(16),
+  `rao_1` VARCHAR(16),
+  `rab` VARCHAR(16),
+  `rbc` VARCHAR(16),
+  `rca` VARCHAR(16),
+  `rao_dup` VARCHAR(16),
+  `rbo_dup` VARCHAR(16),
+  `rco_dup` VARCHAR(16),
+  `rab2_dup` VARCHAR(16),
+  `rbc2_dup` VARCHAR(16),
+  `rca2_dup` VARCHAR(16),
+  `rao2_dup` VARCHAR(16),
+  `rbo2_dup` VARCHAR(16),
+  `rco2_dup` VARCHAR(16),
+  `bbhch` VARCHAR(16),
+  `bbhch1` VARCHAR(16),
+  `bbhcl` VARCHAR(16),
+  `bbhcl1` VARCHAR(16),
+  `bbhcl_2` VARCHAR(16),
+  `bbhcl1_2` VARCHAR(16),
+  PRIMARY KEY (`workflow_id`),
+  FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
+  )ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+
+CREATE TABLE IF NOT EXISTS `partialExchargeRecord` (
+  `workflow_id` VARCHAR(16) NOT NULL,
+  `jfdy1` VARCHAR(16),
+  `t1` VARCHAR(16),
+  `pca1` VARCHAR(16),
+  `pcb1` VARCHAR(16),
+  `pcc1` VARCHAR(16),
+  `jfdy2` VARCHAR(16),
+  `t2` VARCHAR(16),
+  `pca2` VARCHAR(16),
+  `pcb2` VARCHAR(16),
+  `pcc2` VARCHAR(16),
+  `jfbz` VARCHAR(16),
+  PRIMARY KEY (`workflow_id`),
+  FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
+  )ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+
+  CREATE TABLE IF NOT EXISTS `noiseRecord` (
+  `workflow_id` VARCHAR(16) NOT NULL,
+  `zsdy` VARCHAR(16),
+  `zsbz` VARCHAR(16),
+  `zsxz` VARCHAR(16),
+  `zsd1` DOUBLE,
+  `qbjzsd1` DOUBLE,
+  `hbjzsd1` DOUBLE,
+  `zsd2` DOUBLE,
+  `qbjzsd2` DOUBLE,
+  `hbjzsd2` DOUBLE,
+  `zsd3` DOUBLE,
+  `qbjzsd3` DOUBLE,
+  `hbjzsd3` DOUBLE,
+  `zsd4` DOUBLE,
+  `qbjzsd4` DOUBLE,
+  `hbjzsd4` DOUBLE,
+  `zsd5` DOUBLE,
+  `qbjzsd5` DOUBLE,
+  `hbjzsd5` DOUBLE,
+  `zsd6` DOUBLE,
+  `qbjzsd6` DOUBLE,
+  `hbjzsd6` DOUBLE,
+  `zsd7` DOUBLE,
+  `qbjzsd7` DOUBLE,
+  `hbjzsd7` DOUBLE,
+  `zsd8` DOUBLE,
+  `qbjzsd8` DOUBLE,
+  `hbjzsd8` DOUBLE,
+  `zsd9` DOUBLE,
+  `qbjzsd9` DOUBLE,
+  `hbjzsd9` DOUBLE,
+  `zsd10` DOUBLE,
+  `qbjzsd10` DOUBLE,
+  `hbjzsd10` DOUBLE,
+  `zsd11` DOUBLE,
+  `qbjzsd11` DOUBLE,
+  `hbjzsd11` DOUBLE,
+  `zsd12` DOUBLE,
+  `qbjzsd12` DOUBLE,
+  `hbjzsd12` DOUBLE,
+  `length` DOUBLE,
+  `width` DOUBLE,
+  `height` DOUBLE,
+  `an_af` VARCHAR(6) COMMENT "AN or AF" DEFAULT "AF",
+  `ip` VARCHAR(6) COMMENT "产品状态",
+  `distance` DOUBLE COMMENT "测量距离",
+  PRIMARY KEY (`workflow_id`),
+  FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
+  )ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+
+  CREATE TABLE IF NOT EXISTS `loadRecord` (
+  `workflow_id` VARCHAR(16) NOT NULL,
+  `fzwd` VARCHAR(16),
+  `ckwd` VARCHAR(16),
+  `fuab` VARCHAR(16),
+  `fubc` VARCHAR(16),
+  `fuca` VARCHAR(16),
+  `fuabc` VARCHAR(16),
+  `fia` VARCHAR(16),
+  `fib` VARCHAR(16),
+  `fic` VARCHAR(16),
+  `fiabc` VARCHAR(16),
+  `fp1` VARCHAR(16),
+  `fp2` VARCHAR(16),
+  `fp3` VARCHAR(16),
+  `fp` VARCHAR(16),
+  `fpj1` VARCHAR(16),
+  `fpj2` VARCHAR(16),
+  `fuk` VARCHAR(16),
+  `dyyd` VARCHAR(16),
+  `fsyd` VARCHAR(16),
+  `fuab_1` VARCHAR(16),
+  `fubc_1` VARCHAR(16),
+  `fuca_1` VARCHAR(16),
+  `fuabc_1` VARCHAR(16),
+  `fia_1` VARCHAR(16),
+  `fib_1` VARCHAR(16),
+  `fic_1` VARCHAR(16),
+  `fiabc_1` VARCHAR(16),
+  `fp1_1` VARCHAR(16),
+  `fp2_1` VARCHAR(16),
+  `fp3_1` VARCHAR(16),
+  `fp_1` VARCHAR(16),
+  `fpj1_1` VARCHAR(16),
+  `fpj2_1` VARCHAR(16),
+  `fuk_1` VARCHAR(16),
+  `dyyd_1` VARCHAR(16),
+  `fsyd_1` VARCHAR(16),
+  `fuab_2` VARCHAR(16),
+  `fubc_2` VARCHAR(16),
+  `fuca_2` VARCHAR(16),
+  `fuabc_2` VARCHAR(16),
+  `fia_2` VARCHAR(16),
+  `fib_2` VARCHAR(16),
+  `fic_2` VARCHAR(16),
+  `fiabc_2` VARCHAR(16),
+  `fp1_2` VARCHAR(16),
+  `fp2_2` VARCHAR(16),
+  `fp3_2` VARCHAR(16),
+  `fp_2` VARCHAR(16),
+  `fpj1_2` VARCHAR(16),
+  `fpj2_2` VARCHAR(16),
+  `fuk_2` VARCHAR(16),
+  `dyyd_2` VARCHAR(16),
+  `fsyd_2` VARCHAR(16),
+  PRIMARY KEY (`workflow_id`),
+  FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
+  )ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+
+  CREATE TABLE IF NOT EXISTS `noLoadRecord` (
+  `workflow_id` VARCHAR(16) NOT NULL,
+  `kuab` VARCHAR(16),
+  `kubc` VARCHAR(16),
+  `kuca` VARCHAR(16),
+  `kuabc` VARCHAR(16),
+  `kia` VARCHAR(16),
+  `kib` VARCHAR(16),
+  `kic` VARCHAR(16),
+  `kiabc` VARCHAR(16),
+  `kpa` VARCHAR(16),
+  `kpb` VARCHAR(16),
+  `kpc` VARCHAR(16),
+  `kpabc` VARCHAR(16),
+  `kpj` VARCHAR(16),
+  `kio` VARCHAR(16),
+  `dlyd` VARCHAR(16),
+  `ksyd` VARCHAR(16),
+  PRIMARY KEY (`workflow_id`),
+  FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
+  )ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+
+CREATE TABLE IF NOT EXISTS `insulationRecord` (
+  `workflow_id` VARCHAR(16) NOT NULL,
+  `jywd` VARCHAR(16),
+  `jysd` VARCHAR(16),
+  `jysydy` VARCHAR(16),
+  `jyhl` VARCHAR(16),
+  `jylh` VARCHAR(16),
+  `jylh2` VARCHAR(16),
+  `jytx` VARCHAR(16),
+  `jyxq` VARCHAR(16),
+  `jyjl1` VARCHAR(16),
+  `jyjl2` VARCHAR(16),
+  `jyjl3` VARCHAR(16),
+  `jyjl4` VARCHAR(16),
+  `jyjl5` VARCHAR(16),
+  PRIMARY KEY (`workflow_id`),
+  FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
+  )ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+
+CREATE TABLE IF NOT EXISTS `inductionRecord` (
+  `workflow_id` VARCHAR(16) NOT NULL,
+  `gydy` VARCHAR(16),
+  `gypl` VARCHAR(16),
+  `gysj` VARCHAR(16),
+  `gyjl` VARCHAR(16),
+  PRIMARY KEY (`workflow_id`),
+  FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
+  )ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
