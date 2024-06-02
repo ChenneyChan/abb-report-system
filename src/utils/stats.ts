@@ -47,9 +47,9 @@ class Stats {
 
   getMemoryInfo() {
     let memoryInfo = <memoryInfo>{}
-    if (window.performance && window.performance.memory) {
-      memoryInfo = window.performance.memory
-    }
+    // if (window.performance && window.performance.memory) { // todo
+    //   memoryInfo = window.performance.memory
+    // }
     return memoryInfo
   }
 

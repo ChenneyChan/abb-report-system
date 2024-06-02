@@ -8,7 +8,7 @@
         label-width="120px"
         :model="workflow"
         class="m-font-default"
-        size="medium"
+        size="default"
         :disabled="!editable"
       >
         <el-row :gutter="4">

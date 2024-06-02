@@ -15,7 +15,7 @@
   </div>
 
   <div ref="formBox">
-    <el-form label-position="right" label-width="200px" :model="formData" class="m-font-default" size="medium">
+    <el-form label-position="right" label-width="200px" :model="formData" class="m-font-default" size="default">
       <el-row :gutter="20">
         <el-col
           v-for="(field, index) in beanFieldDef"

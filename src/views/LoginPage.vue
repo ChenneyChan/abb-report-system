@@ -53,6 +53,7 @@
   import { useStore } from 'vuex'
   import { dataFormat } from '@renderer/utils'
   import { getLogger } from '@renderer/utils/logger'
+  import type { FormRules } from 'element-plus'
 
   export default defineComponent({
     setup() {
@@ -64,7 +65,7 @@
         password: ''
       }
       const user = ref(userData)
-      const rules = ref({
+      const rules = ref<FormRules>({
         username: [
           {
             required: true,

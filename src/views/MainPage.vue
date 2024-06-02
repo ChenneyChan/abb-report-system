@@ -155,7 +155,7 @@
                 </el-button>
               </el-button-group>
               <template #reference>
-                <el-button size="mini" type="text">其他操作</el-button>
+                <el-button size="small" type="text">其他操作</el-button>
               </template>
             </el-popover>
           </template>
@@ -190,8 +190,7 @@
         </span>
       </template>
     </el-dialog>
-
-    <DataPreviewCheckDialog ref="previewCheckDialog"></DataPreviewCheckDialog>
+    <DataPreviewCheckDialog ref="previewCheckDialogRef"></DataPreviewCheckDialog>
     <FatalMarkDialog ref="fatalMarkDialog" @update="handleUpdateFatalMark"></FatalMarkDialog>
   </div>
 </template>
@@ -245,7 +244,7 @@
 
       const isManager = ref(false) // 是否是管理员登录，非管理员不能删除工作令
 
-      const previewCheckDialog = ref<any>(null)
+      const previewCheckDialogRef = ref<InstanceType<typeof DataPreviewCheckDialog> | null>(null);
       const fatalMarkDialog = ref<any>(null)
 
       const dateFilter = ref('')
@@ -488,7 +487,7 @@
 
       const handlePreview = (workflow: WorkflowDef) => {
         console.log('handlePreview: ' + workflow.ID)
-        previewCheckDialog.value.showDialog(workflow)
+        previewCheckDialogRef.value.showDialog(workflow)
       }
 
       const handleShowFatalMark = (workflow: WorkflowDef) => {
@@ -723,7 +722,7 @@
         workflowType,
         printing,
         isManager,
-        previewCheckDialog,
+        previewCheckDialogRef,
         fatalMarkDialog,
         dateFilter,
 

@@ -16,7 +16,7 @@
             v-loading.fullscreen.lock="printing"
             element-loading-text="打印中..."
             type="primary"
-            @click="genReport"
+            @click="(evt)=>genReport('demo')"
           >
             报告打印
           </el-button>
