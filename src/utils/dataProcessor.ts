@@ -178,7 +178,7 @@ function assignVoltageRatio(voltageRatio: VoltageRatioDef, workflow: WorkflowDef
   try {
     let range = 0.5
     // viewData.standardValue = '±0.5'
-    const v = workflow.ImpedanceS * 0.1
+    const v = getNumber(workflow.ImpedanceS) * 0.1
     if (v < 0.5) {
       // viewData.standardValue = '±' + v
       range = v
@@ -358,7 +358,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    * FSYD=(FPJ2/FSBZ-1)*100
    */
   processIgnoreError(() => {
-    const value = (parseFloat(load.fpj2) / load.fsbz - 1) * 100
+    const value = (parseFloat(load.fpj2) / getNumber(load.fsbz) - 1) * 100
     load.fsyd = isNaN(value) ? '' : floatFormat(value, 2)
   })
 
@@ -452,7 +452,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    * DYYD=(FUK/ZKBZ-1)*100
    */
   processIgnoreError(() => {
-    const value = (parseFloat(load.fuk) / load.zkbz - 1) * 100
+    const value = (parseFloat(load.fuk) / getNumber(load.zkbz) - 1) * 100
     load.dyyd = isNaN(value) ? '' : floatFormat(value, 2)
   })
 
@@ -464,7 +464,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
     if (workflow.WorkflowType !== '双低压') {
       return
     }
-    const value = (parseFloat(load.fuk_1) / load.zkbz - 1) * 100
+    const value = (parseFloat(load.fuk_1) / getNumber(load.zkbz) - 1) * 100
     load.dyyd_1 = isNaN(value) ? '' : floatFormat(value, 2)
   })
 
@@ -476,7 +476,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
     if (workflow.WorkflowType !== '双低压') {
       return
     }
-    const value = (parseFloat(load.fuk_2) / load.zkbz1 - 1) * 100
+    const value = (parseFloat(load.fuk_2) / getNumber(load.zkbz1) - 1) * 100
     load.dyyd_2 = isNaN(value) ? '' : floatFormat(value, 2)
   })
 }
@@ -500,7 +500,7 @@ function assignNoLoad(noLoad: NoLoadDef, workflow: WorkflowDef) {
    * KSYD=(KPJ/KSBZ-1)*100
    */
   processIgnoreError(() => {
-    const ksyd = (parseFloat(noLoad.kpj) / noLoad.ksbz - 1) * 100
+    const ksyd = (parseFloat(noLoad.kpj) / getNumber(noLoad.ksbz) - 1) * 100
     noLoad.ksyd = isNaN(ksyd) ? '' : floatFormat(ksyd, 2)
   })
 
@@ -518,7 +518,7 @@ function assignNoLoad(noLoad: NoLoadDef, workflow: WorkflowDef) {
    * DLYD=（KIO/IOBZ-1）*100
    */
   processIgnoreError(() => {
-    const dlyd = (parseFloat(noLoad.kio) / noLoad.iobz - 1) * 100
+    const dlyd = (parseFloat(noLoad.kio) / getNumber(noLoad.iobz) - 1) * 100
     noLoad.dlyd = isNaN(dlyd) ? '' : floatFormat(dlyd, 2)
   })
 }

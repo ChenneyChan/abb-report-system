@@ -141,8 +141,8 @@ class Workflow extends WorkflowDef {
 
     this.SoundLevel = parseCell(sheet, 'H30')
     this.PartialDischarge = parseCell(sheet, 'H31')
-    this.NoLoadCurrentS = getNumber(parseCell(sheet, 'H29'))
-    this.NoLoadCurrentD = getNumber(parseCell(sheet, 'L29'))
+    this.NoLoadCurrentS = parseCell(sheet, 'H29')
+    this.NoLoadCurrentD = parseCell(sheet, 'L29')
     this.ResistanceAO = getNumber(parseCell(sheet, 'U26'))
     this.ResistanceBO = getNumber(parseCell(sheet, 'U27'))
     this.ResistanceCO = getNumber(parseCell(sheet, 'U28'))
@@ -154,20 +154,20 @@ class Workflow extends WorkflowDef {
       this.HWTempRise = getNumber(parseCell(sheet, 'H27'))
       this.LWTempRise = getNumber(parseCell(sheet, 'H28'))
       var ResistanceHW = !isDLVSamePower ? parseCell(sheet, 'Q22') : parseCell(sheet, 'Q22').split('-')[0]
-      this.ResistanceHW = getNumber(ResistanceHW) 
+      this.ResistanceHW = ResistanceHW 
       if (!isDLVSamePower) {
         this.ResistanceYW = null
-        this.ResistanceLW = getNumber(parseCell(sheet, 'Q24'))
+        this.ResistanceLW = parseCell(sheet, 'Q24')
       } else {
         // 0.002065(d)-0.0006437(y)
         const v = parseCell(sheet, 'Q24').split('-')
-        this.ResistanceYW = getNumber(v[0])
-        this.ResistanceLW = v.length > 1 ? getNumber(v[1]) : null
+        this.ResistanceYW = v[0]
+        this.ResistanceLW = v.length > 1 ? v[1] : ''
       }
-      this.NoLoadLossesS = getNumber(parseCell(sheet, 'H23'))
-      this.NoLoadLossesD = getNumber(parseCell(sheet, 'L23'))
-      this.ImpedanceD = getNumber(parseCell(sheet, 'L25'))
-      this.ImpedanceS = getNumber(parseCell(sheet, 'H25'))
+      this.NoLoadLossesS = parseCell(sheet, 'H23')
+      this.NoLoadLossesD = parseCell(sheet, 'L23')
+      this.ImpedanceD = parseCell(sheet, 'L25')
+      this.ImpedanceS = parseCell(sheet, 'H25')
       this.ImpedanceYS = !isDLVSamePower ? null : this.ImpedanceS
       this.ResistanceAO2 = !isDLVSamePower ? null : this.ResistanceAO
       this.ResistanceBO2 = !isDLVSamePower ? null : this.ResistanceBO
@@ -178,14 +178,14 @@ class Workflow extends WorkflowDef {
       this.CoreTempRise = getNumber(parseCell(sheet, 'H25'))
       this.HWTempRise = getNumber(parseCell(sheet, 'H26'))
       this.LWTempRise = getNumber(parseCell(sheet, 'H27'))
-      this.ResistanceHW = getNumber(parseCell(sheet, 'Q20'))
-      this.ResistanceYW = getNumber(parseCell(sheet, 'Q22'))
-      this.ResistanceLW = getNumber(parseCell(sheet, 'Q24'))
-      this.NoLoadLossesS = getNumber(parseCell(sheet, 'H21'))
-      this.NoLoadLossesD = getNumber(parseCell(sheet, 'L21'))
-      this.ImpedanceS = getNumber(parseCell(sheet, 'H23'))
-      this.ImpedanceD = getNumber(parseCell(sheet, 'L23'))
-      this.ImpedanceYS = getNumber(parseCell(sheet, 'H24'))
+      this.ResistanceHW = parseCell(sheet, 'Q20')
+      this.ResistanceYW = parseCell(sheet, 'Q22')
+      this.ResistanceLW = parseCell(sheet, 'Q24')
+      this.NoLoadLossesS = parseCell(sheet, 'H21')
+      this.NoLoadLossesD = parseCell(sheet, 'L21')
+      this.ImpedanceS = parseCell(sheet, 'H23')
+      this.ImpedanceD = parseCell(sheet, 'L23')
+      this.ImpedanceYS = parseCell(sheet, 'H24')
       this.ResistanceAO2 = getNumber(parseCell(sheet, 'U29'))
       this.ResistanceBO2 = getNumber(parseCell(sheet, 'U30'))
       this.ResistanceCO2 = getNumber(parseCell(sheet, 'U31'))
@@ -215,23 +215,23 @@ class Workflow extends WorkflowDef {
       const totalLossH = parseCell(sheet, 'H' + totalLossIndex)
       const totalLoss = totalLossK && totalLossK.trim() != '' ? totalLossK : totalLossH
       if (getNumber(this.RefTemperature) == 75) {
-        this.LoadLosses75S = getNumber(loadLoss)
-        this.TotalLosses75S = getNumber(totalLoss)
+        this.LoadLosses75S = loadLoss
+        this.TotalLosses75S = totalLoss
       } else {
-        this.LoadLosses145S = getNumber(loadLoss)
-        this.TotalLosses145S = getNumber(totalLoss)
+        this.LoadLosses145S = loadLoss
+        this.TotalLosses145S = totalLoss
       }
       console.log('loass_k ' + loadLossK + ' ' + totalLossK)
       console.log('loass_h ' + loadLossH + ' ' + totalLossH)
     } else {
-      this.LoadLosses75S = getNumber(parseCell(sheet, 'H' + loadLossIndex))
-      this.LoadLosses75D = getNumber(parseCell(sheet, 'L' + loadLossIndex))
-      this.LoadLosses145S = getNumber(parseCell(sheet, 'K' + loadLossIndex))
-      this.LoadLosses145D = getNumber(parseCell(sheet, 'O' + loadLossIndex))
-      this.TotalLosses75S = getNumber(parseCell(sheet, 'H' + totalLossIndex))
-      this.TotalLosses75D = getNumber(parseCell(sheet, 'L' + totalLossIndex))
-      this.TotalLosses145S = getNumber(parseCell(sheet, 'K' + totalLossIndex))
-      this.TotalLosses145D = getNumber(parseCell(sheet, 'O' + totalLossIndex))
+      this.LoadLosses75S = parseCell(sheet, 'H' + loadLossIndex)
+      this.LoadLosses75D = parseCell(sheet, 'L' + loadLossIndex)
+      this.LoadLosses145S = parseCell(sheet, 'K' + loadLossIndex)
+      this.LoadLosses145D = parseCell(sheet, 'O' + loadLossIndex)
+      this.TotalLosses75S = parseCell(sheet, 'H' + totalLossIndex)
+      this.TotalLosses75D = parseCell(sheet, 'L' + totalLossIndex)
+      this.TotalLosses145S = parseCell(sheet, 'K' + totalLossIndex)
+      this.TotalLosses145D = parseCell(sheet, 'O' + totalLossIndex)
     }
 
     // 计算分接电压

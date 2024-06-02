@@ -229,7 +229,7 @@
         viewData = previewData.value[Index.idVoltageRatioDeviation]
         try {
           let range = 0.5
-          const v = workflow.ImpedanceS * 0.1
+          const v = getNumber(workflow.ImpedanceS) * 0.1
           if (v < 0.5) {
             range = v
           }
@@ -325,7 +325,7 @@
             ) {
               viewData.conclusion = parseFloat(value.ksyd) <= 0
             } else {
-              viewData.conclusion = parseFloat(value.kpj) <= ksbz * 1.15
+              viewData.conclusion = parseFloat(value.kpj) <= getNumber(ksbz) * 1.15
             }
 
             // 空载电流
@@ -344,7 +344,7 @@
               iobz.indexOf('≦') >= 0 ||
               iobz.indexOf('≤') >= 0
             ) {
-              viewData.conclusion = parseFloat(value.dlyd) <= iobz * 1.3
+              viewData.conclusion = parseFloat(value.dlyd) <= getNumber(iobz) * 1.3
             } else {
               viewData.conclusion = parseFloat(value.dlyd) <= 0
             }
@@ -374,7 +374,7 @@
             ) {
               viewData.conclusion = parseFloat(value.fsyd) <= 0
             } else {
-              viewData.conclusion = parseFloat(value.fpj2) <= fsbz * 1.15
+              viewData.conclusion = parseFloat(value.fpj2) <= getNumber(fsbz) * 1.15
             }
           }
         } catch (err) {
@@ -402,11 +402,11 @@
                 const rangeFrom = parseFloat(ranges[0])
                 const rangeTo = parseFloat(ranges[1])
                 viewData.conclusion = v >= rangeFrom && v <= rangeTo
-              } else if (zkbz < 10) {
-                let bz = zkbz
+              } else if (getNumber(zkbz) < 10) {
+                let bz = getNumber(zkbz)
                 viewData.conclusion = v <= bz * 1.1 && v >= bz * 0.9
               } else {
-                let bz = zkbz
+                let bz = getNumber(zkbz)
                 viewData.conclusion = v <= bz * 1.075 && v >= bz * (1 - 0.075)
               }
             }
@@ -439,7 +439,7 @@
             const totalLoss = parseFloat(valueNoLoad.kpj) + parseFloat(valueLoad.fpj2)
             viewData.fieldValue = totalLoss
             // ((KPJ+FPJ2)/ZSH-1)*100
-            const deviation = ((parseFloat(valueNoLoad.kpj) + parseFloat(valueLoad.fpj2)) / zsh - 1) * 100
+            const deviation = ((parseFloat(valueNoLoad.kpj) + parseFloat(valueLoad.fpj2)) / getNumber(zsh) - 1) * 100
             viewData.deviation = floatFormat(deviation, 2)
             // 判断合格依据：ZSH有<或者<=号的，偏差大于+0%不合格；
             // ZSH只有数值的标准+10%，偏差大于不合格;如果ZSH没有值不计算不判断合格不合格
@@ -453,7 +453,7 @@
             ) {
               viewData.conclusion = deviation <= 0
             } else {
-              viewData.conclusion = totalLoss <= zsh * 1.1
+              viewData.conclusion = totalLoss <= getNumber(zsh) * 1.1
             }
           }
         } catch (err) {
