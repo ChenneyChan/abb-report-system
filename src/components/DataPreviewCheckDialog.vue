@@ -315,7 +315,7 @@
             const ksbz = value.ksbz
             // KSYD判断合格依据：KSBZ有<或者<=号的，KSYD大于+0%不合格；
             // KSBZ只有数值的标准+15%，KPJ大于不合格;如果KSBZ没有值不计算不判断合格不合格
-            if (ksbz == null) {
+            if (ksbz == null || ksbz.length == 0) {
               viewData.conclusion = null
             } else if (
               ksbz.indexOf('<') >= 0 ||
@@ -336,7 +336,7 @@
             const iobz = value.iobz
             // IOBZ没有值不判断合格不合格；
             // IOBZ只有数值的标准+30%，DLYD大于不合格；IOBZ有<或者<=的，DLYD大于+0%不合格
-            if (iobz == null) {
+            if (iobz == null || iobz.length == 0) {
               viewData.conclusion = null
             } else if (
               iobz.indexOf('<') >= 0 ||
@@ -364,7 +364,7 @@
             const fsbz = value.fsbz
             // FSYD判断合格依据：FSBZ有<或者<=号的，FSYD大于+0%不合格；
             // FSBZ只有数值的标准+15%，FSYD大于不合格;如果FSBZ没有值不计算不判断合格不合格
-            if (fsbz == null) {
+            if (fsbz == null || fsbz.length == 0) {
               viewData.conclusion = null
             } else if (
               fsbz.indexOf('<') >= 0 ||
@@ -393,7 +393,7 @@
             // 负载试验阻抗电压余度——ZKBZ为空不进行判断，ZKBZ数值小于10时则DYYD在±10%范围内判断合格，
             // ZKBZ数值大于10时则DYYD在±7.5%范围内判断合格，ZKBZ数值有小于号时则DYYD在＜0%范围内判断合格，
             // 如果ZKBZ是个区间（如6~7）的，DYYD超过这个区间不合格
-            if (zkbz == null) {
+            if (zkbz == null || zkbz.length == 0) {
               viewData.conclusion = null
             } else {
               const v = parseFloat(value.fuk)
@@ -443,7 +443,7 @@
             viewData.deviation = floatFormat(deviation, 2)
             // 判断合格依据：ZSH有<或者<=号的，偏差大于+0%不合格；
             // ZSH只有数值的标准+10%，偏差大于不合格;如果ZSH没有值不计算不判断合格不合格
-            if (zsh == null) {
+            if (zsh == null || zsh.length == 0) {
               viewData.conclusion = null
             } else if (
               zsh.indexOf('<') >= 0 ||
