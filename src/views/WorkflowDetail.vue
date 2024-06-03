@@ -5,7 +5,7 @@
     <div v-if="workflow != null" class="border-box">
       <el-form
         label-position="right"
-        label-width="120px"
+        label-width="180px"
         :model="workflow"
         class="m-font-default"
         size="default"
