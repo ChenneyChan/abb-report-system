@@ -76,6 +76,17 @@ export class WorkflowDef {
   HVMaterial = '' // 高压材质
   LVMaterial = '' // 低压材质
   SoundPowerLevel = false // 是否Power类型的SoundLevel
+
+  // 下面是水冷独有的 A32是冷却剂
+  Coolant = '' // 水冷产品，冷却剂   D32
+  FanMode = '' // 水冷产品，风机模式 I32
+  Flow:number = null // 水冷产品，流量，m3/h D33
+  K2: number = null // 水冷产品，k2 I33
+  BackpackPower:number = null // 水冷产品，背包功率 D34
+  TempRiseReference = '' // 水冷产品，温升参考 I34
+  ExternalCirculation = '' // 水冷产品，外循环 O32
+  FirstTempRise = '' // 水冷产品，首台温升 O33
+  BackpackPerformance = '' // 水冷产品，背包性能 O34
 }
 
 export class ExperimentDataFieldDef implements BeanFieldDef {

@@ -8,6 +8,7 @@
             <el-radio-button label="常规产品"></el-radio-button>
             <el-radio-button label="高压串并联"></el-radio-button>
             <el-radio-button label="双低压"></el-radio-button>
+            <el-radio-button label="水冷产品"></el-radio-button>
           </el-radio-group>
         </div>
 
@@ -536,7 +537,7 @@
       }
 
       const recordType = computed(() => {
-        if (recordTypeStr.value === '常规产品') {
+        if (recordTypeStr.value === '常规产品' || recordTypeStr.value === '水冷产品') {
           return 1
         } else if (recordTypeStr.value === '高压串并联') {
           return 2

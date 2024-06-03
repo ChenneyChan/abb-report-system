@@ -65,7 +65,7 @@ class Workflow extends WorkflowDef {
   }
 
   parseSheet(sheet: Sheet, type: string) {
-    if (type != '常规产品' && type != '双低压') {
+    if (type != '常规产品' && type != '双低压' && type != '水冷产品') {
       throw new Error('invalid type ' + type)
     }
     this.WorkflowType = type
@@ -74,7 +74,8 @@ class Workflow extends WorkflowDef {
     const isDLVSamePower = type == '双低压' && parseCell(sheet, 'Q29').indexOf('Rla') < 0
     console.log('isDLVSamePower ' + isDLVSamePower)
 
-    if (type == '常规产品' || isDLVSamePower) {
+    var is_routine = type == '常规产品' || type == '水冷产品'
+    if (is_routine || isDLVSamePower) {
       this.RatedPower = getNumber(parseCell(sheet, 'Q6'))
       this.RatedVoltageHv = getNumber(parseCell(sheet, 'F13'))
       var  ratedVoltageLv = parseCell(sheet, 'F14')
@@ -152,7 +153,7 @@ class Workflow extends WorkflowDef {
 
     let loadLossIndex = ''
     let totalLossIndex = ''
-    if (type == '常规产品' || isDLVSamePower) {
+    if (is_routine || isDLVSamePower) {
       this.CoreTempRise = getNumber(parseCell(sheet, 'H26'))
       this.HWTempRise = getNumber(parseCell(sheet, 'H27'))
       this.LWTempRise = getNumber(parseCell(sheet, 'H28'))
@@ -246,8 +247,8 @@ class Workflow extends WorkflowDef {
       parseTappingVoltage(sheet, 'Q16'),
       parseTappingVoltage(sheet, 'Q17'),
       parseTappingVoltage(sheet, 'Q18'),
-      type == '常规产品' || isDLVSamePower ? parseTappingVoltage(sheet, 'Q19') : 'NULL',
-      type == '常规产品' || isDLVSamePower ? parseTappingVoltage(sheet, 'Q20') : 'NULL'
+      is_routine || isDLVSamePower ? parseTappingVoltage(sheet, 'Q19') : 'NULL',
+      is_routine || isDLVSamePower ? parseTappingVoltage(sheet, 'Q20') : 'NULL'
     ]
     let tvString = ''
     for (const v of tappingVoltages) {
@@ -256,6 +257,19 @@ class Workflow extends WorkflowDef {
     tvString = tvString.trim()
     this.TappingVoltages = tvString
     console.log(`TappingVoltages = ${tvString}`)
+
+    // 解析水冷字段
+    if (type === '水冷产品') {
+      this.Coolant = parseCell(sheet, 'D32')
+      this.FanMode = parseCell(sheet, 'I32')
+      this.Flow = parseFloat(parseCell(sheet, 'D33'))
+      this.K2 = parseFloat(parseCell(sheet, 'I33'))
+      this.BackpackPower = parseFloat(parseCell(sheet, 'D34'))
+      this.TempRiseReference = parseCell(sheet, 'I34')
+      this.ExternalCirculation = parseCell(sheet, 'O32')
+      this.FirstTempRise = parseCell(sheet, 'O33')
+      this.BackpackPerformance = parseCell(sheet, 'O34')
+    }
 
     this.HVMaterial = 'Cu'
     this.LVMaterial = 'Cu'

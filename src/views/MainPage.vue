@@ -240,7 +240,8 @@
       const workflowTypes = ref([
         { value: '常规产品', label: '常规产品' },
         // { value: '高压串并联', label: '高压串并联' },
-        { value: '双低压', label: '双低压' }
+        { value: '双低压', label: '双低压' },
+        { value: '水冷产品', label: '水冷产品' }
       ])
 
       const isManager = ref(false) // 是否是管理员登录，非管理员不能删除工作令

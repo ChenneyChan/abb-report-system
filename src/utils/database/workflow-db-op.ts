@@ -67,10 +67,12 @@ function update(workflow: WorkflowDef, isNew: boolean): Promise<OkPacket> {
           'ProtectionDegree, FirstOrderNo, ResistanceHW, ResistanceLW, LoadLosses75S, LoadLosses75D, LoadLosses145S, LoadLosses145D, NoLoadLossesS, ' +
           'NoLoadLossesD, TotalLosses75S, TotalLosses75D, TotalLosses145S, TotalLosses145D, ImpedanceS, ImpedanceD, NoLoadCurrentS, NoLoadCurrentD, ' +
           'RatedVoltageInterval, Remark, RefTemperature, WorkflowType, FatalMark, HVMaterial, LVMaterial, TappingVoltages, SoundPowerLevel, ' +
-          'RatedPower1, RatedPower2, RatedVoltageYv, RatedCurrentYv, ResistanceAO2, ResistanceBO2, ResistanceCO2, ResistanceYW, ImpedanceYS'
+          'RatedPower1, RatedPower2, RatedVoltageYv, RatedCurrentYv, ResistanceAO2, ResistanceBO2, ResistanceCO2, ResistanceYW, ImpedanceYS, ' +
+          'Coolant, FanMode, Flow, K2, BackpackPower, TempRiseReference, ExternalCirculation, FirstTempRise, BackpackPerformance'
         const masks =
           '?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ' +
           '?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ' +
+          '?, ?, ?, ?, ?, ?, ?, ?, ?, ' +
           '?, ?, ?, ?, ?, ?, ?, ?, ?'
         let addSql
         let addSqlParams
@@ -139,7 +141,16 @@ function update(workflow: WorkflowDef, isNew: boolean): Promise<OkPacket> {
             workflow.ResistanceBO2,
             workflow.ResistanceCO2,
             workflow.ResistanceYW,
-            workflow.ImpedanceYS
+            workflow.ImpedanceYS,
+            workflow.Coolant,
+            workflow.FanMode,
+            workflow.Flow,
+            workflow.K2,
+            workflow.BackpackPower,
+            workflow.TempRiseReference,
+            workflow.ExternalCirculation,
+            workflow.FirstTempRise,
+            workflow.BackpackPerformance 
           ]
         } else {
           addSql =
@@ -152,7 +163,8 @@ function update(workflow: WorkflowDef, isNew: boolean): Promise<OkPacket> {
             'LoadLosses145S = ?, LoadLosses145D = ?, NoLoadLossesS = ?, NoLoadLossesD = ?, TotalLosses75S = ?, TotalLosses75D = ?, ' +
             'TotalLosses145S = ?, TotalLosses145D = ?, ImpedanceS = ?, ImpedanceD = ?, NoLoadCurrentS = ?, NoLoadCurrentD = ?, ' +
             'RatedVoltageInterval = ?, Remark = ?, RefTemperature = ?, WorkflowType = ?, FatalMark = ?, HVMaterial = ?, LVMaterial = ?, SoundPowerLevel = ?, ' +
-            'RatedPower1 = ?, RatedPower2 = ?, RatedVoltageYv = ?, RatedCurrentYv = ?, ResistanceAO2 = ?, ResistanceBO2 = ?, ResistanceCO2 = ?, ResistanceYW = ?, ImpedanceYS = ?' +
+            'RatedPower1 = ?, RatedPower2 = ?, RatedVoltageYv = ?, RatedCurrentYv = ?, ResistanceAO2 = ?, ResistanceBO2 = ?, ResistanceCO2 = ?, ResistanceYW = ?, ImpedanceYS = ?, ' +
+            'Coolant = ?, FanMode = ?, Flow = ?, K2 = ?, BackpackPower = ?, TempRiseReference = ?, ExternalCirculation = ?, FirstTempRise = ?, BackpackPerformance = ?'
             ' WHERE ID = ?'
           addSqlParams = [
             workflow.RatedPower,
@@ -216,6 +228,15 @@ function update(workflow: WorkflowDef, isNew: boolean): Promise<OkPacket> {
             workflow.ResistanceCO2,
             workflow.ResistanceYW,
             workflow.ImpedanceYS,
+            workflow.Coolant,
+            workflow.FanMode,
+            workflow.Flow,
+            workflow.K2,
+            workflow.BackpackPower,
+            workflow.TempRiseReference,
+            workflow.ExternalCirculation,
+            workflow.FirstTempRise,
+            workflow.BackpackPerformance,
             workflow.ID
           ]
         }
