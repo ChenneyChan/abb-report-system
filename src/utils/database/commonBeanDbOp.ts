@@ -75,7 +75,7 @@ class CommonBeanDbOp<T> {
   private updateInsert(beanItem, beanFieldDef: BeanFieldDef[], isNew: boolean): Promise<OkPacket> {
     return new Promise((resolve, reject) => {
       const keyDefs = beanFieldDef.filter((i) => i.key)
-      if (keyDefs.length != 1) {
+      if (keyDefs.length < 1) {
         logger.info(`key size error for table ${this.tableName}, keySize = ${keyDefs.length}`)
         reject(new Error(`invalid key size ${keyDefs.length}`))
         return
@@ -97,11 +97,11 @@ class CommonBeanDbOp<T> {
       } else {
         sqlOption = `UPDATE ${this.tableName} SET `
 
-        let keyDef = null
+        let keyDefs = []
         let first = true
         for (let index = 0; index < beanDef.length; index++) {
           if (beanDef[index].key) {
-            keyDef = beanDef[index]
+            keyDefs.push(beanDef[index])
             continue
           }
           if (first) {
@@ -113,8 +113,12 @@ class CommonBeanDbOp<T> {
           sqlFieldValues.push(valueOfKey(beanItem, beanDef[index].name))
         }
 
-        sqlOption += ` WHERE ${keyDef.name} = ?`
-        sqlFieldValues.push(valueOfKey(beanItem, keyDef.name))
+        sqlOption += ` WHERE ${keyDefs[0].name} = ?`
+        sqlFieldValues.push(valueOfKey(beanItem, keyDefs[0].name))
+        for (let i = 1; i < keyDefs.length; i++) {
+          sqlOption += ` AND ${keyDefs[i].name} = ?`
+          sqlFieldValues.push(valueOfKey(beanItem, keyDefs[i].name))
+        }
       }
       logger.info(`sql = ${sqlOption}`)
 
