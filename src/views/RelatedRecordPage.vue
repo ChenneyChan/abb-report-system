@@ -125,6 +125,10 @@
             @onEditDone="onNoiseEditDone"
           ></record-detail-panel>
         </el-tab-pane>
+        <el-tab-pane label="功率分析仪">
+          <!--噪声 -->
+          <voltage-current-panel workflow_id="SHUILENG_002" :record-type="recordType" />
+        </el-tab-pane>
       </el-tabs>
     </div>
   </div>
@@ -137,6 +141,7 @@
   import { ExperimentDataFieldDef, WorkflowDef } from '@renderer/types'
   import BeanDetailHead from '@renderer/components/CommonlHeader.vue'
   import RecordDetailPanel from '@renderer/components/RecordDetailPanel.vue'
+  import VoltageCurrentPanel from '@renderer/components/VoltageCurrentPanel.vue'
   import { VoltageRatio, VoltageRatioDef, VoltageRatioFieldsDef } from '../utils/bean/voltage-ratio'
   import { DCResistance, DCResistanceDef, DCResistanceFieldsDef } from '@renderer/utils/bean/d-c-resistance'
   import { Induction, InductionDef, InductionFieldsDef } from '@renderer/utils/bean/induction'
@@ -160,7 +165,7 @@
 
   export default defineComponent({
     name: 'VoltageRatioDetail',
-    components: { BeanDetailHead, RecordDetailPanel },
+    components: { BeanDetailHead, RecordDetailPanel, VoltageCurrentPanel },
     setup() {
       const logger = getLogger('related-record-page')
       const state = reactive({
