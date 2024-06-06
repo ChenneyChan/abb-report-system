@@ -470,7 +470,13 @@
             if (err.code === 'ER_DUP_ENTRY') {
               message = '<strong>工作令编号重复，请输入唯一的工作令编号</strong>'
             } else {
-              message = `<strong>数据${status.value}失败，请重试</strong><br/><strong>错误码：</strong>${err.code}<br/><strong>错误信息：</strong>${err.sqlMessage}`
+              if (err.code === 'WARN_DATA_TRUNCATED') {
+                const regex = /'(.*?)'/g;
+                let match = regex.exec(err.sqlMessage)
+                console.log(match[0])
+                message = `<strong>数据${status.value}失败，请重试</strong><br/><strong>错误码：</strong>${err.code}<br/><strong>错误信息：</strong>${match[0]}字段错误`
+              } else
+                message = `<strong>数据${status.value}失败，请重试</strong><br/><strong>错误码：</strong>${err.code}<br/><strong>错误信息：</strong>${err.sqlMessage}`
             }
             ElNotification({
               title,
