@@ -290,3 +290,37 @@ CREATE TABLE IF NOT EXISTS `inductionRecord` (
   FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
   )ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
+
+CREATE TABLE IF NOT EXISTS `commonTempRiseConfigRecord` (
+  `ID` VARCHAR(16) NOT NULL COMMENT "试验ID",
+  `workflow_id` VARCHAR(16) NOT NULL COMMENT "工作令ID",
+  `testing_phase` VARCHAR(8) NOT NULL COMMENT "试验阶段",
+  `testing_status` VARCHAR(8) NOT NULL COMMENT "试验状态",
+  `datetime` DATETIME COMMENT "试验时间",
+  PRIMARY KEY (`ID`),
+  FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
+)ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE `commonTempRiseTestRecord` (
+    `ID` VARCHAR(16) NOT NULL COMMENT '试验ID',
+    `Timestamp` DATETIME NOT NULL COMMENT '数据采集试验',
+    `ua` FLOAT,
+    `ub` FLOAT,
+    `uc` FLOAT,
+    `u3` FLOAT,
+    `ia` FLOAT,
+    `ib` FLOAT,
+    `ic` FLOAT,
+    `i3` FLOAT,
+    `p3` FLOAT,
+    `AmbientATemperature`  FLOAT,
+    `AmbientBTemperature`  FLOAT,
+    `AmbientCTemperature`  FLOAT,
+    `AmbientDTemperature`  FLOAT,
+    `WindingATemperature` FLOAT,
+    `WindingBTemperature` FLOAT,
+    `WindingCTemperature` FLOAT,
+    `CoreTemperature` FLOAT,
+    PRIMARY KEY (`ID`, `Timestamp`),
+    FOREIGN KEY (`ID`) REFERENCES `commonTempRiseConfigRecord`(`ID`) on update cascade on delete cascade
+)ENGINE=InnoDB DEFAULT CHARSET=utf8;
