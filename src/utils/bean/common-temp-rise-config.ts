@@ -1,0 +1,79 @@
+// 负载实验
+import { ExperimentDataFieldDef } from '@renderer/types'
+import { MysqlError, OkPacket } from 'mysql'
+import CommonBeanDbOp from '@renderer/utils/database/commonBeanDbOp'
+
+const tableName = 'commonTempRiseConfigRecord'
+
+/**
+ * 数据结构定义
+ */
+export class CommonTempRiseConfigDef {
+  id: string
+  workflow_id: string
+  testing_phase: string
+  testing_status: number
+  datetime: number
+}
+
+/**
+ * 数据库字段映射
+ */
+// routine_desc：常规字段名称，hv_spc_desc：高压串并联字段名称，dlv_desc：双低压字段名称
+export const CommonTempRiseConfigFieldsDef: ExperimentDataFieldDef[] = [
+  { name: 'ID', routine_desc: '温升试验编号', hv_spc_desc: '温升试验编号', dlv_desc: '温升试验编号', key: true },
+  { name: 'workflow_id', routine_desc: '工作令编号', hv_spc_desc: '工作令编号', dlv_desc: '工作令编号', key: false },
+  { name: 'testing_phase', routine_desc: '试验阶段', hv_spc_desc: '试验阶段', dlv_desc: '试验阶段', key: false },
+  { name: 'testing_status', routine_desc: '试验状态', hv_spc_desc: '试验状态', dlv_desc: '试验状态', key: false },
+]
+
+/**
+ * 将数据结构封装成类，实现数据库操作封装
+ */
+export class CommonTempRiseConfig {
+  static dbOp = new CommonBeanDbOp<CommonTempRiseConfigDef>(tableName)
+  constructor() {
+    // 检查是否有重名字段
+    const names: string[] = CommonTempRiseConfigFieldsDef.map((item) => {
+      return item.name
+    })
+    console.log(CommonTempRiseConfigFieldsDef.length)
+    console.log(names.length)
+
+    names.forEach((name, index) => {
+      for (let j = index + 1; j < names.length; j++) {
+        if (name === names[j]) {
+          console.error(`duplicate name ${name} i ${index} j ${j}`)
+        }
+      }
+    })
+  }
+
+  toString() {
+    console.log(this)
+  }
+
+  static insertDb(bean: CommonTempRiseConfigDef, callback: (err: MysqlError | null, result?: OkPacket) => void) {
+    console.log('try insert to db')
+
+    this.dbOp
+      .insert(bean, CommonTempRiseConfigFieldsDef)
+      .then((result) => callback(null, result))
+      .catch((error) => callback(error))
+  }
+
+  static updateDb(bean: CommonTempRiseConfigDef, callback: (err: MysqlError | null, result?: OkPacket) => void) {
+    this.dbOp
+      .update(bean, CommonTempRiseConfigFieldsDef)
+      .then((result) => callback(null, result))
+      .catch((error) => callback(error))
+  }
+
+  static getByWorkflowId(id: string): Promise<CommonTempRiseConfigDef[]> {
+    return this.dbOp.query(`workflow_id = "${id}"`)
+  }
+
+  static getByKey(workflow_id: string, testing_phase: string, testing_status: string): Promise<CommonTempRiseConfigDef[]> {
+    return this.dbOp.query(`workflow_id = "${workflow_id}" AND testing_phase = "${testing_phase}" AND testing_status = "${testing_status}"`)
+  }
+}
