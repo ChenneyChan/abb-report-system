@@ -13,10 +13,18 @@
             </el-button-group>
         </div>
     </div>
+    <div class="control-field">
+        <el-select v-model="testingPhaseValue" placeholder="Select" style="width: 120px" @change="testingKeyChange">
+            <el-option v-for="item in testingPhaseOptions" :key="item.value" :label="item.label" :value="item.value" />
+        </el-select>
 
-    <div ref="formBox" v-for="(config, index) in configs">
-        <el-form label-position="right" label-width="200px" :model="config" class="m-font-default"
-            size="default">
+        <el-select v-model="testingStatusValue" placeholder="Select" style="width: 120px" @change="testingKeyChange">
+            <el-option v-for="item in testingStatusOptions" :key="item.value" :label="item.label" :value="item.value" />
+        </el-select>
+    </div>
+
+    <div ref="formBox">
+        <el-form label-position="right" label-width="200px" :model="config" class="m-font-default" size="default">
             <el-row :gutter="20">
                 <el-col v-for="(field, index) in beanFieldDef" v-show="(recordType === 1 && field.routine_desc !== 'none') ||
                     (recordType === 2 && field.hv_spc_desc !== 'none') ||
@@ -34,12 +42,45 @@
         </el-form>
         <el-divider />
     </div>
+
+    <div class="key-field">
+        <el-table :data="recordData" style="width: 100%">
+            <el-table-column prop="Timestamp" label="时间戳" width="100" :formatter="timestampformatter" />
+            <el-table-column label="电压数据">
+                <el-table-column prop="ua" label="A相" width="100" />
+                <el-table-column prop="ub" label="B相" width="100" />
+                <el-table-column prop="uc" label="C相" width="100" />
+                <el-table-column prop="u3" label="平均" width="100" />
+            </el-table-column>
+            <el-table-column label="电流数据">
+                <el-table-column prop="ia" label="A相" width="100" />
+                <el-table-column prop="ib" label="B相" width="100" />
+                <el-table-column prop="ic" label="C相" width="100" />
+                <el-table-column prop="i3" label="平均" width="100" />
+            </el-table-column>
+            <el-table-column prop="p3" label="总损耗" width="100" />
+            <el-table-column label="绕组温度">
+                <el-table-column prop="WindingATemperature" label="A" width="100" />
+                <el-table-column prop="WindingBTemperature" label="B" width="100" />
+                <el-table-column prop="WindingCTemperature" label="C" width="100" />
+            </el-table-column>
+            <el-table-column prop="CoreTemperature" label="铁心温度" width="100" />
+            <el-table-column label="环境温度">
+                <el-table-column prop="AmbientATemperature" label="A" width="100" />
+                <el-table-column prop="AmbientBTemperature" label="B" width="100" />
+                <el-table-column prop="AmbientCTemperature" label="C" width="100" />
+                <el-table-column prop="AmbientDTemperature" label="D" width="100" />
+            </el-table-column>
+        </el-table>
+    </div>
 </template>
 
 <script lang="ts">
 import { ExperimentDataFieldDef } from '@renderer/types';
 import { defineComponent, nextTick, onMounted, ref } from 'vue'
 import { CommonTempRiseConfigDef, CommonTempRiseConfigFieldsDef, CommonTempRiseConfig } from '@renderer/utils/bean/common-temp-rise-config';
+import { CommonTempRiseTestRecord, CommonTempRiseTestRecordDef } from '@renderer/utils/bean/common-temp-rise-record';
+import { TableColumnCtx } from 'element-plus';
 
 export default defineComponent({
     name: 'CommonTempRisePanel',
@@ -73,17 +114,61 @@ export default defineComponent({
             editable.value = false
         }
 
-        const configs = ref<CommonTempRiseConfigDef[]>([])
+        const testingKeyChange = () => {
+            console.log('selection key change')
+            updateRecords()
+        }
+
+        const timestampformatter = (row: CommonTempRiseTestRecordDef, column: TableColumnCtx<CommonTempRiseTestRecordDef>) => {
+            return '1122'
+        }
+
+        const config = ref<CommonTempRiseConfigDef>()
+
+        const recordData = ref<CommonTempRiseTestRecordDef[]>([])
+
+        const testingPhaseValue = ref('空载')
+        const testingPhaseOptions = ref([
+            {
+                value: '空载',
+                label: '空载',
+            },
+            {
+                value: '负载',
+                label: '负载',
+            },
+        ])
+
+        const testingStatusValue = ref('本体')
+        const testingStatusOptions = ref([
+            {
+                value: '本体',
+                label: '本体',
+            },
+            {
+                value: '罩壳',
+                label: '罩壳',
+            },
+        ])
+
+        const updateRecords = () => {
+            CommonTempRiseConfig.getByKey(props.workflow_id, testingPhaseValue.value, testingStatusValue.value).then((vs) => {
+                var _vs = vs
+                if (_vs == null || _vs.length == 0) {
+                    config.value = new CommonTempRiseConfigDef()
+                    recordData.value = null
+                } else {
+                    config.value = _vs[0]
+                    CommonTempRiseTestRecord.getById(_vs[0].ID).then((v) => {
+                        recordData.value = v
+                    })
+                }
+            })
+        }
 
         onMounted(() => {
             console.log('CommonTempRisePanel workflow_id = ' + props.workflow_id)
-            CommonTempRiseConfig.getByWorkflowId(props.workflow_id).then((vs) => {
-                var _vs = vs
-                if (_vs == null || _vs.length == 0) {
-                    _vs = [new CommonTempRiseConfigDef()]
-                }
-                configs.value = _vs
-            })
+            updateRecords()
             nextTick(() => {
                 if (formBox.value != null) {
                     // console.log(formBox.value)
@@ -96,7 +181,7 @@ export default defineComponent({
             })
         })
 
-        return { title, formBox, editable, beanFieldDef, configs, submit }
+        return { title, formBox, editable, beanFieldDef, config, recordData, testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, submit, testingKeyChange, timestampformatter }
     }
 })
 </script>

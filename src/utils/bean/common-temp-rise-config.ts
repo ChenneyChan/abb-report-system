@@ -9,7 +9,7 @@ const tableName = 'commonTempRiseConfigRecord'
  * 数据结构定义
  */
 export class CommonTempRiseConfigDef {
-  id: string
+  ID: string
   workflow_id: string
   testing_phase: string
   testing_status: number
