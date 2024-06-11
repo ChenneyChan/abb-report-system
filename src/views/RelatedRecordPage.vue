@@ -129,6 +129,9 @@
           <!--噪声 -->
           <voltage-current-panel workflow_id="SHUILENG_002" :record-type="recordType" />
         </el-tab-pane>
+        <el-tab-pane label="常规温升">
+          <common-temp-rise-panel workflow_id="0X00AFAC-1001" :record-type="recordType" />
+        </el-tab-pane>
       </el-tabs>
     </div>
   </div>
@@ -142,6 +145,7 @@
   import BeanDetailHead from '@renderer/components/CommonlHeader.vue'
   import RecordDetailPanel from '@renderer/components/RecordDetailPanel.vue'
   import VoltageCurrentPanel from '@renderer/components/VoltageCurrentPanel.vue'
+  import CommonTempRisePanel from '@renderer/components/CommonTempRisePanel.vue'
   import { VoltageRatio, VoltageRatioDef, VoltageRatioFieldsDef } from '../utils/bean/voltage-ratio'
   import { DCResistance, DCResistanceDef, DCResistanceFieldsDef } from '@renderer/utils/bean/d-c-resistance'
   import { Induction, InductionDef, InductionFieldsDef } from '@renderer/utils/bean/induction'
@@ -165,7 +169,7 @@
 
   export default defineComponent({
     name: 'VoltageRatioDetail',
-    components: { BeanDetailHead, RecordDetailPanel, VoltageCurrentPanel },
+    components: { BeanDetailHead, RecordDetailPanel, VoltageCurrentPanel, CommonTempRisePanel },
     setup() {
       const logger = getLogger('related-record-page')
       const state = reactive({
