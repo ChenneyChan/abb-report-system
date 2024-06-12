@@ -296,6 +296,7 @@ CREATE TABLE IF NOT EXISTS `commonTempRiseConfigRecord` (
   `workflow_id` VARCHAR(16) NOT NULL COMMENT "工作令ID",
   `testing_phase` VARCHAR(8) NOT NULL COMMENT "试验阶段",
   `testing_status` VARCHAR(8) NOT NULL COMMENT "试验状态",
+  `testing_index` INT NOT NULL COMMENT "试验次数",
   `datetime` DATETIME COMMENT "试验时间",
   PRIMARY KEY (`ID`),
   FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade

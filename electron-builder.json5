@@ -1,9 +1,9 @@
 // @see - https://www.electron.build/configuration/configuration
 {
   "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
-  "appId": "YourAppID",
+  "appId": "com.cheney.abb",
   "asar": true,
-  "productName": "YourAppName",
+  "productName": "ABBReportSystemII",
   "directories": {
     "output": "release/${version}"
   },

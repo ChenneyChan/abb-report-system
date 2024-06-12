@@ -69,6 +69,26 @@
             @onEditDone="onDCResistanceEditDone"
           ></record-detail-panel>
         </el-tab-pane>
+        <el-tab-pane label="绝缘">
+          <!--绝缘 -->
+          <record-detail-panel
+            title="绝缘"
+            :bean-field-def="insulationFieldDef"
+            :bean-data="insulation"
+            :record-type="recordType"
+            @onEditDone="onInsulationEditDone"
+          ></record-detail-panel>
+        </el-tab-pane>
+        <el-tab-pane label="外施耐压">
+          <!--外施耐压 -->
+          <record-detail-panel
+            title="外施耐压"
+            :bean-field-def="pressureFieldDef"
+            :bean-data="pressure"
+            :record-type="recordType"
+            @onEditDone="onPressureEditDone"
+          ></record-detail-panel>
+        </el-tab-pane>
         <el-tab-pane label="局放">
           <!--局放 -->
           <record-detail-panel
@@ -286,33 +306,33 @@
         // }
         // state.noiseFieldDef = NoiseFieldsDef
 
-        // // 耐压 pressure
-        // try {
-        //   const pressures = await Pressure.getByWorkflowId(workflow.ID)
-        //   if (pressures.length != 1) {
-        //     state.pressure = new PressureDef()
-        //     state.pressure.workflow_id = workflow.ID
-        //   } else state.pressure = pressures[0]
-        // } catch (e) {
-        //   logger.error('pressure ', e)
-        //   state.pressure = new PressureDef()
-        //   state.pressure.workflow_id = workflow.ID
-        // }
-        // state.pressureFieldDef = PressureFieldsDef
+        // 耐压 pressure
+        try {
+          const pressures = await Pressure.getByWorkflowId(workflow.ID)
+          if (pressures.length != 1) {
+            state.pressure = new PressureDef()
+            state.pressure.workflow_id = workflow.ID
+          } else state.pressure = pressures[0]
+        } catch (e) {
+          logger.error('pressure ', e)
+          state.pressure = new PressureDef()
+          state.pressure.workflow_id = workflow.ID
+        }
+        state.pressureFieldDef = PressureFieldsDef
 
-        // // 耐压 pressure
-        // try {
-        //   const insulations = await Insulation.getByWorkflowId(workflow.ID)
-        //   if (insulations.length != 1) {
-        //     state.insulation = new InsulationDef()
-        //     state.insulation.workflow_id = workflow.ID
-        //   } else state.insulation = insulations[0]
-        // } catch (e) {
-        //   logger.error('insulation ', e)
-        //   state.insulation = new InsulationDef()
-        //   state.insulation.workflow_id = workflow.ID
-        // }
-        // state.insulationFieldDef = InsulationFieldsDef
+        // 绝缘 insulation
+        try {
+          const insulations = await Insulation.getByWorkflowId(workflow.ID)
+          if (insulations.length != 1) {
+            state.insulation = new InsulationDef()
+            state.insulation.workflow_id = workflow.ID
+          } else state.insulation = insulations[0]
+        } catch (e) {
+          logger.error('insulation ', e)
+          state.insulation = new InsulationDef()
+          state.insulation.workflow_id = workflow.ID
+        }
+        state.insulationFieldDef = InsulationFieldsDef
 
         preProcess()
       })

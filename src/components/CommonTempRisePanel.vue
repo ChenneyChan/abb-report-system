@@ -23,6 +23,11 @@
             @change="testingKeyChange">
             <el-option v-for="item in testingStatusOptions" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
+        <el-text>试验次数：</el-text>
+        <el-select v-model="testingIndexValue" placeholder="Select" style="width: 100px; margin: 10px"
+            @change="testingKeyChange">
+            <el-option v-for="item in testingIndexOptions" :key="item.value" :label="item.label" :value="item.value" />
+        </el-select>
     </div>
     <el-divider />
 
@@ -155,9 +160,22 @@ export default defineComponent({
                 label: '罩壳',
             },
         ])
+        const testingIndexValue = ref(1)
+        const testingIndexOptions = ref([
+            { value: 1, label: 1 },
+            { value: 2, label: 2 },
+            { value: 3, label: 3 },
+            { value: 4, label: 4 },
+            { value: 5, label: 5 },
+            { value: 6, label: 6 },
+            { value: 7, label: 7 },
+            { value: 8, label: 8 },
+            { value: 9, label: 9 },
+            { value: 10, label: 10 },
+        ])
 
         const updateRecords = async () => {
-            var _vs = await CommonTempRiseConfig.getByKey(props.workflow_id, testingPhaseValue.value, testingStatusValue.value)
+            var _vs = await CommonTempRiseConfig.getByKey(props.workflow_id, testingPhaseValue.value, testingStatusValue.value, testingIndexValue.value)
             if (_vs == null || _vs.length == 0) {
                 config.value = new CommonTempRiseConfigDef()
                 recordData.value = null
@@ -189,7 +207,8 @@ export default defineComponent({
             updateRecords()
         })
 
-        return { title, formBox, editable, beanFieldDef, config, recordData, testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, submit, testingKeyChange, timestampformatter }
+        return { title, formBox, editable, beanFieldDef, config, recordData, 
+            testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions, submit, testingKeyChange, timestampformatter }
     }
 })
 </script>

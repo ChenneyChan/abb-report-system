@@ -80,7 +80,37 @@ export default defineComponent({
             VoltageCurrent.getByWorkflowIdAndType(props.workflow_id, props.testType).then((vs) => {
                 var _vs = vs
                 if (_vs == null || _vs.length == 0) {
-                    _vs = [new VoltageCurrentDef()]
+                    if (props.testType === '空载') {
+                        var v1 = new VoltageCurrentDef()
+                        v1.workflow_id = props.workflow_id
+                        v1.load_type = '空载'
+                        v1.tapping_position = '100%'
+                        var v2 = new VoltageCurrentDef()
+                        v2.workflow_id = props.workflow_id
+                        v2.load_type = '空载'
+                        v2.tapping_position = '110%'
+                        _vs = [v1, v2]
+                    } else if (props.testType === '负载') {
+                        var v1 = new VoltageCurrentDef()
+                        v1.workflow_id = props.workflow_id
+                        v1.load_type = '负载'
+                        v1.tapping_position = '额定'
+                        var v2 = new VoltageCurrentDef()
+                        v2.workflow_id = props.workflow_id
+                        v2.load_type = '负载'
+                        v2.tapping_position = '最大'
+                        var v3 = new VoltageCurrentDef()
+                        v3.workflow_id = props.workflow_id
+                        v3.load_type = '负载'
+                        v3.tapping_position = '最小'
+                        _vs = [v1, v2, v3]
+                        _vs = [v1, v2, v3]
+                    } else  {
+                        var v1 = new VoltageCurrentDef()
+                        v1.workflow_id = props.workflow_id
+                        v1.load_type = props.testType
+                        _vs = [v1]
+                    }
                 }
                 voltageCurrents.value = _vs.filter((v)=>v.tapping_position != '')
             })
