@@ -36,15 +36,15 @@
       <el-tabs type="border-card">
         <el-tab-pane label="空载">
           <!--噪声 -->
-          <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" type="空载" />
+          <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" testType="空载" />
         </el-tab-pane>
         <el-tab-pane label="负载">
           <!--噪声 -->
-          <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" type="负载" />
+          <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" testType="负载" />
         </el-tab-pane>
         <el-tab-pane label="感应">
           <!--噪声 -->
-          <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" type="感应" />
+          <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" testType="感应" />
         </el-tab-pane>
         <el-tab-pane label="常规温升">
           <common-temp-rise-panel :workflow_id="workflow_id" :record-type="recordType" />

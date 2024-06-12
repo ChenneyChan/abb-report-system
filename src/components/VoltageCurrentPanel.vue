@@ -18,9 +18,9 @@
         <el-form label-position="right" label-width="200px" :model="voltageCurrent" class="m-font-default"
             size="default">
             <el-row :gutter="20">
-                <el-col v-for="(field, index) in beanFieldDef" v-show="(recordType === 1 && field.routine_desc !== 'none') ||
-                    (recordType === 2 && field.hv_spc_desc !== 'none') ||
-                    (recordType === 3 && field.dlv_desc !== 'none')
+                <el-col v-for="(field, index) in beanFieldDef" v-show="((recordType === 1 && field.routine_desc !== 'none' && field.routine_desc !== '空负载类型') ||
+                    (recordType === 2 && field.hv_spc_desc !== 'none' && field.routine_desc !== '空负载类型') ||
+                    (recordType === 3 && field.dlv_desc !== 'none' && field.routine_desc !== '空负载类型'))
                     " :key="index" :span="12" :lg="8">
                     <el-form-item
                         :class="{ 'm-standard-record': field.is_standard, 'm-testing-record': !field.is_standard && !field.key }"
@@ -39,6 +39,7 @@
 <script lang="ts">
 import { ExperimentDataFieldDef } from '@renderer/types';
 import { VoltageCurrent, VoltageCurrentDef, VoltageCurrentFieldsDef } from '@renderer/utils/bean/voltage-current';
+import { getLogger } from '@renderer/utils/logger';
 import { defineComponent, nextTick, onMounted, ref, watch } from 'vue'
 
 export default defineComponent({
@@ -58,6 +59,8 @@ export default defineComponent({
     },
     emits: ['onEditDone'],
     setup(props, ctx) {
+        const logger = getLogger('voltage-current')
+        
         const formBox = ref<HTMLDivElement>(null)
 
         const editable = ref(false)
@@ -92,7 +95,7 @@ export default defineComponent({
                 if (formBox.value != null) {
                     // console.log(formBox.value)
                     const labelDoms = formBox.value.querySelectorAll('label.el-form-item__label')
-                    console.log(`label count ${labelDoms.length}`)
+                    logger.info(`label count ${labelDoms.length}`)
                     labelDoms.forEach((l) => {
                         l.classList.add('form-item-font')
                     })
@@ -100,10 +103,15 @@ export default defineComponent({
             })
         })
 
-        // watch(props, (newValue, oldValue) =>{
-        //     console.log(`workflow id change ${newValue}`)
-        //     updateData()
-        // })
+        watch(()=>props.workflow_id, (newValue, oldValue) =>{
+            logger.info(`workflow id change ${newValue}`)
+            updateData()
+        })
+
+        watch(()=>props.recordType, (newValue, oldValue) =>{
+            logger.info(`recordType change ${newValue}`)
+            updateData()
+        })
 
         return { title, formBox, editable, beanFieldDef, voltageCurrents, submit }
     }

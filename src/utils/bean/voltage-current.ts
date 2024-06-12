@@ -17,6 +17,10 @@ export class VoltageCurrentDef {
   ubc: number
   uca: number
   uabc: number
+  puab: number
+  pubc: number
+  puca: number
+  puabc: number
   ia: number
   ib: number
   ic: number
@@ -34,19 +38,23 @@ export class VoltageCurrentDef {
 export const VoltageCurrentFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'workflow_id', routine_desc: '工作令编号', hv_spc_desc: '工作令编号', dlv_desc: '工作令编号', key: true },
   { name: 'load_type', routine_desc: '空负载类型', hv_spc_desc: '空负载类型', dlv_desc: '空负载类型', key: true },
-  { name: 'tapping_position', routine_desc: '分接', hv_spc_desc: '分接', dlv_desc: '分接', key: true },
+  { name: 'tapping_position', routine_desc: '试验类型', hv_spc_desc: '试验类型', dlv_desc: '试验类型', key: true },
   { name: 'temperature', routine_desc: '试验时温度', hv_spc_desc: '试验时温度', dlv_desc: '试验时温度', key: false },
-  { name: 'uab', routine_desc: 'ab相间电压', hv_spc_desc: 'ab相间电压', dlv_desc: 'ab相间电压', key: false },
-  { name: 'ubc', routine_desc: 'bc相间电压', hv_spc_desc: 'bc相间电压', dlv_desc: 'bc相间电压', key: false },
-  { name: 'uca', routine_desc: 'ca相间电压', hv_spc_desc: 'ca相间电压', dlv_desc: 'ca相间电压', key: false },
-  { name: 'uabc', routine_desc: '三相平均电压', hv_spc_desc: '三相平均电压', dlv_desc: '三相平均电压', key: false },
-  { name: 'ia', routine_desc: 'a相电流', hv_spc_desc: 'a相电流', dlv_desc: 'a相电流', key: false },
-  { name: 'ib', routine_desc: 'b相电流', hv_spc_desc: 'b相电流', dlv_desc: 'b相电流', key: false },
-  { name: 'ic', routine_desc: 'c相电流', hv_spc_desc: 'c相电流', dlv_desc: 'c相电流', key: false },
+  { name: 'uab', routine_desc: 'AB相间电压有效值', hv_spc_desc: 'AB相间电压有效值', dlv_desc: 'AB相间电压有效值', key: false },
+  { name: 'ubc', routine_desc: 'BC相间电压有效值', hv_spc_desc: 'BC相间电压有效值', dlv_desc: 'BC相间电压有效值', key: false },
+  { name: 'uca', routine_desc: 'CA相间电压有效值', hv_spc_desc: 'CA相间电压有效值', dlv_desc: 'CA相间电压有效值', key: false },
+  { name: 'uabc', routine_desc: '三相平均电压有效值', hv_spc_desc: '三相平均电压有效值', dlv_desc: '三相平均电压有效值', key: false },
+  { name: 'puab', routine_desc: 'AB相间电压平均值', hv_spc_desc: 'AB相间电压平均值', dlv_desc: 'AB相间电压平均值', key: false },
+  { name: 'pubc', routine_desc: 'BC相间电压平均值', hv_spc_desc: 'BC相间电压平均值', dlv_desc: 'BC相间电压平均值', key: false },
+  { name: 'puca', routine_desc: 'CA相间电压平均值', hv_spc_desc: 'CA相间电压平均值', dlv_desc: 'CA相间电压平均值', key: false },
+  { name: 'puabc', routine_desc: '三相平均电压平均值', hv_spc_desc: '三相平均电压平均值', dlv_desc: '三相平均电压平均值', key: false },
+  { name: 'ia', routine_desc: 'A相电流', hv_spc_desc: 'A相电流', dlv_desc: 'A相电流', key: false },
+  { name: 'ib', routine_desc: 'B相电流', hv_spc_desc: 'B相电流', dlv_desc: 'B相电流', key: false },
+  { name: 'ic', routine_desc: 'C相电流', hv_spc_desc: 'C相电流', dlv_desc: 'C相电流', key: false },
   { name: 'iabc', routine_desc: '三相平均电流', hv_spc_desc: '三相平均电流', dlv_desc: '三相平均电流', key: false },
-  { name: 'pa', routine_desc: 'a相损耗', hv_spc_desc: 'a相损耗', dlv_desc: 'a相损耗', key: false },
-  { name: 'pb', routine_desc: 'b相损耗', hv_spc_desc: 'b相损耗', dlv_desc: 'b相损耗', key: false },
-  { name: 'pc', routine_desc: 'c相损耗', hv_spc_desc: 'c相损耗', dlv_desc: 'c相损耗', key: false },
+  { name: 'pa', routine_desc: 'A相损耗', hv_spc_desc: 'A相损耗', dlv_desc: 'A相损耗', key: false },
+  { name: 'pb', routine_desc: 'B相损耗', hv_spc_desc: 'B相损耗', dlv_desc: 'B相损耗', key: false },
+  { name: 'pc', routine_desc: 'C相损耗', hv_spc_desc: 'C相损耗', dlv_desc: 'C相损耗', key: false },
   { name: 'p', routine_desc: '三相总损耗', hv_spc_desc: '三相总损耗', dlv_desc: '三相总损耗', key: false },
 ]
 

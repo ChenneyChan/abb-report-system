@@ -15,14 +15,16 @@
     </div>
     <div class="control-field">
         <el-text>试验项选择：</el-text>
-        <el-select v-model="testingPhaseValue" placeholder="Select" style="width: 120px; margin: 10px;" @change="testingKeyChange">
+        <el-select v-model="testingPhaseValue" placeholder="Select" style="width: 120px; margin: 10px;"
+            @change="testingKeyChange">
             <el-option v-for="item in testingPhaseOptions" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
-        <el-select v-model="testingStatusValue" placeholder="Select" style="width: 120px; margin: 10px" @change="testingKeyChange">
+        <el-select v-model="testingStatusValue" placeholder="Select" style="width: 120px; margin: 10px"
+            @change="testingKeyChange">
             <el-option v-for="item in testingStatusOptions" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
     </div>
-    <el-divider/>
+    <el-divider />
 
     <div ref="formBox">
         <el-form label-position="right" label-width="200px" :model="config" class="m-font-default" size="default">
@@ -78,10 +80,11 @@
 
 <script lang="ts">
 import { ExperimentDataFieldDef } from '@renderer/types';
-import { defineComponent, nextTick, onMounted, ref } from 'vue'
+import { defineComponent, nextTick, onMounted, ref, watch } from 'vue'
 import { CommonTempRiseConfigDef, CommonTempRiseConfigFieldsDef, CommonTempRiseConfig } from '@renderer/utils/bean/common-temp-rise-config';
 import { CommonTempRiseTestRecord, CommonTempRiseTestRecordDef } from '@renderer/utils/bean/common-temp-rise-record';
 import { TableColumnCtx } from 'element-plus';
+import { getLogger } from '@renderer/utils/logger';
 
 export default defineComponent({
     name: 'CommonTempRisePanel',
@@ -102,6 +105,7 @@ export default defineComponent({
     },
     emits: ['onEditDone'],
     setup(props, ctx) {
+        var logger = getLogger('common-temp-rise')
         const formBox = ref<HTMLDivElement>(null)
 
         const editable = ref(false)
@@ -124,7 +128,7 @@ export default defineComponent({
             return '1122'
         }
 
-        const config = ref<CommonTempRiseConfigDef>(null)
+        const config = ref<CommonTempRiseConfigDef>(new CommonTempRiseConfigDef())
 
         const recordData = ref<CommonTempRiseTestRecordDef[]>([])
 
@@ -152,19 +156,17 @@ export default defineComponent({
             },
         ])
 
-        const updateRecords = () => {
-            CommonTempRiseConfig.getByKey(props.workflow_id, testingPhaseValue.value, testingStatusValue.value).then((vs) => {
-                var _vs = vs
-                if (_vs == null || _vs.length == 0) {
-                    config.value = new CommonTempRiseConfigDef()
-                    recordData.value = null
-                } else {
-                    config.value = _vs[0]
-                    CommonTempRiseTestRecord.getById(_vs[0].ID).then((v) => {
-                        recordData.value = v
-                    })
-                }
-            })
+        const updateRecords = async () => {
+            var _vs = await CommonTempRiseConfig.getByKey(props.workflow_id, testingPhaseValue.value, testingStatusValue.value)
+            if (_vs == null || _vs.length == 0) {
+                config.value = new CommonTempRiseConfigDef()
+                recordData.value = null
+            } else {
+                config.value = _vs[0]
+                CommonTempRiseTestRecord.getById(_vs[0].ID).then((v) => {
+                    recordData.value = v
+                })
+            }
         }
 
         onMounted(() => {
@@ -180,6 +182,11 @@ export default defineComponent({
                     })
                 }
             })
+        })
+
+        watch(()=>props.workflow_id, (newValue, oldValue) =>{
+            logger.info(`recordType change ${newValue}`)
+            updateRecords()
         })
 
         return { title, formBox, editable, beanFieldDef, config, recordData, testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, submit, testingKeyChange, timestampformatter }
