@@ -245,7 +245,7 @@ CREATE TABLE IF NOT EXISTS `voltageCurrentRecord` (
   `puab` FLOAT,
   `pubc` FLOAT,
   `puca` FLOAT,
-  `uabc` FLOAT,
+  `puabc` FLOAT,
   `ia` FLOAT,
   `ib` FLOAT,
   `ic` FLOAT,

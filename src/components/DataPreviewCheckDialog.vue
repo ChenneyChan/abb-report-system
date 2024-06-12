@@ -34,11 +34,6 @@
   import { assignValueToReports, calculatePressureStandard } from '@renderer/utils/dataProcessor'
 
   export default defineComponent({
-    props: {
-      // workflow: {
-      //   type: WorkflowDef
-      // }
-    },
     setup() {
       const logger = getLogger('DataPreviewCheckDialog')
 

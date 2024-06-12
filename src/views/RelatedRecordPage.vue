@@ -127,10 +127,10 @@
         </el-tab-pane>
         <el-tab-pane label="功率分析仪">
           <!--噪声 -->
-          <voltage-current-panel workflow_id="SHUILENG_002" :record-type="recordType" />
+          <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" />
         </el-tab-pane>
         <el-tab-pane label="常规温升">
-          <common-temp-rise-panel workflow_id="0X00AFAC-1001" :record-type="recordType" />
+          <common-temp-rise-panel :workflow_id="workflow_id" :record-type="recordType" />
         </el-tab-pane>
       </el-tabs>
     </div>
@@ -205,6 +205,7 @@
       })
 
       const recordTypeStr = ref('常规产品')
+      const workflow_id = ref("")
 
       const router = useRouter()
       const store = useStore()
@@ -237,6 +238,7 @@
         // console.log(`workflow: ${workflow}`)
 
         recordTypeStr.value = workflow.WorkflowType
+        workflow_id.value = workflow.ID
 
         // 电压比 voltageRatio
         try {
@@ -632,6 +634,7 @@
       return {
         ...toRefs(state),
         recordTypeStr,
+        workflow_id,
         recordType,
         printing,
         goBack,

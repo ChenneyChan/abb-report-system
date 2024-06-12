@@ -14,14 +14,15 @@
         </div>
     </div>
     <div class="control-field">
-        <el-select v-model="testingPhaseValue" placeholder="Select" style="width: 120px" @change="testingKeyChange">
+        <el-text>试验项选择：</el-text>
+        <el-select v-model="testingPhaseValue" placeholder="Select" style="width: 120px; margin: 10px;" @change="testingKeyChange">
             <el-option v-for="item in testingPhaseOptions" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
-
-        <el-select v-model="testingStatusValue" placeholder="Select" style="width: 120px" @change="testingKeyChange">
+        <el-select v-model="testingStatusValue" placeholder="Select" style="width: 120px; margin: 10px" @change="testingKeyChange">
             <el-option v-for="item in testingStatusOptions" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
     </div>
+    <el-divider/>
 
     <div ref="formBox">
         <el-form label-position="right" label-width="200px" :model="config" class="m-font-default" size="default">
@@ -123,7 +124,7 @@ export default defineComponent({
             return '1122'
         }
 
-        const config = ref<CommonTempRiseConfigDef>()
+        const config = ref<CommonTempRiseConfigDef>(null)
 
         const recordData = ref<CommonTempRiseTestRecordDef[]>([])
 
