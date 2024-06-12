@@ -34,6 +34,21 @@
       </div>
 
       <el-tabs type="border-card">
+        <el-tab-pane label="空载">
+          <!--噪声 -->
+          <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" type="空载" />
+        </el-tab-pane>
+        <el-tab-pane label="负载">
+          <!--噪声 -->
+          <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" type="负载" />
+        </el-tab-pane>
+        <el-tab-pane label="感应">
+          <!--噪声 -->
+          <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" type="感应" />
+        </el-tab-pane>
+        <el-tab-pane label="常规温升">
+          <common-temp-rise-panel :workflow_id="workflow_id" :record-type="recordType" />
+        </el-tab-pane>
         <el-tab-pane label="电压比">
           <!--电压比 -->
           <record-detail-panel
@@ -54,56 +69,6 @@
             @onEditDone="onDCResistanceEditDone"
           ></record-detail-panel>
         </el-tab-pane>
-        <el-tab-pane label="绝缘">
-          <!--绝缘 -->
-          <record-detail-panel
-            title="绝缘"
-            :bean-field-def="insulationFieldDef"
-            :bean-data="insulation"
-            :record-type="recordType"
-            @onEditDone="onInsulationEditDone"
-          ></record-detail-panel>
-        </el-tab-pane>
-        <el-tab-pane label="外施耐压">
-          <!--外施耐压 -->
-          <record-detail-panel
-            title="外施耐压"
-            :bean-field-def="pressureFieldDef"
-            :bean-data="pressure"
-            :record-type="recordType"
-            @onEditDone="onPressureEditDone"
-          ></record-detail-panel>
-        </el-tab-pane>
-        <el-tab-pane label="感应">
-          <!--感应 -->
-          <record-detail-panel
-            title="感应"
-            :bean-field-def="inductionFieldDef"
-            :bean-data="induction"
-            :record-type="recordType"
-            @onEditDone="onInductionEditDone"
-          ></record-detail-panel>
-        </el-tab-pane>
-        <el-tab-pane label="空载">
-          <!--空载 -->
-          <record-detail-panel
-            title="空载"
-            :bean-field-def="noLoadFieldDef"
-            :bean-data="noLoad"
-            :record-type="recordType"
-            @onEditDone="onNoLoadEditDone"
-          ></record-detail-panel>
-        </el-tab-pane>
-        <el-tab-pane label="负载">
-          <!--负载 -->
-          <record-detail-panel
-            title="负载"
-            :bean-field-def="loadFieldDef"
-            :bean-data="load"
-            :record-type="recordType"
-            @onEditDone="onLoadEditDone"
-          ></record-detail-panel>
-        </el-tab-pane>
         <el-tab-pane label="局放">
           <!--局放 -->
           <record-detail-panel
@@ -113,23 +78,6 @@
             :record-type="recordType"
             @onEditDone="onPartialDischargeEditDone"
           ></record-detail-panel>
-        </el-tab-pane>
-        <el-tab-pane label="噪声">
-          <!--噪声 -->
-          <record-detail-panel
-            title="噪声"
-            :bean-field-def="noiseFieldDef"
-            :bean-data="noise"
-            :record-type="recordType"
-            @onEditDone="onNoiseEditDone"
-          ></record-detail-panel>
-        </el-tab-pane>
-        <el-tab-pane label="功率分析仪">
-          <!--噪声 -->
-          <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" />
-        </el-tab-pane>
-        <el-tab-pane label="常规温升">
-          <common-temp-rise-panel :workflow_id="workflow_id" :record-type="recordType" />
         </el-tab-pane>
       </el-tabs>
     </div>
@@ -268,103 +216,103 @@
         }
         state.dcResistanceFieldDef = DCResistanceFieldsDef
 
-        // 感应实验 induction
-        try {
-          const inductions = await Induction.getByWorkflowId(workflow.ID)
-          if (inductions.length != 1) {
-            state.induction = new InductionDef()
-            state.induction.workflow_id = workflow.ID
-          } else state.induction = inductions[0]
-        } catch (e) {
-          logger.error('induction ', e)
-          state.induction = new InductionDef()
-          state.induction.workflow_id = workflow.ID
-        }
-        state.inductionFieldDef = InductionFieldsDef
+        // // 感应实验 induction
+        // try {
+        //   const inductions = await Induction.getByWorkflowId(workflow.ID)
+        //   if (inductions.length != 1) {
+        //     state.induction = new InductionDef()
+        //     state.induction.workflow_id = workflow.ID
+        //   } else state.induction = inductions[0]
+        // } catch (e) {
+        //   logger.error('induction ', e)
+        //   state.induction = new InductionDef()
+        //   state.induction.workflow_id = workflow.ID
+        // }
+        // state.inductionFieldDef = InductionFieldsDef
 
-        // 局放 partialDischarge
-        try {
-          const partialDischarges = await PartialDischarge.getByWorkflowId(workflow.ID)
-          if (partialDischarges.length != 1) {
-            state.partialDischarge = new PartialDischargeDef()
-            state.partialDischarge.workflow_id = workflow.ID
-          } else state.partialDischarge = partialDischarges[0]
-        } catch (e) {
-          logger.error('partialDischarge ', e)
-          state.partialDischarge = new PartialDischargeDef()
-          state.partialDischarge.workflow_id = workflow.ID
-        }
-        state.partialDischargeFieldDef = PartialDischargeFieldsDef
+        // // 局放 partialDischarge
+        // try {
+        //   const partialDischarges = await PartialDischarge.getByWorkflowId(workflow.ID)
+        //   if (partialDischarges.length != 1) {
+        //     state.partialDischarge = new PartialDischargeDef()
+        //     state.partialDischarge.workflow_id = workflow.ID
+        //   } else state.partialDischarge = partialDischarges[0]
+        // } catch (e) {
+        //   logger.error('partialDischarge ', e)
+        //   state.partialDischarge = new PartialDischargeDef()
+        //   state.partialDischarge.workflow_id = workflow.ID
+        // }
+        // state.partialDischargeFieldDef = PartialDischargeFieldsDef
 
-        // 空载 noLoad
-        try {
-          const noLoads = await NoLoad.getByWorkflowId(workflow.ID)
-          if (noLoads.length != 1) {
-            state.noLoad = new NoLoadDef()
-            state.noLoad.workflow_id = workflow.ID
-          } else state.noLoad = noLoads[0]
-        } catch (e) {
-          logger.error('noLoad ', e)
-          state.noLoad = new NoLoadDef()
-          state.noLoad.workflow_id = workflow.ID
-        }
-        state.noLoadFieldDef = NoLoadFieldsDef
+        // // 空载 noLoad
+        // try {
+        //   const noLoads = await NoLoad.getByWorkflowId(workflow.ID)
+        //   if (noLoads.length != 1) {
+        //     state.noLoad = new NoLoadDef()
+        //     state.noLoad.workflow_id = workflow.ID
+        //   } else state.noLoad = noLoads[0]
+        // } catch (e) {
+        //   logger.error('noLoad ', e)
+        //   state.noLoad = new NoLoadDef()
+        //   state.noLoad.workflow_id = workflow.ID
+        // }
+        // state.noLoadFieldDef = NoLoadFieldsDef
 
-        // 负载 load
-        try {
-          const loads = await Load.getByWorkflowId(workflow.ID)
-          if (loads.length != 1) {
-            state.load = new LoadDef()
-            state.load.workflow_id = workflow.ID
-          } else state.load = loads[0]
-        } catch (e) {
-          logger.error('load ', e)
-          state.load = new LoadDef()
-          state.load.workflow_id = workflow.ID
-        }
-        state.loadFieldDef = LoadFieldsDef
+        // // 负载 load
+        // try {
+        //   const loads = await Load.getByWorkflowId(workflow.ID)
+        //   if (loads.length != 1) {
+        //     state.load = new LoadDef()
+        //     state.load.workflow_id = workflow.ID
+        //   } else state.load = loads[0]
+        // } catch (e) {
+        //   logger.error('load ', e)
+        //   state.load = new LoadDef()
+        //   state.load.workflow_id = workflow.ID
+        // }
+        // state.loadFieldDef = LoadFieldsDef
 
-        // 噪声 noise
-        try {
-          const noises = await Noise.getByWorkflowId(workflow.ID)
-          if (noises.length != 1) {
-            state.noise = new NoiseDef()
-            state.noise.workflow_id = workflow.ID
-          } else state.noise = noises[0]
-        } catch (e) {
-          logger.error('noise ', e)
-          state.noise = new NoiseDef()
-          state.noise.workflow_id = workflow.ID
-        }
-        state.noiseFieldDef = NoiseFieldsDef
+        // // 噪声 noise
+        // try {
+        //   const noises = await Noise.getByWorkflowId(workflow.ID)
+        //   if (noises.length != 1) {
+        //     state.noise = new NoiseDef()
+        //     state.noise.workflow_id = workflow.ID
+        //   } else state.noise = noises[0]
+        // } catch (e) {
+        //   logger.error('noise ', e)
+        //   state.noise = new NoiseDef()
+        //   state.noise.workflow_id = workflow.ID
+        // }
+        // state.noiseFieldDef = NoiseFieldsDef
 
-        // 耐压 pressure
-        try {
-          const pressures = await Pressure.getByWorkflowId(workflow.ID)
-          if (pressures.length != 1) {
-            state.pressure = new PressureDef()
-            state.pressure.workflow_id = workflow.ID
-          } else state.pressure = pressures[0]
-        } catch (e) {
-          logger.error('pressure ', e)
-          state.pressure = new PressureDef()
-          state.pressure.workflow_id = workflow.ID
-        }
-        state.pressureFieldDef = PressureFieldsDef
+        // // 耐压 pressure
+        // try {
+        //   const pressures = await Pressure.getByWorkflowId(workflow.ID)
+        //   if (pressures.length != 1) {
+        //     state.pressure = new PressureDef()
+        //     state.pressure.workflow_id = workflow.ID
+        //   } else state.pressure = pressures[0]
+        // } catch (e) {
+        //   logger.error('pressure ', e)
+        //   state.pressure = new PressureDef()
+        //   state.pressure.workflow_id = workflow.ID
+        // }
+        // state.pressureFieldDef = PressureFieldsDef
 
-        // 耐压 pressure
-        try {
-          const insulations = await Insulation.getByWorkflowId(workflow.ID)
-          if (insulations.length != 1) {
-            state.insulation = new InsulationDef()
-            state.insulation.workflow_id = workflow.ID
-          } else state.insulation = insulations[0]
-        } catch (e) {
-          logger.error('insulation ', e)
-          state.insulation = new InsulationDef()
-          state.insulation.workflow_id = workflow.ID
-        }
-        state.insulationFieldDef = InsulationFieldsDef
+        // // 耐压 pressure
+        // try {
+        //   const insulations = await Insulation.getByWorkflowId(workflow.ID)
+        //   if (insulations.length != 1) {
+        //     state.insulation = new InsulationDef()
+        //     state.insulation.workflow_id = workflow.ID
+        //   } else state.insulation = insulations[0]
+        // } catch (e) {
+        //   logger.error('insulation ', e)
+        //   state.insulation = new InsulationDef()
+        //   state.insulation.workflow_id = workflow.ID
+        // }
+        // state.insulationFieldDef = InsulationFieldsDef
 
         preProcess()
       })

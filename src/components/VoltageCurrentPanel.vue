@@ -39,7 +39,7 @@
 <script lang="ts">
 import { ExperimentDataFieldDef } from '@renderer/types';
 import { VoltageCurrent, VoltageCurrentDef, VoltageCurrentFieldsDef } from '@renderer/utils/bean/voltage-current';
-import { computed, defineComponent, nextTick, onMounted, ref } from 'vue'
+import { defineComponent, nextTick, onMounted, ref, watch } from 'vue'
 
 export default defineComponent({
     name: 'VoltageCurrentPanel',
@@ -50,6 +50,10 @@ export default defineComponent({
         recordType: {
             type: Number,
             default: 1
+        },
+        testType: {
+            type: String,
+            default: '空载'
         }
     },
     emits: ['onEditDone'],
@@ -69,15 +73,21 @@ export default defineComponent({
 
         const voltageCurrents = ref<VoltageCurrentDef[]>([])
 
-        onMounted(() => {
-            console.log('VoltageCurrentPanel workflow_id = ' + props.workflow_id)
-            VoltageCurrent.getByWorkflowId(props.workflow_id).then((vs) => {
+        const updateData = ()=>{
+            VoltageCurrent.getByWorkflowIdAndType(props.workflow_id, props.testType).then((vs) => {
                 var _vs = vs
                 if (_vs == null || _vs.length == 0) {
                     _vs = [new VoltageCurrentDef()]
                 }
                 voltageCurrents.value = _vs.filter((v)=>v.tapping_position != '')
             })
+        }
+
+        onMounted(() => {
+            console.log('VoltageCurrentPanel workflow_id = ' + props.workflow_id)
+            if (props.workflow_id != null && props.workflow_id != undefined && props.workflow_id.length > 0) {
+                updateData()
+            }
             nextTick(() => {
                 if (formBox.value != null) {
                     // console.log(formBox.value)
@@ -89,6 +99,11 @@ export default defineComponent({
                 }
             })
         })
+
+        // watch(props, (newValue, oldValue) =>{
+        //     console.log(`workflow id change ${newValue}`)
+        //     updateData()
+        // })
 
         return { title, formBox, editable, beanFieldDef, voltageCurrents, submit }
     }

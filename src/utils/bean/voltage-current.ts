@@ -95,4 +95,8 @@ export class VoltageCurrent {
   static getByWorkflowId(id: string): Promise<VoltageCurrentDef[]> {
     return this.dbOp.query(`workflow_id = "${id}"`)
   }
+  
+  static getByWorkflowIdAndType(id: string, loadType: string): Promise<VoltageCurrentDef[]> {
+    return this.dbOp.query(`workflow_id = "${id}" AND load_type = "${loadType}"`)
+  }
 }
