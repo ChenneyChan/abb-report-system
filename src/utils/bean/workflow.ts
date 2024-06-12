@@ -65,16 +65,16 @@ class Workflow extends WorkflowDef {
   }
 
   parseSheet(sheet: Sheet, type: string) {
-    if (type != '常规产品' && type != '双低压' && type != '水冷产品') {
+    if (type != '双绕组' && type != '三绕组' && type != '水冷产品') {
       throw new Error('invalid type ' + type)
     }
     this.WorkflowType = type
 
     // 双低压等容
-    const isDLVSamePower = type == '双低压' && parseCell(sheet, 'Q29').indexOf('Rla') < 0
+    const isDLVSamePower = type == '三绕组' && parseCell(sheet, 'Q29').indexOf('Rla') < 0
     console.log('isDLVSamePower ' + isDLVSamePower)
 
-    var is_routine = type == '常规产品' || type == '水冷产品'
+    var is_routine = type == '双绕组' || type == '水冷产品'
     if (is_routine || isDLVSamePower) {
       this.RatedPower = getNumber(parseCell(sheet, 'Q6'))
       this.RatedVoltageHv = getNumber(parseCell(sheet, 'F13'))
@@ -107,7 +107,7 @@ class Workflow extends WorkflowDef {
         this.RatedVoltageYv = null
         this.RatedCurrentYv = null
       }
-    } else if (type == '双低压') {
+    } else if (type == '三绕组') {
       const RatedPower = parseCell(sheet, 'Q6')
       this.RatedPower = getNumber(RatedPower.split('(')[0])
       let begin = RatedPower.indexOf('(')
@@ -178,7 +178,7 @@ class Workflow extends WorkflowDef {
       this.ResistanceCO2 = !isDLVSamePower ? null : this.ResistanceCO
       loadLossIndex = '22'
       totalLossIndex = '24'
-    } else if (type == '双低压') {
+    } else if (type == '三绕组') {
       this.CoreTempRise = getNumber(parseCell(sheet, 'H25'))
       this.HWTempRise = getNumber(parseCell(sheet, 'H26'))
       this.LWTempRise = getNumber(parseCell(sheet, 'H27'))

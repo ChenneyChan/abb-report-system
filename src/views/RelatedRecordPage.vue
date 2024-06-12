@@ -5,9 +5,8 @@
       <div class="l-header">
         <div style="display: none">
           <el-radio-group v-model="recordTypeStr">
-            <el-radio-button label="常规产品"></el-radio-button>
-            <el-radio-button label="高压串并联"></el-radio-button>
-            <el-radio-button label="双低压"></el-radio-button>
+            <el-radio-button label="双绕组"></el-radio-button>
+            <el-radio-button label="三绕组"></el-radio-button>
             <el-radio-button label="水冷产品"></el-radio-button>
           </el-radio-group>
         </div>
@@ -204,7 +203,7 @@
         editable: false
       })
 
-      const recordTypeStr = ref('常规产品')
+      const recordTypeStr = ref('双绕组')
       const workflow_id = ref("")
 
       const router = useRouter()
@@ -548,7 +547,7 @@
       }
 
       const recordType = computed(() => {
-        if (recordTypeStr.value === '常规产品' || recordTypeStr.value === '水冷产品') {
+        if (recordTypeStr.value === '双绕组' || recordTypeStr.value === '三绕组' || recordTypeStr.value === '水冷产品') {
           return 1
         } else if (recordTypeStr.value === '高压串并联') {
           return 2

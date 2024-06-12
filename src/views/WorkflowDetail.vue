@@ -406,9 +406,8 @@
       const span = ref<number>(12)
       const editable = ref<boolean>(false)
       const workflowTypes = ref([
-        { value: '常规产品', label: '常规产品' },
-        { value: '高压串并联', label: '高压串并联' },
-        { value: '双低压', label: '双低压' },
+        { value: '双绕组', label: '双绕组' },
+        { value: '三绕组', label: '三绕组' },
         { value: '水冷产品', label: '水冷产品' },
       ])
       const dialogVisible = ref(false)

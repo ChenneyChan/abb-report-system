@@ -91,9 +91,9 @@ export class WorkflowDef {
 
 export class ExperimentDataFieldDef implements BeanFieldDef {
   name!: string // 字段名
-  routine_desc!: string // 常规实验字段描述
+  routine_desc!: string // 双绕组、水冷实验字段描述
   hv_spc_desc!: string // 高压串并联实验字段描述
-  dlv_desc!: string // 双低压实验字段描述
+  dlv_desc!: string // 三绕组实验字段描述
   key?: boolean // 是否key字段
   parent_key?: boolean
   is_standard?: boolean // 是否标准值
