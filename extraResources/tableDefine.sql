@@ -87,6 +87,11 @@ CREATE TABLE IF NOT EXISTS `Workflow` (
  HVMaterial VARCHAR(4) COMMENT '高压材质',
  LVMaterial VARCHAR(4) COMMENT '低压材质',
  SoundPowerLevel BOOLEAN DEFAULT FALSE COMMENT '是否Power类型的SoundLevel',
+ TempRiseTestingVoltage FLOAT COMMENT '温升试验电压'
+ TempRiseTestingCurrent FLOAT COMMENT '温升试验电流'
+ TempRiseHVCorrectionFactor FLOAT COMMENT '高压温升校正系数'
+ TempRiseLVCorrectionFactor FLOAT COMMENT '低压温升校正系数'
+ TempRiseRelativeTo VARCHAR(16) COMMENT '温升相对于'
  PRIMARY KEY (ID)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -297,6 +302,7 @@ CREATE TABLE IF NOT EXISTS `commonTempRiseConfigRecord` (
   `testing_phase` VARCHAR(8) NOT NULL COMMENT "试验阶段",
   `testing_status` VARCHAR(8) NOT NULL COMMENT "试验状态",
   `testing_index` INT NOT NULL COMMENT "试验次数",
+  `cooling_mode` VARCHAR(16) NOT NULL COMMENT "冷却方式",
   `datetime` DATETIME COMMENT "试验时间",
   PRIMARY KEY (`ID`),
   FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
@@ -325,3 +331,15 @@ CREATE TABLE `commonTempRiseTestRecord` (
     PRIMARY KEY (`ID`, `Timestamp`),
     FOREIGN KEY (`ID`) REFERENCES `commonTempRiseConfigRecord`(`ID`) on update cascade on delete cascade
 )ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE IF NOT EXISTS `tempRiseCoolResistance` (
+  `workflow_id` VARCHAR(16) NOT NULL,
+  `highVoltageResistance1` FLOAT,
+  `lowVoltageResistance11` FLOAT,
+  `lowVoltageResistance12` FLOAT,
+  `highVoltageResistance2` FLOAT,
+  `lowVoltageResistance21` FLOAT,
+  `lowVoltageResistance22` FLOAT,
+  PRIMARY KEY (`workflow_id`),
+  FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
+  )ENGINE=InnoDB DEFAULT CHARSET=utf8;

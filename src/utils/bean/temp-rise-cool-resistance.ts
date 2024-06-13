@@ -1,0 +1,84 @@
+// 负载实验
+import { ExperimentDataFieldDef } from '@renderer/types'
+import { MysqlError, OkPacket } from 'mysql'
+import CommonBeanDbOp from '@renderer/utils/database/commonBeanDbOp'
+
+const loadTableName = 'tempRiseCoolResistance'
+
+/**
+ * 数据结构定义
+ */
+export class TempRiseCoolResistanceDef {
+  workflow_id: string
+  highVoltageResistance1: number = null
+  lowVoltageResistance11: number = null
+  lowVoltageResistance12: number = null
+  highVoltageResistance2: number = null
+  lowVoltageResistance21: number = null
+  lowVoltageResistance22: number = null
+  temprature: number = null
+  testing_current: number = null
+}
+
+/**
+ * 数据库字段映射
+ */
+// routine_desc：常规字段名称，hv_spc_desc：高压串并联字段名称，dlv_desc：双低压字段名称
+export const TempRiseCoolResistanceFieldsDef: ExperimentDataFieldDef[] = [
+  { name: 'workflow_id', routine_desc: 'none', hv_spc_desc: 'none', dlv_desc: 'none', key: true },
+  { name: 'highVoltageResistance1', routine_desc: '第一次高压电阻', hv_spc_desc: '第一次高压电阻', dlv_desc: '第一次高压电阻', key: false },
+  { name: 'lowVoltageResistance11', routine_desc: '第一次低压电阻1', hv_spc_desc: '第一次低压电阻1', dlv_desc: '第一次低压电阻1', key: false },
+  { name: 'lowVoltageResistance12', routine_desc: '第一次低压电阻2', hv_spc_desc: '第一次低压电阻2', dlv_desc: '第一次低压电阻2', key: false },
+  { name: 'highVoltageResistance2', routine_desc: '第二次高压电阻', hv_spc_desc: '第二次高压电阻', dlv_desc: '第二次高压电阻', key: false },
+  { name: 'lowVoltageResistance21', routine_desc: '第二次低压电阻1', hv_spc_desc: '第二次低压电阻1', dlv_desc: '第二次低压电阻1', key: false },
+  { name: 'lowVoltageResistance22', routine_desc: '第二次低压电阻2', hv_spc_desc: '第二次低压电阻2', dlv_desc: '第二次低压电阻2', key: false },
+  { name: 'temprature', routine_desc: '试验温度', hv_spc_desc: '试验温度', dlv_desc: '试验温度', key: false },
+  { name: 'testing_current', routine_desc: '试验电流', hv_spc_desc: '试验电流', dlv_desc: '试验电流', key: false },
+]
+
+/**
+ * 将数据结构封装成类，实现数据库操作封装
+ */
+export class TempRiseCoolResistance {
+  static dbOp = new CommonBeanDbOp<TempRiseCoolResistanceDef>(loadTableName)
+  constructor() {
+    // 检查是否有重名字段
+    const names: string[] = TempRiseCoolResistanceFieldsDef.map((item) => {
+      return item.name
+    })
+    console.log(TempRiseCoolResistanceFieldsDef.length)
+    console.log(names.length)
+
+    names.forEach((name, index) => {
+      for (let j = index + 1; j < names.length; j++) {
+        if (name === names[j]) {
+          console.error(`duplicate name ${name} i ${index} j ${j}`)
+        }
+      }
+    })
+  }
+
+  toString() {
+    console.log(this)
+  }
+
+  static insertDb(bean: TempRiseCoolResistanceDef, callback: (err: MysqlError | null, result?: OkPacket) => void) {
+    console.log('try insert to db')
+
+    this.dbOp
+      .insert(bean, TempRiseCoolResistanceFieldsDef)
+      .then((result) => callback(null, result))
+      .catch((error) => callback(error))
+  }
+
+  static updateDb(bean: TempRiseCoolResistanceDef, callback: (err: MysqlError | null, result?: OkPacket) => void) {
+    this.dbOp
+      .update(bean, TempRiseCoolResistanceFieldsDef)
+      .then((result) => callback(null, result))
+      .catch((error) => callback(error))
+  }
+
+  static getByWorkflowId(id: string): Promise<TempRiseCoolResistanceDef[]> {
+    return this.dbOp.query(`workflow_id = "${id}"`)
+  }
+}

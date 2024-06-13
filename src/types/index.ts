@@ -87,6 +87,13 @@ export class WorkflowDef {
   ExternalCirculation = '' // 水冷产品，外循环 O32
   FirstTempRise = '' // 水冷产品，首台温升 O33
   BackpackPerformance = '' // 水冷产品，背包性能 O34
+
+  //下面是温升产品数据，温升试验时写入
+  TempRiseTestingVoltage:number = null // 试验电压
+  TempRiseTestingCurrent:number = null // 试验电流
+  TempRiseHVCorrectionFactor:number = null // 高压校正系数
+  TempRiseLVCorrectionFactor:number = null // 低压校正系数
+  TempRiseRelativeTo = '' // 相对于
 }
 
 export class ExperimentDataFieldDef implements BeanFieldDef {

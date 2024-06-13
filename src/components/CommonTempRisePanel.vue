@@ -30,6 +30,63 @@
         </el-select>
     </div>
     <el-divider />
+    <div ref="formBox">
+        <el-form label-position="right" label-width="200px" :model="workflow" class="m-font-default" size="default">
+            <el-row :gutter="20">
+                <el-col :span="12" :lg="8">
+                    <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="试验电压"
+                        style="margin-bottom: 14px">
+                        <el-input v-model="workflow.TempRiseTestingVoltage" :disabled="false" :readonly="!editable" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12" :lg="8">
+                    <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="试验电流"
+                        style="margin-bottom: 14px">
+                        <el-input v-model="workflow.TempRiseTestingCurrent" :disabled="false" :readonly="!editable" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12" :lg="8">
+                    <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="高压校正系数"
+                        style="margin-bottom: 14px">
+                        <el-input v-model="workflow.TempRiseHVCorrectionFactor" :disabled="false" :readonly="!editable" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12" :lg="8">
+                    <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="低压校正系数"
+                        style="margin-bottom: 14px">
+                        <el-input v-model="workflow.TempRiseLVCorrectionFactor" :disabled="false" :readonly="!editable" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12" :lg="8">
+                    <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="相对于"
+                        style="margin-bottom: 14px">
+                        <el-input v-model="workflow.TempRiseRelativeTo" :disabled="false" :readonly="!editable" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+        </el-form>
+        <el-divider />
+    </div>
+
+    <div ref="formBox">
+        <el-form label-position="right" label-width="200px" :model="tempRiseCoolResistance" class="m-font-default" size="default">
+            <el-row :gutter="20">
+                <el-col v-for="(field, index) in beanFieldDef2" v-show="(recordType === 1 && field.routine_desc !== 'none') ||
+                    (recordType === 2 && field.hv_spc_desc !== 'none') ||
+                    (recordType === 3 && field.dlv_desc !== 'none')
+                    " :key="index" :span="12" :lg="8">
+                    <el-form-item
+                        :class="{ 'm-standard-record': field.is_standard, 'm-testing-record': !field.is_standard && !field.key }"
+                        :label="recordType === 1 ? field.routine_desc : recordType === 2 ? field.hv_spc_desc : field.dlv_desc"
+                        style="margin-bottom: 14px">
+                        <el-input v-model="tempRiseCoolResistance[field.name]" :disabled="field.key || field.parent_key"
+                            :readonly="!editable" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+        </el-form>
+        <el-divider />
+    </div>
 
     <div ref="formBox">
         <el-form label-position="right" label-width="200px" :model="config" class="m-font-default" size="default">
@@ -51,45 +108,56 @@
         <el-divider />
     </div>
 
-    <div class="key-field">
-        <el-table :data="recordData" style="width: 100%">
-            <el-table-column prop="Timestamp" label="时间戳" width="100" :formatter="timestampformatter" />
-            <el-table-column label="电压数据">
-                <el-table-column prop="ua" label="A相" width="100" />
-                <el-table-column prop="ub" label="B相" width="100" />
-                <el-table-column prop="uc" label="C相" width="100" />
-                <el-table-column prop="u3" label="平均" width="100" />
-            </el-table-column>
-            <el-table-column label="电流数据">
-                <el-table-column prop="ia" label="A相" width="100" />
-                <el-table-column prop="ib" label="B相" width="100" />
-                <el-table-column prop="ic" label="C相" width="100" />
-                <el-table-column prop="i3" label="平均" width="100" />
-            </el-table-column>
-            <el-table-column prop="p3" label="总损耗" width="100" />
-            <el-table-column label="绕组温度">
-                <el-table-column prop="WindingATemperature" label="A" width="100" />
-                <el-table-column prop="WindingBTemperature" label="B" width="100" />
-                <el-table-column prop="WindingCTemperature" label="C" width="100" />
-            </el-table-column>
-            <el-table-column prop="CoreTemperature" label="铁心温度" width="100" />
-            <el-table-column label="环境温度">
-                <el-table-column prop="AmbientATemperature" label="A" width="100" />
-                <el-table-column prop="AmbientBTemperature" label="B" width="100" />
-                <el-table-column prop="AmbientCTemperature" label="C" width="100" />
-                <el-table-column prop="AmbientDTemperature" label="D" width="100" />
-            </el-table-column>
-        </el-table>
-    </div>
+    <el-tabs type="border-card">
+        <el-tab-pane label="温升电流电压数据">
+            <div class="key-field">
+                <el-table :data="recordData" style="width: 100%">
+                    <el-table-column prop="Timestamp" label="时间戳" width="100" :formatter="timestampformatter" />
+                    <el-table-column label="电压数据">
+                        <el-table-column prop="ua" label="A相" width="100" />
+                        <el-table-column prop="ub" label="B相" width="100" />
+                        <el-table-column prop="uc" label="C相" width="100" />
+                        <el-table-column prop="u3" label="平均" width="100" />
+                    </el-table-column>
+                    <el-table-column label="电流数据">
+                        <el-table-column prop="ia" label="A相" width="100" />
+                        <el-table-column prop="ib" label="B相" width="100" />
+                        <el-table-column prop="ic" label="C相" width="100" />
+                        <el-table-column prop="i3" label="平均" width="100" />
+                    </el-table-column>
+                    <el-table-column prop="p3" label="总损耗" width="100" />
+                    <el-table-column label="绕组温度">
+                        <el-table-column prop="WindingATemperature" label="A" width="100" />
+                        <el-table-column prop="WindingBTemperature" label="B" width="100" />
+                        <el-table-column prop="WindingCTemperature" label="C" width="100" />
+                    </el-table-column>
+                    <el-table-column prop="CoreTemperature" label="铁心温度" width="100" />
+                    <el-table-column label="环境温度">
+                        <el-table-column prop="AmbientATemperature" label="A" width="100" />
+                        <el-table-column prop="AmbientBTemperature" label="B" width="100" />
+                        <el-table-column prop="AmbientCTemperature" label="C" width="100" />
+                        <el-table-column prop="AmbientDTemperature" label="D" width="100" />
+                    </el-table-column>
+                </el-table>
+            </div>
+        </el-tab-pane>
+
+        <el-tab-pane label="温升电阻数据">
+
+        </el-tab-pane>
+    </el-tabs>
+
 </template>
 
 <script lang="ts">
-import { ExperimentDataFieldDef } from '@renderer/types';
-import { defineComponent, nextTick, onMounted, ref, watch } from 'vue'
+import { ExperimentDataFieldDef, WorkflowDef } from '@renderer/types';
+import { defineComponent, nextTick, onBeforeMount, onMounted, ref, watch } from 'vue'
 import { CommonTempRiseConfigDef, CommonTempRiseConfigFieldsDef, CommonTempRiseConfig } from '@renderer/utils/bean/common-temp-rise-config';
 import { CommonTempRiseTestRecord, CommonTempRiseTestRecordDef } from '@renderer/utils/bean/common-temp-rise-record';
 import { TableColumnCtx } from 'element-plus';
 import { getLogger } from '@renderer/utils/logger';
+import { useStore } from 'vuex';
+import { TempRiseCoolResistance, TempRiseCoolResistanceDef, TempRiseCoolResistanceFieldsDef } from '@renderer/utils/bean/temp-rise-cool-resistance';
 
 export default defineComponent({
     name: 'CommonTempRisePanel',
@@ -118,6 +186,13 @@ export default defineComponent({
         const title = ref('常规温升')
 
         const beanFieldDef = ref<ExperimentDataFieldDef[]>(CommonTempRiseConfigFieldsDef)
+        const beanFieldDef2 = ref<ExperimentDataFieldDef[]>(TempRiseCoolResistanceFieldsDef)
+
+        const workflow = ref<WorkflowDef>(null)
+        
+        const tempRiseCoolResistance = ref<TempRiseCoolResistanceDef>(new TempRiseCoolResistanceDef())
+
+        const store = useStore()
 
         const submit = () => {
             ctx.emit('onEditDone', "")
@@ -175,7 +250,7 @@ export default defineComponent({
         ])
 
         const updateRecords = async () => {
-            var _vs = await CommonTempRiseConfig.getByKey(props.workflow_id, testingPhaseValue.value, testingStatusValue.value, testingIndexValue.value)
+            var _vs = await CommonTempRiseConfig.getByKey(workflow.value.ID, testingPhaseValue.value, testingStatusValue.value, testingIndexValue.value)
             if (_vs == null || _vs.length == 0) {
                 config.value = new CommonTempRiseConfigDef()
                 recordData.value = null
@@ -185,11 +260,19 @@ export default defineComponent({
                     recordData.value = v
                 })
             }
+            var _ts = await TempRiseCoolResistance.getByWorkflowId(workflow.value.ID)
+            if (_ts != null && _ts.length != 0) {
+                tempRiseCoolResistance.value = _ts[0]
+            }
         }
 
-        onMounted(() => {
-            console.log('CommonTempRisePanel workflow_id = ' + props.workflow_id)
+        onBeforeMount(()=>{
+            workflow.value = store.getters.workflowForRecords as WorkflowDef
+            console.log('CommonTempRisePanel workflow_id = ' + workflow.value.ID)
             updateRecords()
+        })
+
+        onMounted(() => {
             nextTick(() => {
                 if (formBox.value != null) {
                     // console.log(formBox.value)
@@ -202,13 +285,10 @@ export default defineComponent({
             })
         })
 
-        watch(()=>props.workflow_id, (newValue, oldValue) =>{
-            logger.info(`recordType change ${newValue}`)
-            updateRecords()
-        })
-
-        return { title, formBox, editable, beanFieldDef, config, recordData, 
-            testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions, submit, testingKeyChange, timestampformatter }
+        return {
+            title, formBox, editable, beanFieldDef, config, recordData, workflow, beanFieldDef2, tempRiseCoolResistance,
+            testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions, submit, testingKeyChange, timestampformatter
+        }
     }
 })
 </script>
