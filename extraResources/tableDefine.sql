@@ -340,6 +340,10 @@ CREATE TABLE IF NOT EXISTS `tempRiseCoolResistance` (
   `highVoltageResistance2` FLOAT,
   `lowVoltageResistance21` FLOAT,
   `lowVoltageResistance22` FLOAT,
+  `highVoltageCurrent` FLOAT,
+  `lowVoltageCurrent1` FLOAT,
+  `lowVoltageCurrent2` FLOAT,
+  `temperature` FLOAT,
   PRIMARY KEY (`workflow_id`),
   FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
   )ENGINE=InnoDB DEFAULT CHARSET=utf8;

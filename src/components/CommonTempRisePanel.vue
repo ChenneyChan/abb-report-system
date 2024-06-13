@@ -28,6 +28,11 @@
             @change="testingKeyChange">
             <el-option v-for="item in testingIndexOptions" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
+        <el-text>冷却方式：</el-text>
+        <el-select v-model="coolingModeValue" placeholder="Select" style="width: 100px; margin: 10px"
+            @change="testingKeyChange">
+            <el-option v-for="item in coolingModeOptions" :key="item.value" :label="item.value" :value="item.value" />
+        </el-select>
     </div>
     <el-divider />
     <div ref="formBox">
@@ -71,7 +76,7 @@
     <div ref="formBox">
         <el-form label-position="right" label-width="200px" :model="tempRiseCoolResistance" class="m-font-default" size="default">
             <el-row :gutter="20">
-                <el-col v-for="(field, index) in beanFieldDef2" v-show="(recordType === 1 && field.routine_desc !== 'none') ||
+                <el-col v-for="(field, index) in tempRiseCoolResistancebeanFieldDef" v-show="(recordType === 1 && field.routine_desc !== 'none') ||
                     (recordType === 2 && field.hv_spc_desc !== 'none') ||
                     (recordType === 3 && field.dlv_desc !== 'none')
                     " :key="index" :span="12" :lg="8">
@@ -186,7 +191,7 @@ export default defineComponent({
         const title = ref('常规温升')
 
         const beanFieldDef = ref<ExperimentDataFieldDef[]>(CommonTempRiseConfigFieldsDef)
-        const beanFieldDef2 = ref<ExperimentDataFieldDef[]>(TempRiseCoolResistanceFieldsDef)
+        const tempRiseCoolResistancebeanFieldDef = ref<ExperimentDataFieldDef[]>(TempRiseCoolResistanceFieldsDef)
 
         const workflow = ref<WorkflowDef>(null)
         
@@ -235,6 +240,14 @@ export default defineComponent({
                 label: '罩壳',
             },
         ])
+
+        const coolingModeValue = ref('AN')
+        const coolingModeOptions = ref([
+            { value: 'AN' },
+            { value: 'AF' },
+            { value: 'AFWF' },
+        ])
+
         const testingIndexValue = ref(1)
         const testingIndexOptions = ref([
             { value: 1, label: 1 },
@@ -250,7 +263,7 @@ export default defineComponent({
         ])
 
         const updateRecords = async () => {
-            var _vs = await CommonTempRiseConfig.getByKey(workflow.value.ID, testingPhaseValue.value, testingStatusValue.value, testingIndexValue.value)
+            var _vs = await CommonTempRiseConfig.getByKey(workflow.value.ID, testingPhaseValue.value, testingStatusValue.value, testingIndexValue.value, coolingModeValue.value)
             if (_vs == null || _vs.length == 0) {
                 config.value = new CommonTempRiseConfigDef()
                 recordData.value = null
@@ -286,8 +299,10 @@ export default defineComponent({
         })
 
         return {
-            title, formBox, editable, beanFieldDef, config, recordData, workflow, beanFieldDef2, tempRiseCoolResistance,
-            testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions, submit, testingKeyChange, timestampformatter
+            title, formBox, editable, beanFieldDef, config, recordData, workflow, tempRiseCoolResistancebeanFieldDef, tempRiseCoolResistance,
+            testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions, 
+            coolingModeValue, coolingModeOptions,
+            submit, testingKeyChange, timestampformatter
         }
     }
 })

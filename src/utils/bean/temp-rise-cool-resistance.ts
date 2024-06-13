@@ -16,8 +16,10 @@ export class TempRiseCoolResistanceDef {
   highVoltageResistance2: number = null
   lowVoltageResistance21: number = null
   lowVoltageResistance22: number = null
-  temprature: number = null
-  testing_current: number = null
+  highVoltageCurrent: number = null
+  lowVoltageCurrent1: number = null
+  lowVoltageCurrent2: number = null
+  temperature: number = null
 }
 
 /**
@@ -32,8 +34,10 @@ export const TempRiseCoolResistanceFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'highVoltageResistance2', routine_desc: '第二次高压电阻', hv_spc_desc: '第二次高压电阻', dlv_desc: '第二次高压电阻', key: false },
   { name: 'lowVoltageResistance21', routine_desc: '第二次低压电阻1', hv_spc_desc: '第二次低压电阻1', dlv_desc: '第二次低压电阻1', key: false },
   { name: 'lowVoltageResistance22', routine_desc: '第二次低压电阻2', hv_spc_desc: '第二次低压电阻2', dlv_desc: '第二次低压电阻2', key: false },
-  { name: 'temprature', routine_desc: '试验温度', hv_spc_desc: '试验温度', dlv_desc: '试验温度', key: false },
-  { name: 'testing_current', routine_desc: '试验电流', hv_spc_desc: '试验电流', dlv_desc: '试验电流', key: false },
+  { name: 'highVoltageCurrent', routine_desc: '高压电阻电流', hv_spc_desc: '高压电阻电流', dlv_desc: '高压电阻电流', key: false },
+  { name: 'lowVoltageCurrent1', routine_desc: '低压电阻电流1', hv_spc_desc: '低压电阻电流1', dlv_desc: '低压电阻电流1', key: false },
+  { name: 'lowVoltageCurrent2', routine_desc: '低压电阻电流2', hv_spc_desc: '低压电阻电流2', dlv_desc: '低压电阻电流2', key: false },
+  { name: 'temperature', routine_desc: '试验温度', hv_spc_desc: '试验温度', dlv_desc: '试验温度', key: false },
 ]
 
 /**

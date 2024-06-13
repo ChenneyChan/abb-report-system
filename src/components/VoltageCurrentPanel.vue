@@ -40,7 +40,7 @@
 import { ExperimentDataFieldDef } from '@renderer/types';
 import { VoltageCurrent, VoltageCurrentDef, VoltageCurrentFieldsDef } from '@renderer/utils/bean/voltage-current';
 import { getLogger } from '@renderer/utils/logger';
-import { defineComponent, nextTick, onMounted, ref, watch } from 'vue'
+import { defineComponent, nextTick, onBeforeMount, onMounted, ref, watch } from 'vue'
 
 export default defineComponent({
     name: 'VoltageCurrentPanel',
@@ -116,11 +116,14 @@ export default defineComponent({
             })
         }
 
-        onMounted(() => {
+        onBeforeMount(()=>{
             console.log('VoltageCurrentPanel workflow_id = ' + props.workflow_id)
             if (props.workflow_id != null && props.workflow_id != undefined && props.workflow_id.length > 0) {
                 updateData()
             }
+        })
+
+        onMounted(() => {
             nextTick(() => {
                 if (formBox.value != null) {
                     // console.log(formBox.value)
