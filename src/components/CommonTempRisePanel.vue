@@ -151,11 +151,23 @@
         </el-tab-pane>
 
         <el-tab-pane label="温升电阻数据">
-
+            <div class="key-field">
+                <el-table :data="resistanceData" style="width: 100%" @row-dblclick="tempRiseResistanceRowDClock">
+                    <!-- <el-table-column :prop="field.name" :label="field.routine_desc" width="100" v-show="!field.key"  v-for="(field, index) in tempRiseTestResistanceFieldDef"/> -->
+                    <el-table-column>
+                        <el-table-column prop="SortIndex" label="序号" width="120" v-show="false" />
+                        <el-table-column prop="CurrentTime" label="采集时间" width="120" />
+                        <el-table-column prop="CurrentHV" label="高压电流" width="120" />
+                        <el-table-column prop="CurrentLV" label="低压电流" width="120" />
+                        <el-table-column prop="ResistanceHV" label="高压电阻" width="120" />
+                        <el-table-column prop="ResistanceLV" label="低压电阻" width="120" />
+                    </el-table-column>
+                </el-table>
+            </div>
         </el-tab-pane>
     </el-tabs>
-    <el-dialog v-model="recordRowDialogVisible" title="温升试验数据明细" width="1000px">
-        <el-form label-position="right" label-width="120px" :model="selectedTempRiseRecord" class="m-font-default"
+    <el-dialog v-model="powerRecordRowDialogVisible" title="温升电流电压试验数据明细" width="1000px">
+        <el-form label-position="right" label-width="120px" :model="selectedTempRisePowerRecord" class="m-font-default"
             size="default">
             <el-row :gutter="20">
                 <el-col v-for="(field, index) in tempRiseTestRecordFieldDef" v-show="(recordType === 1 && field.routine_desc !== 'none') ||
@@ -166,7 +178,7 @@
                         :class="{ 'm-standard-record': field.is_standard, 'm-testing-record': !field.is_standard && !field.key }"
                         :label="recordType === 1 ? field.routine_desc : recordType === 2 ? field.hv_spc_desc : field.dlv_desc"
                         style="margin-bottom: 14px">
-                        <el-input v-model="selectedTempRiseRecord[field.name]"
+                        <el-input v-model="selectedTempRisePowerRecord[field.name]"
                             :disabled="field.key || field.parent_key" />
                     </el-form-item>
                 </el-col>
@@ -174,8 +186,34 @@
         </el-form>
         <template #footer>
             <span class="dialog-footer">
-                <el-button @click="recordRowDialogVisible = false">退出</el-button>
+                <el-button @click="powerRecordRowDialogVisible = false">退出</el-button>
                 <el-button type="primary" @click="handleUpdateTempRiseRecord">提交修改</el-button>
+            </span>
+        </template>
+    </el-dialog>
+
+    <el-dialog v-model="resistanceRecordRowDialogVisible" title="温升电阻试验数据明细" width="1000px">
+        <el-form label-position="right" label-width="120px" :model="selectedTempRiseResistanceRecord"
+            class="m-font-default" size="default">
+            <el-row :gutter="20">
+                <el-col v-for="(field, index) in tempRiseTestResistanceFieldDef" v-show="(recordType === 1 && field.routine_desc !== 'none') ||
+                    (recordType === 2 && field.hv_spc_desc !== 'none') ||
+                    (recordType === 3 && field.dlv_desc !== 'none')
+                    " :key="index" :span="12" :lg="8">
+                    <el-form-item
+                        :class="{ 'm-standard-record': field.is_standard, 'm-testing-record': !field.is_standard && !field.key }"
+                        :label="recordType === 1 ? field.routine_desc : recordType === 2 ? field.hv_spc_desc : field.dlv_desc"
+                        style="margin-bottom: 14px">
+                        <el-input v-model="selectedTempRiseResistanceRecord[field.name]"
+                            :disabled="field.key || field.parent_key" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+        </el-form>
+        <template #footer>
+            <span class="dialog-footer">
+                <el-button @click="resistanceRecordRowDialogVisible = false">退出</el-button>
+                <el-button type="primary" @click="handleUpdateTempRiseResistance">提交修改</el-button>
             </span>
         </template>
     </el-dialog>
@@ -184,7 +222,7 @@
 <script lang="ts">
 import { ExperimentDataFieldDef, WorkflowDef } from '@renderer/types';
 import { defineComponent, nextTick, onBeforeMount, onMounted, ref, watch } from 'vue'
-import { CommonTempRiseConfigDef, CommonTempRiseConfigFieldsDef, CommonTempRiseConfig } from '@renderer/utils/bean/common-temp-rise-config';
+import { CommonTempRiseConfigFieldsDef, CommonTempRiseConfig } from '@renderer/utils/bean/common-temp-rise-config';
 import { CommonTempRiseTestRecord, CommonTempRiseTestRecordDef, CommonTempRiseTestRecordFieldsDef } from '@renderer/utils/bean/common-temp-rise-record';
 import { ElMessage, ElMessageBox, TableColumnCtx } from 'element-plus';
 import { getLogger } from '@renderer/utils/logger';
@@ -193,6 +231,7 @@ import { TempRiseCoolResistance, TempRiseCoolResistanceDef, TempRiseCoolResistan
 import { MysqlError, OkPacket } from 'mysql';
 import { dateTimeFormat } from '@renderer/utils';
 import workflowDbOp from '@renderer/utils/database/workflow-db-op';
+import { CommonTempRiseTestResistance, CommonTempRiseTestResistanceDef, CommonTempRiseTestResistanceFieldsDef } from '@renderer/utils/bean/common-temp-rise-resistance';
 
 export default defineComponent({
     name: 'CommonTempRisePanel',
@@ -220,10 +259,12 @@ export default defineComponent({
 
         const title = ref('常规温升')
 
-        const recordRowDialogVisible = ref(false)
+        const powerRecordRowDialogVisible = ref(false)
+        const resistanceRecordRowDialogVisible = ref(false)
 
         const beanFieldDef = ref<ExperimentDataFieldDef[]>(CommonTempRiseConfigFieldsDef)
         const tempRiseTestRecordFieldDef = ref<ExperimentDataFieldDef[]>(CommonTempRiseTestRecordFieldsDef)
+        const tempRiseTestResistanceFieldDef = ref<ExperimentDataFieldDef[]>(CommonTempRiseTestResistanceFieldsDef)
         const tempRiseCoolResistancebeanFieldDef = ref<ExperimentDataFieldDef[]>(TempRiseCoolResistanceFieldsDef)
 
         const workflow = ref<WorkflowDef>(null)
@@ -262,16 +303,16 @@ export default defineComponent({
 
         const testingKeyChange = () => {
             console.log('selection key change')
-            updateRecords()
+            updatePowerRecords()
+            updateResistanceRecords()
         }
 
         const timestampformatter = (row: CommonTempRiseTestRecordDef, column: TableColumnCtx<CommonTempRiseTestRecordDef>) => {
             return dateTimeFormat(row.Timestamp)
         }
 
-        const config = ref<CommonTempRiseConfigDef>(new CommonTempRiseConfigDef())
-
         const recordData = ref<CommonTempRiseTestRecordDef[]>([])
+        const resistanceData = ref<CommonTempRiseTestResistanceDef[]>([])
 
         const testingPhaseValue = ref('空载')
         const testingPhaseOptions = ref([
@@ -318,13 +359,11 @@ export default defineComponent({
             { value: 10, label: 10 },
         ])
 
-        const updateRecords = async () => {
+        const updatePowerRecords = async () => {
             var _vs = await CommonTempRiseConfig.getByKey(workflow.value.ID, testingPhaseValue.value, testingStatusValue.value, testingIndexValue.value, coolingModeValue.value, 1)
             if (_vs == null || _vs.length == 0) {
-                config.value = new CommonTempRiseConfigDef()
                 recordData.value = null
             } else {
-                config.value = _vs[0]
                 CommonTempRiseTestRecord.getById(_vs[0].ID).then((v) => {
                     recordData.value = v
                     for (var item of recordData.value) {
@@ -335,6 +374,20 @@ export default defineComponent({
                     }
                 })
             }
+        }
+
+        const updateResistanceRecords = async () => {
+            var _vs = await CommonTempRiseConfig.getByKey(workflow.value.ID, testingPhaseValue.value, testingStatusValue.value, testingIndexValue.value, coolingModeValue.value, 2)
+            if (_vs == null || _vs.length == 0) {
+                resistanceData.value = null
+            } else {
+                CommonTempRiseTestResistance.getById(_vs[0].ID).then((v) => {
+                    resistanceData.value = v
+                })
+            }
+        }
+
+        const updateCoolResistanceInfo = async () => {
             var _ts = await TempRiseCoolResistance.getByWorkflowId(workflow.value.ID)
             if (_ts != null && _ts.length != 0) {
                 tempRiseCoolResistance.value = _ts[0]
@@ -344,7 +397,9 @@ export default defineComponent({
         onBeforeMount(() => {
             workflow.value = store.getters.workflowForRecords as WorkflowDef
             console.log('CommonTempRisePanel workflow_id = ' + workflow.value.ID)
-            updateRecords()
+            updateCoolResistanceInfo()
+            updatePowerRecords()
+            updateResistanceRecords()
         })
 
         onMounted(() => {
@@ -360,36 +415,61 @@ export default defineComponent({
             })
         })
 
-        const selectedTempRiseRecord = ref<CommonTempRiseTestRecordDef>(new CommonTempRiseTestRecordDef())
+        const selectedTempRisePowerRecord = ref<CommonTempRiseTestRecordDef>(new CommonTempRiseTestRecordDef())
+        const selectedTempRiseResistanceRecord = ref<CommonTempRiseTestResistanceDef>(new CommonTempRiseTestResistanceDef())
 
         const tempRiseRecordRowDClock = (row: CommonTempRiseTestRecordDef) => {
             logger.info(row)
-            selectedTempRiseRecord.value = row
-            recordRowDialogVisible.value = true
+            selectedTempRisePowerRecord.value = row
+            powerRecordRowDialogVisible.value = true
+        }
+
+        const tempRiseResistanceRowDClock = (row: CommonTempRiseTestResistanceDef) => {
+            logger.info(row)
+            selectedTempRiseResistanceRecord.value = row
+            resistanceRecordRowDialogVisible.value = true
         }
 
         const handleUpdateTempRiseRecord = () => {
-            if (selectedTempRiseRecord.value == null) {
+            if (selectedTempRisePowerRecord.value == null) {
                 return
             }
-            CommonTempRiseTestRecord.updateDb(selectedTempRiseRecord.value, (err: MysqlError | null, result?: OkPacket) => {
+            CommonTempRiseTestRecord.updateDb(selectedTempRisePowerRecord.value, (err: MysqlError | null, result?: OkPacket) => {
                 if (err) {
                     ElMessageBox.alert("数据刷新失败，请检查后重试");
                 } else {
                     ElMessage.success({
                         message: '数据刷新成功',
                     })
-                    recordRowDialogVisible.value = false
-                    updateRecords()
+                    powerRecordRowDialogVisible.value = false
+                    updatePowerRecords()
+                }
+            })
+        }
+
+        const handleUpdateTempRiseResistance = () => {
+            if (selectedTempRiseResistanceRecord.value == null) {
+                return
+            }
+            CommonTempRiseTestResistance.updateDb(selectedTempRiseResistanceRecord.value, (err: MysqlError | null, result?: OkPacket) => {
+                if (err) {
+                    ElMessageBox.alert("数据刷新失败，请检查后重试");
+                } else {
+                    ElMessage.success({
+                        message: '数据刷新成功',
+                    })
+                    resistanceRecordRowDialogVisible.value = false
+                    updateResistanceRecords()
                 }
             })
         }
 
         return {
-            title, formBox, editable, beanFieldDef, config, recordData, workflow, tempRiseCoolResistancebeanFieldDef, tempRiseCoolResistance,
+            title, formBox, editable, beanFieldDef, recordData, workflow, tempRiseCoolResistancebeanFieldDef, tempRiseCoolResistance,
             testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions,
-            coolingModeValue, coolingModeOptions, recordRowDialogVisible, selectedTempRiseRecord, tempRiseTestRecordFieldDef,
-            submit, testingKeyChange, timestampformatter, tempRiseRecordRowDClock, handleUpdateTempRiseRecord
+            coolingModeValue, coolingModeOptions, powerRecordRowDialogVisible, selectedTempRisePowerRecord, tempRiseTestRecordFieldDef,
+            resistanceRecordRowDialogVisible, selectedTempRiseResistanceRecord, resistanceData, tempRiseTestResistanceFieldDef,
+            submit, testingKeyChange, timestampformatter, tempRiseRecordRowDClock, handleUpdateTempRiseRecord, handleUpdateTempRiseResistance, tempRiseResistanceRowDClock
         }
     }
 })
