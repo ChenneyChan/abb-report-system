@@ -61,6 +61,26 @@ export function dataFormat(date: Date, fmt: string): string {
   return fmt
 }
 
+export function dateTimeFormat(dateTime: string): string {
+
+  // 使用 Date.parse() 解析日期时间字符串  
+  var timestamp = Date.parse(dateTime);
+
+  // 创建一个新的 Date 对象  
+  var date = new Date(timestamp);
+
+  // 格式化日期时间  
+  var formattedDate =
+    date.getFullYear() + '-' +
+    ('0' + (date.getMonth() + 1)).slice(-2) + '-' +
+    ('0' + date.getDate()).slice(-2) + ' ' +
+    ('0' + date.getHours()).slice(-2) + ':' +
+    ('0' + date.getMinutes()).slice(-2) + ':' +
+    ('0' + date.getSeconds()).slice(-2);
+
+  return formattedDate
+}
+
 // export function beanInit(bean: object) {
 //   const keys = Object.keys(bean)
 //

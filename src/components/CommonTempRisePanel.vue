@@ -96,7 +96,7 @@
         <el-divider />
     </div>
 
-    <div ref="formBox">
+    <!-- <div ref="formBox" style="display: none;">
         <el-form label-position="right" label-width="200px" :model="config" class="m-font-default" size="default">
             <el-row :gutter="20">
                 <el-col v-for="(field, index) in beanFieldDef" v-show="(recordType === 1 && field.routine_desc !== 'none') ||
@@ -114,13 +114,13 @@
             </el-row>
         </el-form>
         <el-divider />
-    </div>
+    </div> -->
 
     <el-tabs type="border-card">
         <el-tab-pane label="温升电流电压数据">
             <div class="key-field">
                 <el-table :data="recordData" style="width: 100%" @row-dblclick="tempRiseRecordRowDClock">
-                    <el-table-column prop="Timestamp" label="时间戳" width="180" :formatter="timestampformatter" />
+                    <el-table-column prop="Timestamp" label="时间戳" width="180" />
                     <el-table-column label="电压数据">
                         <el-table-column prop="ua" label="A相" width="100" />
                         <el-table-column prop="ub" label="B相" width="100" />
@@ -154,7 +154,7 @@
 
         </el-tab-pane>
     </el-tabs>
-    <el-dialog v-model="recordRowDialogVisible" title="温升试验数据明细" width="800px">
+    <el-dialog v-model="recordRowDialogVisible" title="温升试验数据明细" width="1000px">
         <el-form label-position="right" label-width="120px" :model="selectedTempRiseRecord" class="m-font-default"
             size="default">
             <el-row :gutter="20">
@@ -186,11 +186,13 @@ import { ExperimentDataFieldDef, WorkflowDef } from '@renderer/types';
 import { defineComponent, nextTick, onBeforeMount, onMounted, ref, watch } from 'vue'
 import { CommonTempRiseConfigDef, CommonTempRiseConfigFieldsDef, CommonTempRiseConfig } from '@renderer/utils/bean/common-temp-rise-config';
 import { CommonTempRiseTestRecord, CommonTempRiseTestRecordDef, CommonTempRiseTestRecordFieldsDef } from '@renderer/utils/bean/common-temp-rise-record';
-import { ElMessageBox, TableColumnCtx } from 'element-plus';
+import { ElMessage, ElMessageBox, TableColumnCtx } from 'element-plus';
 import { getLogger } from '@renderer/utils/logger';
 import { useStore } from 'vuex';
 import { TempRiseCoolResistance, TempRiseCoolResistanceDef, TempRiseCoolResistanceFieldsDef } from '@renderer/utils/bean/temp-rise-cool-resistance';
 import { MysqlError, OkPacket } from 'mysql';
+import { dateTimeFormat } from '@renderer/utils';
+import workflowDbOp from '@renderer/utils/database/workflow-db-op';
 
 export default defineComponent({
     name: 'CommonTempRisePanel',
@@ -231,6 +233,29 @@ export default defineComponent({
         const store = useStore()
 
         const submit = () => {
+            workflowDbOp.updateComonTempRiseFields(workflow.value)
+                .then(() => {
+                })
+                .catch(() => ElMessage.error('温升电压电流等数据更新失败！'))
+            if (tempRiseCoolResistance.value.workflow_id != workflow.value.ID) {
+                tempRiseCoolResistance.value.workflow_id = workflow.value.ID
+                TempRiseCoolResistance.insertDb(tempRiseCoolResistance.value, (err: MysqlError | null, result?: OkPacket) => {
+                    if (err) {
+                        ElMessage.error('温升冷电阻数据插入失败！')
+                    } else {
+                        ElMessage.success('提交成功!')
+                    }
+                })
+            } else {
+                TempRiseCoolResistance.updateDb(tempRiseCoolResistance.value, (err: MysqlError | null, result?: OkPacket) => {
+                    if (err) {
+                        ElMessage.error('温升冷电阻数据更新失败！')
+                    } else {
+                        ElMessage.success('提交成功!')
+                    }
+                })
+            }
+
             ctx.emit('onEditDone', "")
             editable.value = false
         }
@@ -241,23 +266,7 @@ export default defineComponent({
         }
 
         const timestampformatter = (row: CommonTempRiseTestRecordDef, column: TableColumnCtx<CommonTempRiseTestRecordDef>) => {
-
-            // 使用 Date.parse() 解析日期时间字符串  
-            var timestamp = Date.parse(row.Timestamp);
-
-            // 创建一个新的 Date 对象  
-            var date = new Date(timestamp);
-
-            // 格式化日期时间  
-            var formattedDate =
-                date.getFullYear() + '-' +
-                ('0' + (date.getMonth() + 1)).slice(-2) + '-' +
-                ('0' + date.getDate()).slice(-2) + ' ' +
-                ('0' + date.getHours()).slice(-2) + ':' +
-                ('0' + date.getMinutes()).slice(-2) + ':' +
-                ('0' + date.getSeconds()).slice(-2);
-
-            return formattedDate
+            return dateTimeFormat(row.Timestamp)
         }
 
         const config = ref<CommonTempRiseConfigDef>(new CommonTempRiseConfigDef())
@@ -318,6 +327,12 @@ export default defineComponent({
                 config.value = _vs[0]
                 CommonTempRiseTestRecord.getById(_vs[0].ID).then((v) => {
                     recordData.value = v
+                    for (var item of recordData.value) {
+                        if (item == null) {
+                            continue
+                        }
+                        item.Timestamp = dateTimeFormat(item.Timestamp)
+                    }
                 })
             }
             var _ts = await TempRiseCoolResistance.getByWorkflowId(workflow.value.ID)
@@ -361,9 +376,8 @@ export default defineComponent({
                 if (err) {
                     ElMessageBox.alert("数据刷新失败，请检查后重试");
                 } else {
-                    ElMessageBox({
+                    ElMessage.success({
                         message: '数据刷新成功',
-                        type: 'info'
                     })
                     recordRowDialogVisible.value = false
                     updateRecords()

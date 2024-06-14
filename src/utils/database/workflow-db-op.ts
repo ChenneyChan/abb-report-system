@@ -150,7 +150,7 @@ function update(workflow: WorkflowDef, isNew: boolean): Promise<OkPacket> {
             workflow.TempRiseReference,
             workflow.ExternalCirculation,
             workflow.FirstTempRise,
-            workflow.BackpackPerformance 
+            workflow.BackpackPerformance
           ]
         } else {
           addSql =
@@ -165,7 +165,7 @@ function update(workflow: WorkflowDef, isNew: boolean): Promise<OkPacket> {
             'RatedVoltageInterval = ?, Remark = ?, RefTemperature = ?, WorkflowType = ?, FatalMark = ?, HVMaterial = ?, LVMaterial = ?, SoundPowerLevel = ?, ' +
             'RatedPower1 = ?, RatedPower2 = ?, RatedVoltageYv = ?, RatedCurrentYv = ?, ResistanceAO2 = ?, ResistanceBO2 = ?, ResistanceCO2 = ?, ResistanceYW = ?, ImpedanceYS = ?, ' +
             'Coolant = ?, FanMode = ?, Flow = ?, K2 = ?, BackpackPower = ?, TempRiseReference = ?, ExternalCirculation = ?, FirstTempRise = ?, BackpackPerformance = ?'
-            ' WHERE ID = ?'
+          ' WHERE ID = ?'
           addSqlParams = [
             workflow.RatedPower,
             workflow.RatedVoltageHv,
@@ -254,6 +254,40 @@ function update(workflow: WorkflowDef, isNew: boolean): Promise<OkPacket> {
   })
 }
 
+function updateComonTempRiseFields(workflow: WorkflowDef): Promise<OkPacket> {
+  return new Promise((resolve, reject) => {
+    getConnectionAsync()
+      .then((connection: PoolConnection) => {
+        let addSql =
+          'UPDATE workflow SET ' +
+          'TempRiseTestingVoltage = ?, ' +
+          'TempRiseTestingCurrent = ?, ' +
+          'TempRiseHVCorrectionFactor = ?, ' +
+          'TempRiseLVCorrectionFactor = ?, ' +
+          'TempRiseRelativeTo = ? ' +
+          ' WHERE ID = ?'
+          let addSqlParams = [
+          workflow.TempRiseTestingVoltage,
+          workflow.TempRiseTestingCurrent,
+          workflow.TempRiseHVCorrectionFactor,
+          workflow.TempRiseLVCorrectionFactor,
+          workflow.TempRiseRelativeTo,
+          workflow.ID
+        ]
+
+        connection.query(addSql, addSqlParams, function (err: MysqlError | null, result: OkPacket) {
+          connection.release()
+          if (err) {
+            reject(err)
+            return
+          }
+          resolve(result)
+        })
+      })
+      .catch((e) => logger.error('fail to update or update workflow', e))
+  })
+}
+
 function remove(id: string): Promise<OkPacket> {
   return new Promise((resolve, reject) => {
     getConnectionAsync()
@@ -297,5 +331,6 @@ export default {
   update,
   remove,
   count,
-  updateId
+  updateId,
+  updateComonTempRiseFields
 }
