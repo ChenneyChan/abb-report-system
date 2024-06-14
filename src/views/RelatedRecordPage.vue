@@ -50,14 +50,7 @@
           <common-temp-rise-panel :workflow_id="workflow_id" :record-type="recordType" />
         </el-tab-pane>
         <el-tab-pane label="电压比">
-          <!--电压比 -->
-          <record-detail-panel
-            title="电压比"
-            :bean-field-def="voltageRatioFieldDef"
-            :bean-data="voltageRatio"
-            :record-type="recordType"
-            @onEditDone="onVoltageRatioEditDone"
-          ></record-detail-panel>
+          <voltage-ratio-panel :workflow_id="workflow_id" :record-type="recordType"/>
         </el-tab-pane>
         <el-tab-pane label="直流电阻">
           <!--直流电阻 -->
@@ -113,6 +106,7 @@
   import RecordDetailPanel from '@renderer/components/RecordDetailPanel.vue'
   import VoltageCurrentPanel from '@renderer/components/VoltageCurrentPanel.vue'
   import CommonTempRisePanel from '@renderer/components/CommonTempRisePanel.vue'
+  import VoltageRatioPanel from '@renderer/components/VoltageRatioPanel.vue'
   import { VoltageRatio, VoltageRatioDef, VoltageRatioFieldsDef } from '../utils/bean/voltage-ratio'
   import { DCResistance, DCResistanceDef, DCResistanceFieldsDef } from '@renderer/utils/bean/d-c-resistance'
   import { Induction, InductionDef, InductionFieldsDef } from '@renderer/utils/bean/induction'
@@ -136,7 +130,7 @@
 
   export default defineComponent({
     name: 'VoltageRatioDetail',
-    components: { BeanDetailHead, RecordDetailPanel, VoltageCurrentPanel, CommonTempRisePanel },
+    components: { BeanDetailHead, RecordDetailPanel, VoltageCurrentPanel, CommonTempRisePanel, VoltageRatioPanel },
     setup() {
       const logger = getLogger('related-record-page')
       const state = reactive({

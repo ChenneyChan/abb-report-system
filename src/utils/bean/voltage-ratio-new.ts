@@ -82,8 +82,8 @@ export class VoltageRatioNew {
     return this.dbOp.query(`workflow_id = "${id}"`)
   }
 
-  static getByKey(workflow_id: string, testing_phase: string, testing_status: string, testing_index: number, cooling_mode: string, testing_mode): Promise<CommonTempRiseConfigDef[]> {
-    return this.dbOp.query(`workflow_id = "${workflow_id}" AND testing_phase = "${testing_phase}" AND testing_status = "${testing_status}" ` +
-      `AND testing_index = ${testing_index} AND cooling_mode = "${cooling_mode}" AND testing_mode = ${testing_mode}`)
-  }
+  // static getByKey(workflow_id: string, testing_phase: string, testing_status: string, testing_index: number, cooling_mode: string, testing_mode): Promise<CommonTempRiseConfigDef[]> {
+  //   return this.dbOp.query(`workflow_id = "${workflow_id}" AND testing_phase = "${testing_phase}" AND testing_status = "${testing_status}" ` +
+  //     `AND testing_index = ${testing_index} AND cooling_mode = "${cooling_mode}" AND testing_mode = ${testing_mode}`)
+  // }
 }
