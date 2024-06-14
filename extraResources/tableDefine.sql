@@ -360,3 +360,18 @@ CREATE TABLE IF NOT EXISTS `tempRiseCoolResistance` (
   PRIMARY KEY (`workflow_id`),
   FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
   )ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+CREATE TABLE IF NOT EXISTS `voltageRatioInfoRecord` (
+  `workflow_id` VARCHAR(16) NOT NULL,
+  `TappingPosition` INT NOT NULL,
+  `TappingVoltage` FLOAT,
+  `CalRatio` FLOAT,
+  `ErrorAB` FLOAT,
+  `ErrorBC` FLOAT,
+  `ErrorCA` FLOAT,
+  `ConnectionGroup1` VARCHAR(16),
+  `ConnectionGroup2` VARCHAR(16),
+  PRIMARY KEY (`workflow_id`, `TappingPosition`),
+  FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
+)ENGINE=InnoDB DEFAULT CHARSET=utf8;
