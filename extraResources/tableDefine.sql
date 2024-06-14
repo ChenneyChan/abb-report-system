@@ -303,6 +303,7 @@ CREATE TABLE IF NOT EXISTS `commonTempRiseConfigRecord` (
   `testing_status` VARCHAR(8) NOT NULL COMMENT "试验状态",
   `testing_index` INT NOT NULL COMMENT "试验次数",
   `cooling_mode` VARCHAR(16) NOT NULL COMMENT "冷却方式",
+  `testing_mode` INT NOT NULL DEFAULT 1 COMMENT "试验类型",
   `datetime` DATETIME COMMENT "试验时间",
   PRIMARY KEY (`ID`),
   FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
@@ -329,6 +330,18 @@ CREATE TABLE `commonTempRiseTestRecord` (
     `WindingCTemperature` FLOAT,
     `CoreTemperature` FLOAT,
     PRIMARY KEY (`ID`, `Timestamp`),
+    FOREIGN KEY (`ID`) REFERENCES `commonTempRiseConfigRecord`(`ID`) on update cascade on delete cascade
+)ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE `commonTempRiseTestResistance` (
+    `ID` VARCHAR(16) NOT NULL COMMENT '试验ID',
+    `SortIndex` INT NOT NULL COMMENT '序号',
+    `CurrentTime` VARCHAR(16) NOT NULL,
+    `CurrentHV`  FLOAT,
+    `CurrentLV`  FLOAT,
+    `ResistanceHV`  FLOAT,
+    `ResistanceLV`  FLOAT,
+    PRIMARY KEY (`ID`, `SortIndex`),
     FOREIGN KEY (`ID`) REFERENCES `commonTempRiseConfigRecord`(`ID`) on update cascade on delete cascade
 )ENGINE=InnoDB DEFAULT CHARSET=utf8;
 

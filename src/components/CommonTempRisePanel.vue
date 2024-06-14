@@ -319,7 +319,7 @@ export default defineComponent({
         ])
 
         const updateRecords = async () => {
-            var _vs = await CommonTempRiseConfig.getByKey(workflow.value.ID, testingPhaseValue.value, testingStatusValue.value, testingIndexValue.value, coolingModeValue.value)
+            var _vs = await CommonTempRiseConfig.getByKey(workflow.value.ID, testingPhaseValue.value, testingStatusValue.value, testingIndexValue.value, coolingModeValue.value, 1)
             if (_vs == null || _vs.length == 0) {
                 config.value = new CommonTempRiseConfigDef()
                 recordData.value = null
