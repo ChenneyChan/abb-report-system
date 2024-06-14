@@ -87,11 +87,11 @@ CREATE TABLE IF NOT EXISTS `Workflow` (
  HVMaterial VARCHAR(4) COMMENT '高压材质',
  LVMaterial VARCHAR(4) COMMENT '低压材质',
  SoundPowerLevel BOOLEAN DEFAULT FALSE COMMENT '是否Power类型的SoundLevel',
- TempRiseTestingVoltage FLOAT COMMENT '温升试验电压'
- TempRiseTestingCurrent FLOAT COMMENT '温升试验电流'
- TempRiseHVCorrectionFactor FLOAT COMMENT '高压温升校正系数'
- TempRiseLVCorrectionFactor FLOAT COMMENT '低压温升校正系数'
- TempRiseRelativeTo VARCHAR(16) COMMENT '温升相对于'
+ TempRiseTestingVoltage FLOAT COMMENT '温升试验电压',
+ TempRiseTestingCurrent FLOAT COMMENT '温升试验电流',
+ TempRiseHVCorrectionFactor FLOAT COMMENT '高压温升校正系数',
+ TempRiseLVCorrectionFactor FLOAT COMMENT '低压温升校正系数',
+ TempRiseRelativeTo VARCHAR(16) COMMENT '温升相对于',
  PRIMARY KEY (ID)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
