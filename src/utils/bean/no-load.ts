@@ -10,22 +10,22 @@ export class NoLoadDef {
   workflow_id: string
   iobz: string // 空载电流标准值
   ksbz: string // 空载损耗标准值
-  kuab: string //  空载试验ab相电压
-  kubc: string //  空载试验bc相电压
-  kuca: string //  空载试验ca相电压
-  kuabc: string //  空载试验三相平均电压
-  kia: string //  空载试验a相电流
-  kib: string //  空载试验b相电流
-  kic: string //  空载试验c相电流
-  kiabc: string //  空载试验三相平均电流
-  kpa: string //  空载试验a相损耗
-  kpb: string //  空载试验b相损耗
-  kpc: string //  空载试验c相损耗
-  kpabc: string //  空载试验总损耗
-  kpj: string //  空载试验总损耗校正值
-  kio: string //  空载电流百分数
-  dlyd: string //  空载试验空载电流余度
-  ksyd: string //  空载试验损耗余度
+  kuab: number //  空载试验ab相电压
+  kubc: number //  空载试验bc相电压
+  kuca: number //  空载试验ca相电压
+  kuabc: number //  空载试验三相平均电压
+  kia: number //  空载试验a相电流
+  kib: number //  空载试验b相电流
+  kic: number //  空载试验c相电流
+  kiabc: number //  空载试验三相平均电流
+  kpa: number //  空载试验a相损耗
+  kpb: number //  空载试验b相损耗
+  kpc: number //  空载试验c相损耗
+  kpabc: number //  空载试验总损耗
+  kpj: number //  空载试验总损耗校正值
+  kio: number //  空载电流百分数
+  dlyd: number //  空载试验空载电流余度
+  ksyd: number //  空载试验损耗余度
 }
 
 /**

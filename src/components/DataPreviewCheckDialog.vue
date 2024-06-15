@@ -318,9 +318,9 @@
               ksbz.indexOf('≦') >= 0 ||
               ksbz.indexOf('≤') >= 0
             ) {
-              viewData.conclusion = parseFloat(value.ksyd) <= 0
+              viewData.conclusion = (value.ksyd) <= 0
             } else {
-              viewData.conclusion = parseFloat(value.kpj) <= getNumber(ksbz) * 1.15
+              viewData.conclusion = (value.kpj) <= getNumber(ksbz) * 1.15
             }
 
             // 空载电流
@@ -339,9 +339,9 @@
               iobz.indexOf('≦') >= 0 ||
               iobz.indexOf('≤') >= 0
             ) {
-              viewData.conclusion = parseFloat(value.dlyd) <= getNumber(iobz) * 1.3
+              viewData.conclusion = (value.dlyd) <= getNumber(iobz) * 1.3
             } else {
-              viewData.conclusion = parseFloat(value.dlyd) <= 0
+              viewData.conclusion = (value.dlyd) <= 0
             }
           }
         } catch (err) {
@@ -367,9 +367,9 @@
               fsbz.indexOf('≦') >= 0 ||
               fsbz.indexOf('≤') >= 0
             ) {
-              viewData.conclusion = parseFloat(value.fsyd) <= 0
+              viewData.conclusion = (value.fsyd) <= 0
             } else {
-              viewData.conclusion = parseFloat(value.fpj2) <= getNumber(fsbz) * 1.15
+              viewData.conclusion = (value.fpj2) <= getNumber(fsbz) * 1.15
             }
           }
         } catch (err) {
@@ -391,7 +391,7 @@
             if (zkbz == null || zkbz.length == 0) {
               viewData.conclusion = null
             } else {
-              const v = parseFloat(value.fuk)
+              const v = (value.fuk)
               if (zkbz.indexOf('~') >= 0 || zkbz.indexOf('-') >= 0) {
                 const ranges = zkbz.indexOf('~') >= 0 ? zkbz.split('~') : zkbz.split('-')
                 const rangeFrom = parseFloat(ranges[0])
@@ -416,7 +416,7 @@
           if (reports.partialDischarge != null) {
             const value = reports.partialDischarge
             viewData.standardValue = value.jfbz
-            viewData.fieldValue = value.pca2 + ' / ' + value.pcb2 + ' / ' + value.pcc2
+            viewData.fieldValue = value.pca13 + ' / ' + value.pcb13 + ' / ' + value.pcc13
             viewData.conclusion = value.jfjl
           }
         } catch (err) {
@@ -431,10 +431,10 @@
           if (reports.noLoad != null && reports.load != null) {
             const valueNoLoad = reports.noLoad
             const valueLoad = reports.load
-            const totalLoss = parseFloat(valueNoLoad.kpj) + parseFloat(valueLoad.fpj2)
+            const totalLoss = (valueNoLoad.kpj) + (valueLoad.fpj2)
             viewData.fieldValue = totalLoss
             // ((KPJ+FPJ2)/ZSH-1)*100
-            const deviation = ((parseFloat(valueNoLoad.kpj) + parseFloat(valueLoad.fpj2)) / getNumber(zsh) - 1) * 100
+            const deviation = (((valueNoLoad.kpj) + (valueLoad.fpj2)) / getNumber(zsh) - 1) * 100
             viewData.deviation = floatFormat(deviation, 2)
             // 判断合格依据：ZSH有<或者<=号的，偏差大于+0%不合格；
             // ZSH只有数值的标准+10%，偏差大于不合格;如果ZSH没有值不计算不判断合格不合格
