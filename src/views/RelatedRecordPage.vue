@@ -244,19 +244,19 @@
         // }
         // state.inductionFieldDef = InductionFieldsDef
 
-        // // 局放 partialDischarge
-        // try {
-        //   const partialDischarges = await PartialDischarge.getByWorkflowId(workflow.ID)
-        //   if (partialDischarges.length != 1) {
-        //     state.partialDischarge = new PartialDischargeDef()
-        //     state.partialDischarge.workflow_id = workflow.ID
-        //   } else state.partialDischarge = partialDischarges[0]
-        // } catch (e) {
-        //   logger.error('partialDischarge ', e)
-        //   state.partialDischarge = new PartialDischargeDef()
-        //   state.partialDischarge.workflow_id = workflow.ID
-        // }
-        // state.partialDischargeFieldDef = PartialDischargeFieldsDef
+        // 局放 partialDischarge
+        try {
+          const partialDischarges = await PartialDischarge.getByWorkflowId(workflow.ID)
+          if (partialDischarges.length != 1) {
+            state.partialDischarge = new PartialDischargeDef()
+            state.partialDischarge.workflow_id = workflow.ID
+          } else state.partialDischarge = partialDischarges[0]
+        } catch (e) {
+          logger.error('partialDischarge ', e)
+          state.partialDischarge = new PartialDischargeDef()
+          state.partialDischarge.workflow_id = workflow.ID
+        }
+        state.partialDischargeFieldDef = PartialDischargeFieldsDef
 
         // // 空载 noLoad
         // try {

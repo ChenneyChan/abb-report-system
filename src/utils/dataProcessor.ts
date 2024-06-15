@@ -576,18 +576,18 @@ function assignPartialDischarge(partialDischarge: PartialDischargeDef, workflow:
     return
   }
   partialDischarge.jfbz = workflow.PartialDischarge
-  partialDischarge.jfdy1 = workflow.RatedVoltageHv * 1.8 + ''
-  partialDischarge.jfdy2 = workflow.RatedVoltageHv * 1.3 + ''
-  partialDischarge.t1 = '30'
-  partialDischarge.t2 = '180'
+  partialDischarge.jfdy18 = workflow.RatedVoltageHv * 1.8
+  partialDischarge.jfdy13 = workflow.RatedVoltageHv * 1.3
+  partialDischarge.t18 = 30
+  partialDischarge.t13 = 180
 
   processIgnoreError(
     () => {
       const standard = getNumber(partialDischarge.jfbz)
       partialDischarge.jfjl =
-        parseFloat(partialDischarge.pca2) <= standard &&
-        parseFloat(partialDischarge.pcb2) <= standard &&
-        parseFloat(partialDischarge.pcc2) <= standard
+        partialDischarge.pca13 <= standard &&
+        partialDischarge.pcb13 <= standard &&
+        partialDischarge.pcc13 <= standard
     },
     () => {
       partialDischarge.jfjl = true

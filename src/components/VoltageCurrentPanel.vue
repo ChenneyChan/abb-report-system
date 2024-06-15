@@ -112,7 +112,8 @@ export default defineComponent({
                         _vs = [v1]
                     }
                 }
-                voltageCurrents.value = _vs.filter((v)=>v.tapping_position != '')
+                // voltageCurrents.value = _vs.filter((v)=>v.tapping_position != '')
+                voltageCurrents.value = _vs
             })
         }
 

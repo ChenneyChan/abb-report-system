@@ -2,22 +2,22 @@ import { ExperimentDataFieldDef } from '@renderer/types'
 import { MysqlError, OkPacket } from 'mysql'
 import CommonBeanDbOp from '../database/commonBeanDbOp'
 
-const partialDischargeTableName = 'partialExchargeRecord'
+const partialDischargeTableName = 'partialDischargeRecord'
 /**
  * 数据结构定义
  */
 export class PartialDischargeDef {
   workflow_id: string
-  jfdy1: string //  1.8倍额定电压
-  t1: string //  时间
-  pca1: string //  a相局放量
-  pcb1: string //  b相局放量
-  pcc1: string //  c相局放量
-  jfdy2: string //  1.3倍额定电压
-  t2: string //  时间
-  pca2: string //  a相局放量
-  pcb2: string //  b相局放量
-  pcc2: string //  c相局放量
+  jfdy18: number //  1.8倍额定电压
+  t18: number //  时间
+  pca18: number //  a相局放量
+  pcb18: number //  b相局放量
+  pcc18: number //  c相局放量
+  jfdy13: number //  1.3倍额定电压
+  t13: number //  时间
+  pca13: number //  a相局放量
+  pcb13: number //  b相局放量
+  pcc13: number //  c相局放量
   jfbz: string //  局放标准值
 
   jfjl: boolean // 局放结论，本地使用，不传到数据库
@@ -30,28 +30,30 @@ export class PartialDischargeDef {
 export const PartialDischargeFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'workflow_id', routine_desc: '工作令编号', hv_spc_desc: '工作令编号', dlv_desc: '工作令编号', key: true },
   {
-    name: 'jfdy1',
+    name: 'jfdy18',
     routine_desc: '1.8倍额定电压',
     hv_spc_desc: '1.8倍额定电压',
     dlv_desc: '1.8倍额定电压',
-    is_standard: true
+    is_standard: true,
+    db_ignore: true
   },
-  { name: 't1', routine_desc: '时间', hv_spc_desc: '时间', dlv_desc: '时间' },
-  { name: 'pca1', routine_desc: 'a相局放量', hv_spc_desc: 'a相局放量', dlv_desc: 'a相局放量' },
-  { name: 'pcb1', routine_desc: 'b相局放量', hv_spc_desc: 'b相局放量', dlv_desc: 'b相局放量' },
-  { name: 'pcc1', routine_desc: 'c相局放量', hv_spc_desc: 'c相局放量', dlv_desc: 'c相局放量' },
+  { name: 't18', routine_desc: '时间', hv_spc_desc: '时间', dlv_desc: '时间', db_ignore: true },
+  { name: 'pca18', routine_desc: 'a相局放量', hv_spc_desc: 'a相局放量', dlv_desc: 'a相局放量' },
+  { name: 'pcb18', routine_desc: 'b相局放量', hv_spc_desc: 'b相局放量', dlv_desc: 'b相局放量' },
+  { name: 'pcc18', routine_desc: 'c相局放量', hv_spc_desc: 'c相局放量', dlv_desc: 'c相局放量' },
   {
-    name: 'jfdy2',
+    name: 'jfdy13',
     routine_desc: '1.3倍额定电压',
     hv_spc_desc: '1.3倍额定电压',
     dlv_desc: '1.3倍额定电压',
-    is_standard: true
+    is_standard: true,
+    db_ignore: true
   },
-  { name: 't2', routine_desc: '时间', hv_spc_desc: '时间', dlv_desc: '时间' },
-  { name: 'pca2', routine_desc: 'a相局放量', hv_spc_desc: 'a相局放量', dlv_desc: 'a相局放量' },
-  { name: 'pcb2', routine_desc: 'b相局放量', hv_spc_desc: 'b相局放量', dlv_desc: 'b相局放量' },
-  { name: 'pcc2', routine_desc: 'c相局放量', hv_spc_desc: 'c相局放量', dlv_desc: 'c相局放量' },
-  { name: 'jfbz', routine_desc: '局放标准值', hv_spc_desc: '局放标准值', dlv_desc: '局放标准值', is_standard: true }
+  { name: 't13', routine_desc: '时间', hv_spc_desc: '时间', dlv_desc: '时间', db_ignore: true },
+  { name: 'pca13', routine_desc: 'a相局放量', hv_spc_desc: 'a相局放量', dlv_desc: 'a相局放量' },
+  { name: 'pcb13', routine_desc: 'b相局放量', hv_spc_desc: 'b相局放量', dlv_desc: 'b相局放量' },
+  { name: 'pcc13', routine_desc: 'c相局放量', hv_spc_desc: 'c相局放量', dlv_desc: 'c相局放量' },
+  { name: 'jfbz', routine_desc: '局放标准值', hv_spc_desc: '局放标准值', dlv_desc: '局放标准值', is_standard: true, db_ignore: true }
 ]
 
 /**

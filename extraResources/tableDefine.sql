@@ -166,19 +166,14 @@ CREATE TABLE IF NOT EXISTS `dcResistanceRecord` (
   FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
   )ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-CREATE TABLE IF NOT EXISTS `partialExchargeRecord` (
+CREATE TABLE IF NOT EXISTS `partialDischargeRecord` (
   `workflow_id` VARCHAR(16) NOT NULL,
-  `jfdy1` VARCHAR(16),
-  `t1` VARCHAR(16),
-  `pca1` VARCHAR(16),
-  `pcb1` VARCHAR(16),
-  `pcc1` VARCHAR(16),
-  `jfdy2` VARCHAR(16),
-  `t2` VARCHAR(16),
-  `pca2` VARCHAR(16),
-  `pcb2` VARCHAR(16),
-  `pcc2` VARCHAR(16),
-  `jfbz` VARCHAR(16),
+  `pca18` FLOAT,
+  `pcb18` FLOAT,
+  `pcc18` FLOAT,
+  `pca13` FLOAT,
+  `pcb13` FLOAT,
+  `pcc13` FLOAT,
   PRIMARY KEY (`workflow_id`),
   FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
   )ENGINE=InnoDB DEFAULT CHARSET=utf8;
