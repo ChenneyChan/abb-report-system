@@ -416,7 +416,7 @@
           if (reports.partialDischarge != null) {
             const value = reports.partialDischarge
             viewData.standardValue = value.jfbz
-            viewData.fieldValue = value.pca2 + ' / ' + value.pcb2 + ' / ' + value.pcc2
+            viewData.fieldValue = value.pca13 + ' / ' + value.pcb13 + ' / ' + value.pcc13
             viewData.conclusion = value.jfjl
           }
         } catch (err) {

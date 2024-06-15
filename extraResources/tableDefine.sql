@@ -370,3 +370,18 @@ CREATE TABLE IF NOT EXISTS `voltageRatioInfoRecord` (
   PRIMARY KEY (`workflow_id`, `TappingPosition`),
   FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
 )ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+CREATE TABLE IF NOT EXISTS `DCResistanceInfo` (
+  `workflow_id` VARCHAR(16) NOT NULL,
+  `Winding` VARCHAR(16) NOT NULL,
+  `Tapping` VARCHAR(16) NOT NULL,
+  `AB` FLOAT,
+  `BC` FLOAT,
+  `CA` FLOAT,
+  `Temperature` FLOAT,
+  `MaxError` FLOAT,
+  `DateTime` DATETIME,
+  PRIMARY KEY (`workflow_id`, `Winding`, `Tapping`),
+  FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
+)ENGINE=InnoDB DEFAULT CHARSET=utf8;
