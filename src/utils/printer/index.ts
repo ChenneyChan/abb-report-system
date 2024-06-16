@@ -1,15 +1,13 @@
 import { WorkflowDef } from '@renderer/types'
 import { DCResistance } from '../bean/d-c-resistance'
-import { Induction } from '../bean/induction'
 import { Insulation } from '../bean/insulation'
-import { Load } from '../bean/load'
-import { NoLoad } from '../bean/no-load'
 import { PartialDischarge } from '../bean/partial-discharge'
 import { Pressure } from '../bean/pressure'
-import { VoltageRatio } from '../bean/voltage-ratio'
 import { getLogger } from '../logger'
 import { FaltalRecord, ReportEventData, SoundReport, TestingReports } from '../../../types'
-import { assignValueToReports } from '@renderer/utils/dataProcessor'
+import { assignValueToReports, inductionConvert, loadConvert, noLoadConvert, voltageRatioConvert } from '@renderer/utils/dataProcessor'
+import { VoltageCurrent } from '../bean/voltage-current'
+import { VoltageRatioNew } from '../bean/voltage-ratio-new'
 
 const logger = getLogger('config')
 
@@ -27,24 +25,27 @@ export async function printWorkflow(workflow: WorkflowDef, callback: (success: b
 
   const dcResistances = await DCResistance.getByWorkflowId(workflow.ID)
   const insulations = await Insulation.getByWorkflowId(workflow.ID)
-  const inductions = await Induction.getByWorkflowId(workflow.ID)
-  const loads = await Load.getByWorkflowId(workflow.ID)
-  const noLoads = await NoLoad.getByWorkflowId(workflow.ID)
   const partialDischarges = await PartialDischarge.getByWorkflowId(workflow.ID)
   const pressures = await Pressure.getByWorkflowId(workflow.ID)
-  const voltageRatios = await VoltageRatio.getByWorkflowId(workflow.ID)
+  const voltageCurrentNewList = await VoltageCurrent.getByWorkflowId(workflow.ID)
+  const voltageRatioNewList = await VoltageRatioNew.getByWorkflowId(workflow.ID)
+
+  const noLoad = noLoadConvert(voltageCurrentNewList, workflow)
+  const load = loadConvert(voltageCurrentNewList, workflow)
+  const induction = inductionConvert(voltageCurrentNewList, workflow)
+  const voltageRatio = voltageRatioConvert(voltageRatioNewList, workflow)
 
   // send request
   const data = {
     workflow: workflow,
     dcResistance: dcResistances && dcResistances.length > 0 ? dcResistances[0] : null,
     insulation: insulations && insulations.length > 0 ? insulations[0] : null,
-    induction: inductions && inductions.length > 0 ? inductions[0] : null,
-    load: loads && loads.length > 0 ? loads[0] : null,
-    noLoad: noLoads && noLoads.length > 0 ? noLoads[0] : null,
+    induction: induction,
+    load: load,
+    noLoad: noLoad,
     partialDischarge: partialDischarges && partialDischarges.length > 0 ? partialDischarges[0] : null,
     pressure: pressures && pressures.length > 0 ? pressures[0] : null,
-    voltageRatio: voltageRatios && voltageRatios.length > 0 ? voltageRatios[0] : null
+    voltageRatio: voltageRatio
   } as TestingReports
   assignValueToReports(data)
   ipcRenderer.send('m-event-print-workflow', JSON.stringify(data))

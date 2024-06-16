@@ -10,8 +10,8 @@ const inductionTableName = 'inductionRecord'
  */
 export class InductionDef {
   workflow_id: string
-  gydy: string // 感应试验施加电压
-  gypl: string // 感应试验频率
+  gydy: number // 感应试验施加电压
+  gypl: number // 感应试验频率
   gysj: string // 感应试验时间
   gyjl: string // 感应试验结论及说明
 }

@@ -21,18 +21,15 @@
 import { WorkflowDef } from '@renderer/types'
 import { floatFormat, getNumber, processIgnoreError, valueOfKey } from '@renderer/utils'
 import { DCResistance } from '@renderer/utils/bean/d-c-resistance'
-import { Induction } from '@renderer/utils/bean/induction'
 import { Insulation } from '@renderer/utils/bean/insulation'
-import { Load } from '@renderer/utils/bean/load'
-import { NoLoad } from '@renderer/utils/bean/no-load'
 import { PartialDischarge } from '@renderer/utils/bean/partial-discharge'
 import { Pressure } from '@renderer/utils/bean/pressure'
-import { VoltageRatio } from '@renderer/utils/bean/voltage-ratio'
 import { getLogger } from '@renderer/utils/logger'
 import { PreviewData, TestingReports } from '../../types'
 import { computed, defineComponent, ref } from 'vue'
-import { assignValueToReports, calculatePressureStandard, loadConvert, noLoadConvert } from '@renderer/utils/dataProcessor'
+import { assignValueToReports, calculatePressureStandard, inductionConvert, loadConvert, noLoadConvert, voltageRatioConvert } from '@renderer/utils/dataProcessor'
 import { VoltageCurrent } from '@renderer/utils/bean/voltage-current'
+import { VoltageRatioNew } from '@renderer/utils/bean/voltage-ratio-new'
 
 export default defineComponent({
   setup() {
@@ -128,24 +125,25 @@ export default defineComponent({
 
       const id = workflow.ID
       const dcResistanceList = await DCResistance.getByWorkflowId(id)
-      const voltageRatioList = await VoltageRatio.getByWorkflowId(id)
       const insulationList = await Insulation.getByWorkflowId(id)
       const pressureList = await Pressure.getByWorkflowId(id)
-      const inductionList = await Induction.getByWorkflowId(id)
       const partialDischargeList = await PartialDischarge.getByWorkflowId(id)
       const voltageCurrentNewList = await VoltageCurrent.getByWorkflowId(id)
+      const voltageRatioNewList = await VoltageRatioNew.getByWorkflowId(id)
 
       const noLoad = noLoadConvert(voltageCurrentNewList, workflow)
       const load = loadConvert(voltageCurrentNewList, workflow)
+      const induction = inductionConvert(voltageCurrentNewList, workflow)
+      const voltageRatio = voltageRatioConvert(voltageRatioNewList, workflow)
 
       const reports = {
         dcResistance: dcResistanceList != null && dcResistanceList.length >= 0 ? dcResistanceList[0] : null,
         insulation: insulationList != null ? insulationList[0] : null,
-        induction: inductionList != null ? inductionList[0] : null,
+        induction: induction,
         load: load,
         noLoad: noLoad,
         partialDischarge: partialDischargeList != null ? partialDischargeList[0] : null,
-        voltageRatio: voltageRatioList != null ? voltageRatioList[0] : null,
+        voltageRatio: voltageRatio,
         pressure: pressureList != null ? pressureList[0] : null,
         workflow
       } as TestingReports
@@ -295,7 +293,7 @@ export default defineComponent({
         if (reports.induction != null) {
           const value = reports.induction
           viewData.fieldValue = value.gydy
-          viewData.conclusion = parseFloat(value.gydy) >= standard
+          viewData.conclusion = value.gydy >= standard
         }
       } catch (err) {
         logger.error(err)

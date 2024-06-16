@@ -709,3 +709,17 @@ export function noLoadConvert(items: VoltageCurrentDef[], workflow: WorkflowDef)
   noload.kpabc = it.p
   return null
 }
+
+export function inductionConvert(items: VoltageCurrentDef[], workflow: WorkflowDef): InductionDef {
+  var induction = new InductionDef()
+  induction.workflow_id = workflow.ID
+
+  var it = items.find((it) => { return it.load_type === '感应' })
+  if (it == null) {
+    return induction
+  }
+  induction.workflow_id = workflow.ID
+  induction.gydy = it.uabc
+  induction.gypl = it.fu
+  return null
+}

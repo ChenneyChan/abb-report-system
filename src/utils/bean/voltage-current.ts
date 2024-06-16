@@ -29,6 +29,7 @@ export class VoltageCurrentDef {
   p2: number
   p3: number
   p: number
+  fu: number
 }
 
 /**
@@ -56,6 +57,7 @@ export const VoltageCurrentFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'pb', routine_desc: 'B相损耗', hv_spc_desc: 'B相损耗', dlv_desc: 'B相损耗', key: false },
   { name: 'pc', routine_desc: 'C相损耗', hv_spc_desc: 'C相损耗', dlv_desc: 'C相损耗', key: false },
   { name: 'p', routine_desc: '三相总损耗', hv_spc_desc: '三相总损耗', dlv_desc: '三相总损耗', key: false },
+  { name: 'fu', routine_desc: '频率', hv_spc_desc: '频率', dlv_desc: '频率', key: false },
 ]
 
 /**
@@ -103,7 +105,7 @@ export class VoltageCurrent {
   static getByWorkflowId(id: string): Promise<VoltageCurrentDef[]> {
     return this.dbOp.query(`workflow_id = "${id}"`)
   }
-  
+
   static getByWorkflowIdAndType(id: string, loadType: string): Promise<VoltageCurrentDef[]> {
     return this.dbOp.query(`workflow_id = "${id}" AND load_type = "${loadType}"`)
   }
