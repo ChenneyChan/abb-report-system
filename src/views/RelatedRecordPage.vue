@@ -306,7 +306,7 @@ export default defineComponent({
     }
 
     const recordType = computed(() => {
-      if (recordTypeStr.value === '双绕组' || recordTypeStr.value === '三绕组' || recordTypeStr.value === '水冷产品') {
+      if (recordTypeStr.value === '双绕组' || recordTypeStr.value === '水冷产品') {
         return 1
       } else if (recordTypeStr.value === '高压串并联') {
         return 2

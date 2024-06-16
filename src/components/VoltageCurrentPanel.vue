@@ -40,6 +40,7 @@
 import { ExperimentDataFieldDef } from '@renderer/types';
 import { VoltageCurrent, VoltageCurrentDef, VoltageCurrentFieldsDef } from '@renderer/utils/bean/voltage-current';
 import { getLogger } from '@renderer/utils/logger';
+import { ElMessage } from 'element-plus';
 import { defineComponent, nextTick, onBeforeMount, onMounted, ref, watch } from 'vue'
 
 export default defineComponent({
@@ -60,7 +61,7 @@ export default defineComponent({
     emits: ['onEditDone'],
     setup(props, ctx) {
         const logger = getLogger('voltage-current')
-        
+
         const formBox = ref<HTMLDivElement>(null)
 
         const editable = ref(false)
@@ -72,52 +73,98 @@ export default defineComponent({
         const submit = () => {
             ctx.emit('onEditDone', "")
             editable.value = false
+
+            for (var item of voltageCurrents.value) {
+                if (item.workflow_id != '') {
+                    VoltageCurrent.updateDb(item, (err) => {
+                        if (err) {
+                            ElMessage.error(`提交失败，失败记录关键字：${item.tapping_position}！`)
+                        } else {
+                            ElMessage.success(`提交成功：${item.tapping_position}！`)
+                        }
+                    })
+                } else {
+                    item.workflow_id = props.workflow_id
+                    VoltageCurrent.insertDb(item, (err) => {
+                        if (err) {
+                            ElMessage.error(`提交失败，失败记录关键字：${item.tapping_position}！`)
+                            item.workflow_id = ''
+                        } else {
+                            ElMessage.success(`提交成功：${item.tapping_position}！`)
+                        }
+                    })
+                }
+            }
         }
 
         const voltageCurrents = ref<VoltageCurrentDef[]>([])
 
-        const updateData = ()=>{
+        const updateData = () => {
             VoltageCurrent.getByWorkflowIdAndType(props.workflow_id, props.testType).then((vs) => {
                 var _vs = vs
-                if (_vs == null || _vs.length == 0) {
-                    if (props.testType === '空载') {
-                        var v1 = new VoltageCurrentDef()
-                        v1.workflow_id = props.workflow_id
+                if (_vs == null) {
+                    _vs = []
+                }
+                if (props.testType === '空载') {
+                    var v1 = _vs.find((v) => v.tapping_position === '100%')
+                    if (!v1) {
+                        v1 = new VoltageCurrentDef()
+                        // v1.workflow_id = props.workflow_id
                         v1.load_type = '空载'
                         v1.tapping_position = '100%'
-                        var v2 = new VoltageCurrentDef()
-                        v2.workflow_id = props.workflow_id
+                    }
+                    var v2 = _vs.find((v) => v.tapping_position === '110%')
+                    if (!v2) {
+                        v2 = new VoltageCurrentDef()
+                        // v2.workflow_id = props.workflow_id
                         v2.load_type = '空载'
                         v2.tapping_position = '110%'
-                        _vs = [v1, v2]
-                    } else if (props.testType === '负载') {
-                        var v1 = new VoltageCurrentDef()
-                        v1.workflow_id = props.workflow_id
-                        v1.load_type = '负载'
-                        v1.tapping_position = '额定'
-                        var v2 = new VoltageCurrentDef()
-                        v2.workflow_id = props.workflow_id
-                        v2.load_type = '负载'
-                        v2.tapping_position = '最大'
-                        var v3 = new VoltageCurrentDef()
-                        v3.workflow_id = props.workflow_id
-                        v3.load_type = '负载'
-                        v3.tapping_position = '最小'
-                        _vs = [v1, v2, v3]
-                        _vs = [v1, v2, v3]
-                    } else  {
-                        var v1 = new VoltageCurrentDef()
-                        v1.workflow_id = props.workflow_id
-                        v1.load_type = props.testType
-                        _vs = [v1]
                     }
+                    _vs = [v1, v2]
+                } else if (props.testType === '负载') {
+                    var key = props.recordType == 1 ? "最大" : "高-低"
+                    var v1 = _vs.find((v) => v.tapping_position === key)
+                    if (!v1) {
+                        v1 = new VoltageCurrentDef()
+                        // v1.workflow_id = props.workflow_id
+                        v1.load_type = '负载'
+                        v1.tapping_position = key
+                    }
+
+                    key = props.recordType == 1 ? "最小" : "高-低1"
+                    var v2 = _vs.find((v) => v.tapping_position === key)
+                    if (!v2) {
+                        v2 = new VoltageCurrentDef()
+                        // v2.workflow_id = props.workflow_id
+                        v2.load_type = '负载'
+                        v2.tapping_position = key
+                    }
+
+                    key = props.recordType == 1 ? "额定" : "高-低2"
+                    var v3 = _vs.find((v) => v.tapping_position === key)
+                    if (!v3) {
+                        v3 = new VoltageCurrentDef()
+                        // v3.workflow_id = props.workflow_id
+                        v3.load_type = '负载'
+                        v3.tapping_position = key
+                    }
+                    _vs = [v1, v2, v3]
+                } else if (props.testType === '感应') {
+                    var v1 = _vs.length > 0 ? _vs[0] : null
+                    if (!v1) {
+                        v1 = new VoltageCurrentDef()
+                        // v1.workflow_id = props.workflow_id
+                        v1.load_type = props.testType
+                        v1.tapping_position = '感应'
+                    }
+                    _vs = [v1]
                 }
                 // voltageCurrents.value = _vs.filter((v)=>v.tapping_position != '')
                 voltageCurrents.value = _vs
             })
         }
 
-        onBeforeMount(()=>{
+        onBeforeMount(() => {
             console.log('VoltageCurrentPanel workflow_id = ' + props.workflow_id)
             if (props.workflow_id != null && props.workflow_id != undefined && props.workflow_id.length > 0) {
                 updateData()
@@ -137,12 +184,12 @@ export default defineComponent({
             })
         })
 
-        watch(()=>props.workflow_id, (newValue, oldValue) =>{
+        watch(() => props.workflow_id, (newValue, oldValue) => {
             logger.info(`workflow id change ${newValue}`)
             updateData()
         })
 
-        watch(()=>props.recordType, (newValue, oldValue) =>{
+        watch(() => props.recordType, (newValue, oldValue) => {
             logger.info(`recordType change ${newValue}`)
             updateData()
         })
