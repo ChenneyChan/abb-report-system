@@ -149,12 +149,12 @@ function assignDCResistance(dcResistance: DCResistanceDef, workflow: WorkflowDef
     if (value) bbhchs.push(value)
   }
   if (bbhchs.length > 0) {
-    dcResistance.bbhch = floatFormat(Math.max(...bbhchs), 2)
+    dcResistance.bbhch = Math.max(...bbhchs)
   }
 
   // 低压线电阻不平衡差
   const bbhcl = calculateResistanceNoBalance(dcResistance, 'rab', 'rbc', 'rca')
-  dcResistance.bbhcl = bbhcl != null ? floatFormat(bbhcl, 2) : ''
+  dcResistance.bbhcl = bbhcl
 
   /**
    * 低压相电阻不平衡差
@@ -165,13 +165,13 @@ function assignDCResistance(dcResistance: DCResistanceDef, workflow: WorkflowDef
    */
   processIgnoreError(() => {
     const dycz = getValueByMaterial(workflow.LVMaterial)
-    const baseValue = (dycz + 75) / (dycz + parseFloat(dcResistance.rwd))
-    const ao = baseValue * parseFloat(dcResistance.rao_dup) - workflow.ResistanceAO
-    const bo = baseValue * parseFloat(dcResistance.rbo_dup) - workflow.ResistanceBO
-    const co = baseValue * parseFloat(dcResistance.rco_dup) - workflow.ResistanceCO
+    const baseValue = (dycz + 75) / (dycz + dcResistance.rwd)
+    const ao = baseValue * dcResistance.rao_dup - workflow.ResistanceAO
+    const bo = baseValue * dcResistance.rbo_dup - workflow.ResistanceBO
+    const co = baseValue * dcResistance.rco_dup - workflow.ResistanceCO
     const obj = { ao, bo, co }
     const bbhcl1 = calculateResistanceNoBalance(obj, 'ao', 'bo', 'co')
-    dcResistance.bbhcl1 = bbhcl1 != null ? floatFormat(bbhcl1, 2) : ''
+    dcResistance.bbhcl1 = bbhcl1
   })
 }
 function assignVoltageRatio(voltageRatio: VoltageRatioDef, workflow: WorkflowDef) {
@@ -240,15 +240,15 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
 
     // (GYCZ+FZWD)/(GYCZ+RWD)
     const gycz = getValueByMaterial(workflow.HVMaterial)
-    const value2 = (gycz + parseFloat(load.fzwd)) / (gycz + parseFloat(dcResistance.rwd))
+    const value2 = (gycz + load.fzwd) / (gycz + dcResistance.rwd)
 
     // (DYCZ+FZWD)/(DYCZ+RWD)
     const dycz = getValueByMaterial(workflow.LVMaterial)
-    const value3 = (dycz + parseFloat(load.fzwd)) / (dycz + parseFloat(dcResistance.rwd))
+    const value3 = (dycz + load.fzwd) / (dycz + dcResistance.rwd)
 
     // (Rab+Rbc+Rca)/3*1.5*LA^2
     const la = workflow.RatedCurrentLv
-    let value4 = parseFloat(dcResistance.rab) + parseFloat(dcResistance.rbc) + parseFloat(dcResistance.rca)
+    let value4 = dcResistance.rab + dcResistance.rbc + dcResistance.rca
     value4 = (value4 / 3) * 1.5 * la * la
 
     const finalValue = value1 * value2 + value4 * value3
@@ -267,7 +267,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
 
       // (Rab2+Rbc2+Rca2)*1.5*LA2^2
       const la2 = workflow.RatedCurrentYv
-      value4 = parseFloat(dcResistance.rab2_dup) + parseFloat(dcResistance.rbc2_dup) + parseFloat(dcResistance.rca2_dup)
+      value4 = dcResistance.rab2_dup + dcResistance.rbc2_dup + dcResistance.rca2_dup
       value4 = (value4 / 3) * 1.5 * la2 * la2
       finalValue = value11 * value2 + value4 * value3
       load.fpr2 = isNaN(finalValue) ? '' : floatFormat(finalValue, 2)
@@ -327,7 +327,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
   let K = 0
   processIgnoreError(() => {
     const gycz = getValueByMaterial(workflow.HVMaterial)
-    K = (gycz + ckwd) / (gycz + parseFloat(load.fzwd))
+    K = (gycz + ckwd) / (gycz + load.fzwd)
   })
 
   /**
@@ -619,9 +619,30 @@ export function assignValueToReports(report: TestingReports) {
   processIgnoreError(() => assignNoise(report.noise, report.workflow))
 }
 
-
 export function voltageRatioConvert(items: VoltageRatioNewDef[], workflow: WorkflowDef): VoltageRatioDef {
-  return null
+  var vmaps = new Map()
+  items.forEach((item) => {
+    vmaps.set(item.TappingPosition, item)
+  })
+  var vr = new VoltageRatioDef()
+  vr.workflow_id = workflow.ID
+
+  for (var i = 1; i <= 9; i++) {
+    var item = vmaps.get(i) as VoltageRatioNewDef
+    if (!item) {
+      continue
+    }
+    vr[`fjdy${i}`] = item.TappingVoltage
+    vr[`bz${i}`] = item.CalRatio
+    vr[`wca${i}`] = item.ErrorAB
+    vr[`wcb${i}`] = item.ErrorBC
+    vr[`wcc${i}`] = item.ErrorCA
+    if (i == 1) {
+      vr.ljz1 = item.ConnectionGroup1
+      vr.ljz2 = item.ConnectionGroup2
+    }
+  }
+  return vr
 }
 
 export function loadConvert(items: VoltageCurrentDef[], workflow: WorkflowDef): LoadDef {
@@ -725,6 +746,69 @@ export function inductionConvert(items: VoltageCurrentDef[], workflow: WorkflowD
   return null
 }
 
-export function directResistanceConvert(items: DCResistanceNewDef[], workflow: WorkflowDef):DCResistanceDef {
-  return null
+export function directResistanceConvert(items: DCResistanceNewDef[], workflow: WorkflowDef): DCResistanceDef {
+  var dc = new DCResistanceDef()
+  dc.workflow_id = workflow.ID
+
+  var vmaps = new Map()
+  items.forEach((item) => {
+    if (item.Winding === '高压') {
+      vmaps.set(item.Tapping, item)
+    }
+  })
+
+  //先处理高压部分
+  for (var i = 1; i <= 9; i++) {
+    var item = vmaps.get(i.toString()) as DCResistanceNewDef
+    if (!item) {
+      continue
+    }
+    dc[`rab${i}`] = item.AB
+    dc[`rbc${i}`] = item.BC
+    dc[`rca${i}`] = item.CA
+    if (i == 1) {
+      dc.rwd = item.Temperature
+    }
+  }
+  //高压额定
+  var item = vmaps.get('额定分接') as DCResistanceNewDef
+  if (item) {
+    dc.rao = item.AB
+    dc.rbo = item.BC
+    dc.rco = item.CA
+  }
+
+  // 低压一 线电压
+  var item = items.find((it) => { return it.Winding === '低压一' && it.Tapping === '线电压' })
+  if (item) {
+    dc.rab = item.AB
+    dc.rbc = item.BC
+    dc.rca = item.CA
+  }
+
+  // 低压一 相电压
+  var item = items.find((it) => { return it.Winding === '低压一' && it.Tapping === '相电压' })
+  if (item) {
+    dc.rao_dup = item.AB
+    dc.rbo_dup = item.BC
+    dc.rco_dup = item.CA
+  }
+
+  // 低压二 线电压
+  var item = items.find((it) => { return it.Winding === '低压二' && it.Tapping === '线电压' })
+  if (item) {
+    dc.rab2_dup = item.AB
+    dc.rbc2_dup = item.BC
+    dc.rca2_dup = item.CA
+  }
+
+  // 低压二 相电压
+  var item = items.find((it) => { return it.Winding === '低压二' && it.Tapping === '相电压' })
+  if (item) {
+    dc.rao2_dup = item.AB
+    dc.rbo2_dup = item.BC
+    dc.rco2_dup = item.CA
+  }
+
+  return dc
 }

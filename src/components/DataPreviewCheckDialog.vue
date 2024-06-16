@@ -20,16 +20,16 @@
 <script lang="ts">
 import { WorkflowDef } from '@renderer/types'
 import { floatFormat, getNumber, processIgnoreError, valueOfKey } from '@renderer/utils'
-import { DCResistance } from '@renderer/utils/bean/d-c-resistance'
 import { Insulation } from '@renderer/utils/bean/insulation'
 import { PartialDischarge } from '@renderer/utils/bean/partial-discharge'
 import { Pressure } from '@renderer/utils/bean/pressure'
 import { getLogger } from '@renderer/utils/logger'
 import { PreviewData, TestingReports } from '../../types'
 import { computed, defineComponent, ref } from 'vue'
-import { assignValueToReports, calculatePressureStandard, inductionConvert, loadConvert, noLoadConvert, voltageRatioConvert } from '@renderer/utils/dataProcessor'
+import { assignValueToReports, calculatePressureStandard, directResistanceConvert, inductionConvert, loadConvert, noLoadConvert, voltageRatioConvert } from '@renderer/utils/dataProcessor'
 import { VoltageCurrent } from '@renderer/utils/bean/voltage-current'
 import { VoltageRatioNew } from '@renderer/utils/bean/voltage-ratio-new'
+import { DCResistanceNew } from '@renderer/utils/bean/d-c-resistance-new'
 
 export default defineComponent({
   setup() {
@@ -124,20 +124,21 @@ export default defineComponent({
       console.log('isDlv', isDlv.value)
 
       const id = workflow.ID
-      const dcResistanceList = await DCResistance.getByWorkflowId(id)
       const insulationList = await Insulation.getByWorkflowId(id)
       const pressureList = await Pressure.getByWorkflowId(id)
       const partialDischargeList = await PartialDischarge.getByWorkflowId(id)
       const voltageCurrentNewList = await VoltageCurrent.getByWorkflowId(id)
       const voltageRatioNewList = await VoltageRatioNew.getByWorkflowId(id)
+      const dcResistanceNewList = await DCResistanceNew.getByWorkflowId(id)
 
       const noLoad = noLoadConvert(voltageCurrentNewList, workflow)
       const load = loadConvert(voltageCurrentNewList, workflow)
       const induction = inductionConvert(voltageCurrentNewList, workflow)
       const voltageRatio = voltageRatioConvert(voltageRatioNewList, workflow)
+      const dcResistance = directResistanceConvert(dcResistanceNewList, workflow)
 
       const reports = {
-        dcResistance: dcResistanceList != null && dcResistanceList.length >= 0 ? dcResistanceList[0] : null,
+        dcResistance: dcResistance,
         insulation: insulationList != null ? insulationList[0] : null,
         induction: induction,
         load: load,
@@ -166,14 +167,14 @@ export default defineComponent({
           let viewData = previewData.value[Index.idHVNoBalanceRate]
           viewData.fieldValue = value.bbhch + '%'
           processIgnoreError(() => {
-            const v = parseFloat(value.bbhch)
+            const v = value.bbhch
             viewData.conclusion = v <= 2
           })
 
           viewData = previewData.value[Index.idLVNoBalanceRate]
           viewData.fieldValue = value.bbhcl1 + '%'
           processIgnoreError(() => {
-            const v = parseFloat(value.bbhcl1)
+            const v = value.bbhcl1
             viewData.conclusion = v <= 4
           })
         }
@@ -192,28 +193,28 @@ export default defineComponent({
           let viewData = previewData.value[Index.idLVLineNoBalanceRate1]
           viewData.fieldValue = value.bbhcl + '%'
           processIgnoreError(() => {
-            const v = parseFloat(value.bbhcl)
+            const v = value.bbhcl
             viewData.conclusion = v <= 2
           })
 
           viewData = previewData.value[Index.idLVNoBalanceRate1]
           viewData.fieldValue = value.bbhcl1 + '%'
           processIgnoreError(() => {
-            const v = parseFloat(value.bbhcl1)
+            const v = value.bbhcl1
             viewData.conclusion = v <= 4
           })
 
           viewData = previewData.value[Index.idLVLineNoBalanceRate2]
           viewData.fieldValue = value.bbhcl_2 + '%'
           processIgnoreError(() => {
-            const v = parseFloat(value.bbhcl_2)
+            const v = value.bbhcl_2
             viewData.conclusion = v <= 2
           })
 
           viewData = previewData.value[Index.idLVNoBalanceRate2]
           viewData.fieldValue = value.bbhcl1_2 + '%'
           processIgnoreError(() => {
-            const v = parseFloat(value.bbhcl1_2)
+            const v = value.bbhcl1_2
             viewData.conclusion = v <= 4
           })
         }

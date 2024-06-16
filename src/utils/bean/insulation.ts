@@ -10,7 +10,7 @@ const insulationTableName = 'insulationRecord'
  */
 export class InsulationDef {
   workflow_id: string
-  jywd: string //  绝缘试验时环境温度
+  jywd: number //  绝缘试验时环境温度
   jysd: string //  绝缘试验时环境湿度
   jysydy: string //  绝缘试验电压
   jyhl: string //  高压_低压1、低压2及地绝缘电阻

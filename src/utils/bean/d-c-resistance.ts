@@ -12,86 +12,86 @@ export class DCResistanceDef {
   workflow_id: string
   lsnbr: string // 线电阻不平衡率（2%，固定值），标准值
   psnbr: string // 和相电阻不平衡率（4%，固定值），标准值
-  rwd: string //  测电阻时环境温度
-  rab1: string //  高压侧1分接ab线电阻
-  rbc1: string //  高压侧1分接bc线电阻
-  rca1: string //  高压侧1分接ca线电阻
-  rab2: string //  高压侧2分接ab线电阻
-  rbc2: string //  高压侧2分接bc线电阻
-  rca2: string //  高压侧2分接ca线电阻
-  rab3: string //  高压侧3分接ab线电阻
-  rbc3: string //  高压侧3分接bc线电阻
-  rca3: string //  高压侧3分接ca线电阻
-  rab4: string //  高压侧4分接ab线电阻
-  rbc4: string //  高压侧4分接bc线电阻
-  rca4: string //  高压侧4分接ca线电阻
-  rab5: string //  高压侧5分接ab线电阻
-  rbc5: string //  高压侧5分接bc线电阻
-  rca5: string //  高压侧5分接ca线电阻
-  rab6: string //  高压侧6分接ab线电阻
-  rbc6: string //  高压侧6分接bc线电阻
-  rca6: string //  高压侧6分接ca线电阻
-  rab7: string //  高压侧7分接ab线电阻
-  rbc7: string //  高压侧7分接bc线电阻
-  rca7: string //  高压侧7分接ca线电阻
-  rab8: string //  高压侧8分接ab线电阻
-  rbc8: string //  高压侧8分接bc线电阻
-  rca8: string //  高压侧8分接ca线电阻
-  rab9: string //  高压侧9分接ab线电阻
-  rbc9: string //  高压侧9分接bc线电阻
-  rca9: string //  高压侧9分接ca线电阻
-  rao: string //  高压a相额定分接相电阻
-  rbo: string //  高压b相额定分接相电阻
-  rco: string //  高压c相额定分接相电阻
-  rao2: string //  none
-  rbo2: string //  none
-  rco2: string //  none
-  rab1_1: string //  none
-  rbc1_1: string //  none
-  rca1_1: string //  none
-  rab2_1: string //  none
-  rbc2_1: string //  none
-  rca2_1: string //  none
-  rab3_1: string //  none
-  rbc3_1: string //  none
-  rca3_1: string //  none
-  rab4_1: string //  none
-  rbc4_1: string //  none
-  rca4_1: string //  none
-  rab5_1: string //  none
-  rbc5_1: string //  none
-  rca5_1: string //  none
-  rab6_1: string //  none
-  rbc6_1: string //  none
-  rca6_1: string //  none
-  rab7_1: string //  none
-  rbc7_1: string //  none
-  rca7_1: string //  none
-  rab8_1: string //  none
-  rbc8_1: string //  none
-  rca8_1: string //  none
-  rab9_1: string //  none
-  rbc9_1: string //  none
-  rca9_1: string //  none
-  rao_1: string //  none
-  rab: string //  低压1, ab相直流线电阻
-  rbc: string //  低压1, bc相直流线电阻
-  rca: string //  低压1, ca相直流线电阻
-  rao_dup: string //  低压1, ao相直流相电阻
-  rbo_dup: string //  低压1, bo相直流相电阻
-  rco_dup: string //  低压1, co相直流相电阻
-  rab2_dup: string //  低压2, ab相直流线电阻
-  rbc2_dup: string //  低压2, bc相直流线电阻
-  rca2_dup: string //  低压2, ca相直流线电阻
-  rao2_dup: string //  低压2, ao相直流相电阻
-  rbo2_dup: string //  低压2, bo相直流相电阻
-  rco2_dup: string //  低压2, co相直流相电阻
-  bbhch: string //  高压侧线电阻不平衡差
-  bbhch1: string //  none
-  bbhcl: string //  低压1, 线电阻不平衡差
-  bbhcl1: string //  低压1, 相电阻不平衡差
-  bbhcl_2: string //  低压2, 线电阻不平衡差
-  bbhcl1_2: string //  低压2, 相电阻不平衡差
+  rwd: number //  测电阻时环境温度
+  rab1: number //  高压侧1分接ab线电阻
+  rbc1: number //  高压侧1分接bc线电阻
+  rca1: number //  高压侧1分接ca线电阻
+  rab2: number //  高压侧2分接ab线电阻
+  rbc2: number //  高压侧2分接bc线电阻
+  rca2: number //  高压侧2分接ca线电阻
+  rab3: number //  高压侧3分接ab线电阻
+  rbc3: number //  高压侧3分接bc线电阻
+  rca3: number //  高压侧3分接ca线电阻
+  rab4: number //  高压侧4分接ab线电阻
+  rbc4: number //  高压侧4分接bc线电阻
+  rca4: number //  高压侧4分接ca线电阻
+  rab5: number //  高压侧5分接ab线电阻
+  rbc5: number //  高压侧5分接bc线电阻
+  rca5: number //  高压侧5分接ca线电阻
+  rab6: number //  高压侧6分接ab线电阻
+  rbc6: number //  高压侧6分接bc线电阻
+  rca6: number //  高压侧6分接ca线电阻
+  rab7: number //  高压侧7分接ab线电阻
+  rbc7: number //  高压侧7分接bc线电阻
+  rca7: number //  高压侧7分接ca线电阻
+  rab8: number //  高压侧8分接ab线电阻
+  rbc8: number //  高压侧8分接bc线电阻
+  rca8: number //  高压侧8分接ca线电阻
+  rab9: number //  高压侧9分接ab线电阻
+  rbc9: number //  高压侧9分接bc线电阻
+  rca9: number //  高压侧9分接ca线电阻
+  rao: number //  高压a相额定分接相电阻
+  rbo: number //  高压b相额定分接相电阻
+  rco: number //  高压c相额定分接相电阻
+  rao2: number //  none
+  rbo2: number //  none
+  rco2: number //  none
+  rab1_1: number //  none
+  rbc1_1: number //  none
+  rca1_1: number //  none
+  rab2_1: number //  none
+  rbc2_1: number //  none
+  rca2_1: number //  none
+  rab3_1: number //  none
+  rbc3_1: number //  none
+  rca3_1: number //  none
+  rab4_1: number //  none
+  rbc4_1: number //  none
+  rca4_1: number //  none
+  rab5_1: number //  none
+  rbc5_1: number //  none
+  rca5_1: number //  none
+  rab6_1: number //  none
+  rbc6_1: number //  none
+  rca6_1: number //  none
+  rab7_1: number //  none
+  rbc7_1: number //  none
+  rca7_1: number //  none
+  rab8_1: number //  none
+  rbc8_1: number //  none
+  rca8_1: number //  none
+  rab9_1: number //  none
+  rbc9_1: number //  none
+  rca9_1: number //  none
+  rao_1: number //  none
+  rab: number //  低压1, ab相直流线电阻
+  rbc: number //  低压1, bc相直流线电阻
+  rca: number //  低压1, ca相直流线电阻
+  rao_dup: number //  低压1, ao相直流相电阻
+  rbo_dup: number //  低压1, bo相直流相电阻
+  rco_dup: number //  低压1, co相直流相电阻
+  rab2_dup: number //  低压2, ab相直流线电阻
+  rbc2_dup: number //  低压2, bc相直流线电阻
+  rca2_dup: number //  低压2, ca相直流线电阻
+  rao2_dup: number //  低压2, ao相直流相电阻
+  rbo2_dup: number //  低压2, bo相直流相电阻
+  rco2_dup: number //  低压2, co相直流相电阻
+  bbhch: number //  高压侧线电阻不平衡差
+  bbhch1: number //  none
+  bbhcl: number //  低压1, 线电阻不平衡差
+  bbhcl1: number //  低压1, 相电阻不平衡差
+  bbhcl_2: number //  低压2, 线电阻不平衡差
+  bbhcl1_2: number //  低压2, 相电阻不平衡差
 }
 
 /**

@@ -17,7 +17,7 @@ export class LoadDef {
   fsbz: string // 负载损耗标准值
   zkbz: string // 阻抗标准值
   zkbz1: string // 阻抗标准值1
-  fzwd: string //  负载试验时环境温度
+  fzwd: number //  负载试验时环境温度
   ckwd: string //  参考温度（75、100、120、145）
   fuab: number //  高压对低压1、2负载试验ab相电压
   fubc: number //  高压对低压1、2负载试验bc相电压
