@@ -129,7 +129,7 @@ const jsonToExcel = (values: any, inFile: string, sheet: number | string, outFil
 function writeSourceRecord(json: string) {
   const file = tmpdir + '\\' + '__temp__source_data__.xlsx'
   const obj = JSON.parse(json)
-  const is_dlv = obj.workflow.WorkflowType === '双低压'
+  const is_dlv = obj.workflow.WorkflowType === '双低压' || obj.workflow.WorkflowType === '三绕组'
   const template_file = is_dlv ? 'source_data_dlv_template.xlsx' : 'source_data_template.xlsx'
 
   if (is_dlv) {

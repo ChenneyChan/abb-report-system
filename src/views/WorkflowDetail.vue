@@ -39,13 +39,13 @@
             </el-form-item>
           </el-col>
 
-          <el-col v-if="workflow.WorkflowType === '双低压'" :span="span">
+          <el-col v-if="workflow.WorkflowType === '三绕组'" :span="span">
             <el-form-item label="低压侧1额定容量">
               <el-input v-model="workflow.RatedPower1" />
             </el-form-item>
           </el-col>
 
-          <el-col v-if="workflow.WorkflowType === '双低压'" :span="span">
+          <el-col v-if="workflow.WorkflowType === '三绕组'" :span="span">
             <el-form-item label="低压侧2额定容量">
               <el-input v-model="workflow.RatedPower2" />
             </el-form-item>
@@ -61,11 +61,11 @@
             </el-form-item>
           </el-col>
           <el-col :span="span">
-            <el-form-item :label="workflow.WorkflowType === '双低压' ? '低压侧1额定电压' : '低压侧额定电压'">
+            <el-form-item :label="workflow.WorkflowType === '三绕组' ? '低压侧1额定电压' : '低压侧额定电压'">
               <el-input v-model="workflow.RatedVoltageLv" />
             </el-form-item>
           </el-col>
-          <el-col v-if="workflow.WorkflowType === '双低压'" :span="span">
+          <el-col v-if="workflow.WorkflowType === '三绕组'" :span="span">
             <el-form-item label="低压侧2额定电压">
               <el-input v-model="workflow.RatedVoltageYv" />
             </el-form-item>
@@ -76,11 +76,11 @@
             </el-form-item>
           </el-col>
           <el-col :span="span">
-            <el-form-item :label="workflow.WorkflowType === '双低压' ? '低压侧1额定电流' : '低压侧额定电流'">
+            <el-form-item :label="workflow.WorkflowType === '三绕组' ? '低压侧1额定电流' : '低压侧额定电流'">
               <el-input v-model="workflow.RatedCurrentLv" />
             </el-form-item>
           </el-col>
-          <el-col v-if="workflow.WorkflowType === '双低压'" :span="span">
+          <el-col v-if="workflow.WorkflowType === '三绕组'" :span="span">
             <el-form-item label="低压侧2额定电流">
               <el-input v-model="workflow.RatedCurrentYv" />
             </el-form-item>
@@ -196,7 +196,7 @@
             </el-form-item>
           </el-col>
 
-          <el-col v-if="workflow.WorkflowType === '双低压'" :span="span">
+          <el-col v-if="workflow.WorkflowType === '三绕组'" :span="span">
             <el-form-item label="75°C时低压1线圈电阻(Ω)">
               <el-input v-model="workflow.ResistanceYW" />
             </el-form-item>
@@ -204,7 +204,7 @@
 
           <el-col :span="span">
             <el-form-item
-              :label="workflow.WorkflowType === '双低压' ? '75°C时低压2线圈电阻(Ω)' : '75°C时低压线圈电阻(Ω)'"
+              :label="workflow.WorkflowType === '三绕组' ? '75°C时低压2线圈电阻(Ω)' : '75°C时低压线圈电阻(Ω)'"
             >
               <el-input v-model="workflow.ResistanceLW" />
             </el-form-item>
@@ -241,11 +241,11 @@
           </el-col>
 
           <el-col :span="span">
-            <el-form-item :label="workflow.WorkflowType === '双低压' ? '低压1阻抗(%)' : '阻抗(%)'">
+            <el-form-item :label="workflow.WorkflowType === '三绕组' ? '低压1阻抗(%)' : '阻抗(%)'">
               <el-input v-model="workflow.ImpedanceS" />
             </el-form-item>
           </el-col>
-          <el-col v-if="workflow.WorkflowType === '双低压'" :span="span">
+          <el-col v-if="workflow.WorkflowType === '三绕组'" :span="span">
             <el-form-item label="低压2阻抗(%)">
               <el-input v-model="workflow.ImpedanceYS" />
             </el-form-item>
@@ -258,32 +258,32 @@
           </el-col>
 
           <el-col :span="span">
-            <el-form-item :label="workflow.WorkflowType === '双低压' ? 'AO1结构电阻(Ω)' : 'AO结构电阻(Ω)'">
+            <el-form-item :label="workflow.WorkflowType === '三绕组' ? 'AO1结构电阻(Ω)' : 'AO结构电阻(Ω)'">
               <el-input v-model="workflow.ResistanceAO" />
             </el-form-item>
           </el-col>
           <el-col :span="span">
-            <el-form-item :label="workflow.WorkflowType === '双低压' ? 'BO1结构电阻(Ω)' : 'BO结构电阻(Ω)'">
+            <el-form-item :label="workflow.WorkflowType === '三绕组' ? 'BO1结构电阻(Ω)' : 'BO结构电阻(Ω)'">
               <el-input v-model="workflow.ResistanceBO" />
             </el-form-item>
           </el-col>
           <el-col :span="span">
-            <el-form-item :label="workflow.WorkflowType === '双低压' ? 'CO1结构电阻(Ω)' : 'CO结构电阻(Ω)'">
+            <el-form-item :label="workflow.WorkflowType === '三绕组' ? 'CO1结构电阻(Ω)' : 'CO结构电阻(Ω)'">
               <el-input v-model="workflow.ResistanceCO" />
             </el-form-item>
           </el-col>
 
-          <el-col v-if="workflow.WorkflowType === '双低压'" :span="span">
+          <el-col v-if="workflow.WorkflowType === '三绕组'" :span="span">
             <el-form-item label="AO2结构电阻(Ω)">
               <el-input v-model="workflow.ResistanceAO2" />
             </el-form-item>
           </el-col>
-          <el-col v-if="workflow.WorkflowType === '双低压'" :span="span">
+          <el-col v-if="workflow.WorkflowType === '三绕组'" :span="span">
             <el-form-item label="BO2结构电阻(Ω)">
               <el-input v-model="workflow.ResistanceBO2" />
             </el-form-item>
           </el-col>
-          <el-col v-if="workflow.WorkflowType === '双低压'" :span="span">
+          <el-col v-if="workflow.WorkflowType === '三绕组'" :span="span">
             <el-form-item label="CO2结构电阻(Ω)">
               <el-input v-model="workflow.ResistanceCO2" />
             </el-form-item>

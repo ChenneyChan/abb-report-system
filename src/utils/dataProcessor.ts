@@ -253,7 +253,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
     const finalValue = value1 * value2 + value4 * value3
     load.fpr = isNaN(finalValue) ? '' : floatFormat(finalValue, 2)
 
-    if (workflow.WorkflowType === '双低压') {
+    if (workflow.WorkflowType === '双低压' || workflow.WorkflowType === '三绕组') {
       // (RAB3+RBC3+RCA3)*1.5*(1000*RL1/HV/SQRT(3))^2
       let temp = (1000 * workflow.RatedPower1) / workflow.RatedVoltageHv / Math.sqrt(3)
       let value11 = (sumResistance / 3) * 1.5 * temp * temp
@@ -288,7 +288,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    * FPJ1-1=((1000*RL1/HV/SQRT(3))/FIABC-1)^2*FP-1   #FIABC-1和 FP-1是字段
    */
   processIgnoreError(() => {
-    if (workflow.WorkflowType !== '双低压') {
+    if (workflow.WorkflowType !== '双低压' && workflow.WorkflowType !== '三绕组') {
       return
     }
     // (1000*RL1/HV/SQRT(3))/FIABC-1
@@ -306,7 +306,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    * FPJ1-2=((1000*RL2/HV/SQRT(3))/FIABC-2)^2*FP-2   #FIABC-2和 FP-2是字段
    */
   processIgnoreError(() => {
-    if (workflow.WorkflowType !== '双低压') {
+    if (workflow.WorkflowType !== '双低压' && workflow.WorkflowType !== '三绕组') {
       return
     }
     // (1000*RL2/HV/SQRT(3))/FIABC-2
@@ -345,7 +345,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    * FPJ2-2=(FPJ1-2+FPR2*(K^2-1))/K   #FPJ1-2是字段
    */
   processIgnoreError(() => {
-    if (workflow.WorkflowType !== '双低压') {
+    if (workflow.WorkflowType !== '双低压' && workflow.WorkflowType !== '三绕组') {
       return
     }
     let value = (load.fpj1_1 + parseFloat(load.fpr1) * (K * K - 1)) / K
@@ -398,7 +398,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    * ) #FIABC-1 FUABC-1是字段
    */
   processIgnoreError(() => {
-    if (workflow.WorkflowType !== '双低压') {
+    if (workflow.WorkflowType !== '双低压' && workflow.WorkflowType !== '三绕组') {
       return
     }
     // ((1000*RL1/HV/SQRT(3))/FIABC-1)
@@ -426,7 +426,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    * FUK-2=SQRT(((1000*RL2/HV/SQRT(3))/FIABC-2)*FUABC-2/HV*100)^2+(FPJ2/10RL2)^2*(K^2-1)) #FIABC-2 FUABC-2是字段
    */
   processIgnoreError(() => {
-    if (workflow.WorkflowType !== '双低压') {
+    if (workflow.WorkflowType !== '双低压' && workflow.WorkflowType !== '三绕组') {
       return
     }
     // ((1000*RL2/HV/SQRT(3))/FIABC-2)
@@ -463,7 +463,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    * DYYD-1=(FUK-1/ZKBZ-1)*100    FUK-1是字段
    */
   processIgnoreError(() => {
-    if (workflow.WorkflowType !== '双低压') {
+    if (workflow.WorkflowType !== '双低压' && workflow.WorkflowType !== '三绕组') {
       return
     }
     const value = ((load.fuk_1) / getNumber(load.zkbz) - 1) * 100
@@ -475,7 +475,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    * DYYD-2=(FUK-2/ZKBZ1-1)*100    FUK-2是字段
    */
   processIgnoreError(() => {
-    if (workflow.WorkflowType !== '双低压') {
+    if (workflow.WorkflowType !== '双低压' && workflow.WorkflowType !== '三绕组') {
       return
     }
     const value = ((load.fuk_2) / getNumber(load.zkbz1) - 1) * 100
@@ -639,44 +639,50 @@ export function loadConvert(items: VoltageCurrentDef[], workflow: WorkflowDef): 
 
   var load = new LoadDef()
   load.workflow_id = workflow.ID
-  load.fuab = hvToLv12.uab //  高压对低压1、2负载试验ab相电压
-  load.fubc = hvToLv12.ubc //  高压对低压1、2负载试验bc相电压
-  load.fuca = hvToLv12.uca //  高压对低压1、2负载试验ca相电压
-  load.fuabc = hvToLv12.uabc //  高压对低压1、2负载试验三相平均电压
-  load.fia = hvToLv12.ia //  高压对低压1、2负载试验a相电流
-  load.fib = hvToLv12.ib //  高压对低压1、2负载试验b相电流
-  load.fic = hvToLv12.ic //  高压对低压1、2负载试验c相电流
-  load.fiabc = hvToLv12.iabc //  高压对低压1、2负载试验三相平均电流
-  load.fp1 = hvToLv12.p1 //  高压对低压1、2负载试验a相损耗
-  load.fp2 = hvToLv12.p2 //  高压对低压1、2负载试验b相损耗
-  load.fp3 = hvToLv12.p3 //  高压对低压1、2负载试验c相损耗
-  load.fp = hvToLv12.p //  高压对低压1、2负载试验总损耗
+  if (hvToLv12) {
+    load.fuab = hvToLv12.uab //  高压对低压1、2负载试验ab相电压
+    load.fubc = hvToLv12.ubc //  高压对低压1、2负载试验bc相电压
+    load.fuca = hvToLv12.uca //  高压对低压1、2负载试验ca相电压
+    load.fuabc = hvToLv12.uabc //  高压对低压1、2负载试验三相平均电压
+    load.fia = hvToLv12.ia //  高压对低压1、2负载试验a相电流
+    load.fib = hvToLv12.ib //  高压对低压1、2负载试验b相电流
+    load.fic = hvToLv12.ic //  高压对低压1、2负载试验c相电流
+    load.fiabc = hvToLv12.iabc //  高压对低压1、2负载试验三相平均电流
+    load.fp1 = hvToLv12.p1 //  高压对低压1、2负载试验a相损耗
+    load.fp2 = hvToLv12.p2 //  高压对低压1、2负载试验b相损耗
+    load.fp3 = hvToLv12.p3 //  高压对低压1、2负载试验c相损耗
+    load.fp = hvToLv12.p //  高压对低压1、2负载试验总损耗
+  }
 
-  load.fuab_1 = hvToLv1.uab //  高压对低压1负载试验ab相电压
-  load.fubc_1 = hvToLv1.ubc //  高压对低压1负载试验bc相电压
-  load.fuca_1 = hvToLv1.uca //  高压对低压1负载试验ca相电压
-  load.fuabc_1 = hvToLv1.uabc //  高压对低压1负载试验三相平均电压
-  load.fia_1 = hvToLv1.ia //  高压对低压1负载试验a相电流
-  load.fib_1 = hvToLv1.ib //  高压对低压1负载试验b相电流
-  load.fic_1 = hvToLv1.ic //  高压对低压1负载试验c相电流
-  load.fiabc_1 = hvToLv1.iabc //  高压对低压1负载试验三相平均电流
-  load.fp1_1 = hvToLv1.p1 //  高压对低压1负载试验a相损耗
-  load.fp2_1 = hvToLv1.p2 //  高压对低压1负载试验b相损耗
-  load.fp3_1 = hvToLv1.p3 //  高压对低压1负载试验c相损耗
-  load.fp_1 = hvToLv1.p //  高压对低压1负载试验总损耗
+  if (hvToLv1) {
+    load.fuab_1 = hvToLv1.uab //  高压对低压1负载试验ab相电压
+    load.fubc_1 = hvToLv1.ubc //  高压对低压1负载试验bc相电压
+    load.fuca_1 = hvToLv1.uca //  高压对低压1负载试验ca相电压
+    load.fuabc_1 = hvToLv1.uabc //  高压对低压1负载试验三相平均电压
+    load.fia_1 = hvToLv1.ia //  高压对低压1负载试验a相电流
+    load.fib_1 = hvToLv1.ib //  高压对低压1负载试验b相电流
+    load.fic_1 = hvToLv1.ic //  高压对低压1负载试验c相电流
+    load.fiabc_1 = hvToLv1.iabc //  高压对低压1负载试验三相平均电流
+    load.fp1_1 = hvToLv1.p1 //  高压对低压1负载试验a相损耗
+    load.fp2_1 = hvToLv1.p2 //  高压对低压1负载试验b相损耗
+    load.fp3_1 = hvToLv1.p3 //  高压对低压1负载试验c相损耗
+    load.fp_1 = hvToLv1.p //  高压对低压1负载试验总损耗
+  }
 
-  load.fuab_2 = hvToLv2.uab //  高压对低压1负载试验ab相电压
-  load.fubc_2 = hvToLv2.ubc //  高压对低压1负载试验bc相电压
-  load.fuca_2 = hvToLv2.uca //  高压对低压1负载试验ca相电压
-  load.fuabc_2 = hvToLv2.uabc //  高压对低压1负载试验三相平均电压
-  load.fia_2 = hvToLv2.ia //  高压对低压1负载试验a相电流
-  load.fib_2 = hvToLv2.ib //  高压对低压1负载试验b相电流
-  load.fic_2 = hvToLv2.ic //  高压对低压1负载试验c相电流
-  load.fiabc_2 = hvToLv2.iabc //  高压对低压1负载试验三相平均电流
-  load.fp1_2 = hvToLv2.p1 //  高压对低压1负载试验a相损耗
-  load.fp2_2 = hvToLv2.p2 //  高压对低压1负载试验b相损耗
-  load.fp3_2 = hvToLv2.p3 //  高压对低压1负载试验c相损耗
-  load.fp_2 = hvToLv2.p //  高压对低压1负载试验总损耗
+  if (hvToLv2) {
+    load.fuab_2 = hvToLv2.uab //  高压对低压1负载试验ab相电压
+    load.fubc_2 = hvToLv2.ubc //  高压对低压1负载试验bc相电压
+    load.fuca_2 = hvToLv2.uca //  高压对低压1负载试验ca相电压
+    load.fuabc_2 = hvToLv2.uabc //  高压对低压1负载试验三相平均电压
+    load.fia_2 = hvToLv2.ia //  高压对低压1负载试验a相电流
+    load.fib_2 = hvToLv2.ib //  高压对低压1负载试验b相电流
+    load.fic_2 = hvToLv2.ic //  高压对低压1负载试验c相电流
+    load.fiabc_2 = hvToLv2.iabc //  高压对低压1负载试验三相平均电流
+    load.fp1_2 = hvToLv2.p1 //  高压对低压1负载试验a相损耗
+    load.fp2_2 = hvToLv2.p2 //  高压对低压1负载试验b相损耗
+    load.fp3_2 = hvToLv2.p3 //  高压对低压1负载试验c相损耗
+    load.fp_2 = hvToLv2.p //  高压对低压1负载试验总损耗
+  }
   return load
 }
 
@@ -684,11 +690,10 @@ export function noLoadConvert(items: VoltageCurrentDef[], workflow: WorkflowDef)
   var noload = new NoLoadDef()
   noload.iobz = workflow.NoLoadCurrentS
 
-  var its = items.filter((it) => { return it.load_type === '空载' && it.tapping_position === '100%' })
-  if (its == null || its.length == 0) {
+  var it = items.find((it) => { return it.load_type === '空载' && it.tapping_position === '100%' })
+  if (it == null) {
     return noload
   }
-  var it = its[0]
   noload.workflow_id = workflow.ID
   noload.kuab = it.uab
   noload.kubc = it.ubc

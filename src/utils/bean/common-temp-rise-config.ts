@@ -22,7 +22,7 @@ export class CommonTempRiseConfigDef {
 /**
  * 数据库字段映射
  */
-// routine_desc：常规字段名称，hv_spc_desc：高压串并联字段名称，dlv_desc：双低压字段名称
+// routine_desc：常规字段名称，hv_spc_desc：高压串并联字段名称，dlv_desc：三绕组字段名称
 export const CommonTempRiseConfigFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'ID', routine_desc: '温升试验编号', hv_spc_desc: '温升试验编号', dlv_desc: '温升试验编号', key: true },
   { name: 'workflow_id', routine_desc: '工作令编号', hv_spc_desc: '工作令编号', dlv_desc: '工作令编号', key: false },
