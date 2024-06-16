@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
 createRequire(import.meta.url)
-import remote  from "@electron/remote/main"
+import remote from "@electron/remote/main"
 import dataToXlsx from './services/xlsx'
 import { loadConfig, writeConfig } from './config-manager'
 import { IpcMainEvent } from 'electron/main'
@@ -136,10 +136,12 @@ function createWindow() {
   initIpc()
 
   // open dev tools
-  win.webContents.openDevTools({
-    mode: 'right',
-    activate: true
-  })
+  if (process.env.NODE_ENV === 'development') {
+    win.webContents.openDevTools({
+      mode: 'right',
+      activate: true
+    })
+  }
 }
 
 // Quit when all windows are closed, except on macOS. There, it's common

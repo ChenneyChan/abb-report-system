@@ -18,6 +18,7 @@ class CommonBeanDbOp<T> {
    * @param keyValue if condition is key field name, this is non null as key field value, or this is null
    */
   public query(conditionKey: string, keyValue?: number | string): Promise<T[]> {
+    let thiz = this
     return new Promise((resolve, reject) => {
       getConnectionAsync()
         .then((connection: PoolConnection) => {
@@ -30,26 +31,27 @@ class CommonBeanDbOp<T> {
             } else if (typeof keyValue === 'number') {
               condition = `${conditionKey} = ${keyValue}`
             } else {
-              logger.error('invalid type of condition')
+              logger.error(`${thiz.tableName}, invalid type of condition`)
             }
           }
 
-          logger.log(`QueryKey ${condition}`)
-          connection.query(`SELECT * FROM ${this.tableName} WHERE ${condition}`, function (error, results: T[]) {
+          logger.log(`${thiz.tableName} QueryKey ${condition}`)
+          connection.query(`SELECT * FROM ${thiz.tableName} WHERE ${condition}`, function (error, results: T[]) {
             connection.release()
             if (error) {
               reject(error)
               return
             }
-            logger.info(`result size ${results.length}`)
+            logger.info(`${thiz.tableName} result size ${results.length}`)
             resolve(results)
           })
         })
-        .catch((err) => logger.error('fail to connect to db', err))
+        .catch((err) => logger.error(`${thiz.tableName}, fail to connect to db`, err))
     })
   }
 
   public getAll(start: number | null, limit: number | null): Promise<T[]> {
+    let thiz = this
     return new Promise((resolve, reject) => {
       getConnectionAsync()
         .then((connection: PoolConnection) => {
@@ -64,19 +66,20 @@ class CommonBeanDbOp<T> {
               reject(error)
               return
             }
-            logger.info(`result size ${results.length}`)
+            logger.info(`${thiz.tableName} result size ${results.length}`)
             resolve(results)
           })
         })
-        .catch((err) => logger.error('fail to connect to db', err))
+        .catch((err) => logger.error(`${thiz.tableName}, fail to connect to db`, err))
     })
   }
 
   private updateInsert(beanItem, beanFieldDef: BeanFieldDef[], isNew: boolean): Promise<OkPacket> {
+    let thiz = this
     return new Promise((resolve, reject) => {
       const keyDefs = beanFieldDef.filter((i) => i.key)
       if (keyDefs.length < 1) {
-        logger.info(`key size error for table ${this.tableName}, keySize = ${keyDefs.length}`)
+        logger.info(`key size error for table ${thiz.tableName}, keySize = ${keyDefs.length}`)
         reject(new Error(`invalid key size ${keyDefs.length}`))
         return
       }
@@ -87,7 +90,7 @@ class CommonBeanDbOp<T> {
       let sqlOption = ''
       const sqlFieldValues = []
       if (isNew) {
-        sqlOption = `INSERT INTO ${this.tableName} (${fields}) VALUES(${masks})`
+        sqlOption = `INSERT INTO ${thiz.tableName} (${fields}) VALUES(${masks})`
 
         for (let index = 0; index < beanDef.length; index++) {
           //   if (!beanDef[index].key) {
@@ -95,7 +98,7 @@ class CommonBeanDbOp<T> {
           //   }
         }
       } else {
-        sqlOption = `UPDATE ${this.tableName} SET `
+        sqlOption = `UPDATE ${thiz.tableName} SET `
 
         let keyDefs = []
         let first = true

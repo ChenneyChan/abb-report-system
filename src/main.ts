@@ -22,7 +22,7 @@ for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
 }
 app.use(ElementPlus).use(store).use(router).mount('#app').$nextTick(() => {
   // Use contextBridge
-  window.ipcRenderer.on('main-process-message', (_event, message) => {
+  window.ipcRenderer?.on('main-process-message', (_event, message) => {
     console.log(message)
   })
 })

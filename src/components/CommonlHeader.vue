@@ -1,6 +1,6 @@
 <template>
   <div class="m-header">
-    <h1 style="display: inline-block">{{ title }}</h1>
+    <h1 style="display: inline-block" class="m-unselectable">{{ title }}</h1>
     <el-button-group style="float: right">
       <!--      icon="Back"-->
       <el-button type="primary" @click="goBack"> 返回</el-button>

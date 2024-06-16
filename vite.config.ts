@@ -6,12 +6,17 @@ import { join } from 'path'
 // https://vitejs.dev/config/
 
 // I'm so lazy using other package, so make here :((
-  function resolve(dir: string): string {
-    return join(__dirname, './', dir)
-  }
-  
+function resolve(dir: string): string {
+  return join(__dirname, './', dir)
+}
+
 const root = resolve('src/')
 export default defineConfig({
+  define: {
+    'process.env': {
+      NODE_ENV: JSON.stringify(process.env.NODE_ENV || 'development')
+    }
+  },
   plugins: [
     vue(),
     electron({
