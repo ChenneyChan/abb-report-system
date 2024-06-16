@@ -88,7 +88,6 @@ export class VoltageCurrent {
 
   static insertDb(bean: VoltageCurrentDef, callback: (err: MysqlError | null, result?: OkPacket) => void) {
     console.log('try insert to db')
-
     this.dbOp
       .insert(bean, VoltageCurrentFieldsDef)
       .then((result) => callback(null, result))

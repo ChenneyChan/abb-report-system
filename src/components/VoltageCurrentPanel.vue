@@ -73,9 +73,8 @@ export default defineComponent({
         const submit = () => {
             ctx.emit('onEditDone', "")
             editable.value = false
-
             for (var item of voltageCurrents.value) {
-                if (item.workflow_id != '') {
+                if (item.workflow_id && item.workflow_id != '') {
                     VoltageCurrent.updateDb(item, (err) => {
                         if (err) {
                             ElMessage.error(`提交失败，失败记录关键字：${item.tapping_position}！`)
