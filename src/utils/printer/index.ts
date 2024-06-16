@@ -1,13 +1,13 @@
 import { WorkflowDef } from '@renderer/types'
-import { DCResistance } from '../bean/d-c-resistance'
 import { Insulation } from '../bean/insulation'
 import { PartialDischarge } from '../bean/partial-discharge'
 import { Pressure } from '../bean/pressure'
 import { getLogger } from '../logger'
 import { FaltalRecord, ReportEventData, SoundReport, TestingReports } from '../../../types'
-import { assignValueToReports, inductionConvert, loadConvert, noLoadConvert, voltageRatioConvert } from '@renderer/utils/dataProcessor'
+import { assignValueToReports, directResistanceConvert, inductionConvert, loadConvert, noLoadConvert, voltageRatioConvert } from '@renderer/utils/dataProcessor'
 import { VoltageCurrent } from '../bean/voltage-current'
 import { VoltageRatioNew } from '../bean/voltage-ratio-new'
+import { DCResistanceNew } from '../bean/d-c-resistance-new'
 
 const logger = getLogger('config')
 
@@ -23,7 +23,7 @@ export async function printWorkflow(workflow: WorkflowDef, callback: (success: b
 
   logger.info(`request print for workflow ${workflow.ID}`)
 
-  const dcResistances = await DCResistance.getByWorkflowId(workflow.ID)
+  const dcResistances = await DCResistanceNew.getByWorkflowId(workflow.ID)
   const insulations = await Insulation.getByWorkflowId(workflow.ID)
   const partialDischarges = await PartialDischarge.getByWorkflowId(workflow.ID)
   const pressures = await Pressure.getByWorkflowId(workflow.ID)
@@ -34,11 +34,12 @@ export async function printWorkflow(workflow: WorkflowDef, callback: (success: b
   const load = loadConvert(voltageCurrentNewList, workflow)
   const induction = inductionConvert(voltageCurrentNewList, workflow)
   const voltageRatio = voltageRatioConvert(voltageRatioNewList, workflow)
+  const dcResistance = directResistanceConvert(dcResistances, workflow)
 
   // send request
   const data = {
     workflow: workflow,
-    dcResistance: dcResistances && dcResistances.length > 0 ? dcResistances[0] : null,
+    dcResistance: dcResistance,
     insulation: insulations && insulations.length > 0 ? insulations[0] : null,
     induction: induction,
     load: load,

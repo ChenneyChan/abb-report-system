@@ -173,19 +173,19 @@ export default defineComponent({
       }
       state.partialDischargeFieldDef = PartialDischargeFieldsDef
 
-      // // 噪声 noise
-      // try {
-      //   const noises = await Noise.getByWorkflowId(workflow.ID)
-      //   if (noises.length != 1) {
-      //     state.noise = new NoiseDef()
-      //     state.noise.workflow_id = workflow.ID
-      //   } else state.noise = noises[0]
-      // } catch (e) {
-      //   logger.error('noise ', e)
-      //   state.noise = new NoiseDef()
-      //   state.noise.workflow_id = workflow.ID
-      // }
-      // state.noiseFieldDef = NoiseFieldsDef
+      // 噪声 noise
+      try {
+        const noises = await Noise.getByWorkflowId(workflow.ID)
+        if (noises.length != 1) {
+          state.noise = new NoiseDef()
+          state.noise.workflow_id = workflow.ID
+        } else state.noise = noises[0]
+      } catch (e) {
+        logger.error('noise ', e)
+        state.noise = new NoiseDef()
+        state.noise.workflow_id = workflow.ID
+      }
+      state.noiseFieldDef = NoiseFieldsDef
 
       // 耐压 pressure
       try {

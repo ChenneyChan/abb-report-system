@@ -2,8 +2,9 @@ import fs from 'fs'
 import { tmpdir } from 'os'
 import { exec, ExecException } from 'child_process'
 import path from 'path'
-import Workbook from 'xlsx-template'
 import { FaltalRecord, TestingReports } from '../../../types'
+import XlsxTemplate from 'xlsx-template'
+import xlsx  from 'node-xlsx'
 
 // const templateFilePath = ''
 const templateFolderPath = path.join(process.cwd(), '/extraResources')
@@ -107,23 +108,22 @@ const jsonToExcel = (values: any, inFile: string, sheet: number | string, outFil
   const data = fs.readFileSync(inFile)
   console.log('open source file success')
 
-  // Create a template
-  const template = new Workbook()
-  template.loadTemplate(data)
+  // 将模板文件内容加载到 XlsxTemplate 实例中
+  const template = new XlsxTemplate(data);
 
   console.log('done load template')
 
   // Replacements take place on first sheet
   const sheetNumber = sheet
 
-  // Perform substitution
+  // 替换模板中的标记（这里假设模板中有 {{title}} 和 {{rows}})
   template.substitute(sheetNumber, values)
 
-  // //   Get binary data
-  // const result = template.generate<Buffer>()
+  // 生成填充数据后的工作簿
+  const filledBuffer = template.generate({type: 'blob'});
 
-  // // Write to xlsx file
-  // fs.writeFileSync(outFile, result, 'binary')
+  // Write to xlsx file
+  fs.writeFileSync(outFile, filledBuffer);
 }
 
 function writeSourceRecord(json: string) {
@@ -146,7 +146,11 @@ function writeSourceRecord(json: string) {
   // 对数据做一下处理
   processData(obj)
 
-  jsonToExcel(obj, path.join(templateFolderPath, 'templates', template_file), 1, file)
+  try {
+    jsonToExcel(obj, path.join(templateFolderPath, 'templates', template_file), 1, file)
+  } catch(err) {
+    console.log(`export xlsx error ${err}`)
+  }
   return file
 }
 
