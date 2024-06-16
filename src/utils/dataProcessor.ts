@@ -81,20 +81,20 @@ export async function generateDefaultTestingTable(workflow: WorkflowDef) {
 function calculateResistanceNoBalance(object: any, key1: string, key2: string, key3: string): number | null {
   let v1: number, v2: number, v3: number
   try {
-    const s1 = valueOfKey(object, key1)
-    const s2 = valueOfKey(object, key2)
-    const s3 = valueOfKey(object, key3)
-    if (s1 == null || s1 === '' || s2 == null || s2 === '' || s3 == null || s3 === '') return null
-    v1 = parseFloat(s1)
-    v2 = parseFloat(s2)
-    v3 = parseFloat(s3)
+    const s1 = valueOfKey(object, key1) as number
+    const s2 = valueOfKey(object, key2) as number
+    const s3 = valueOfKey(object, key3) as number
+    if (s1 == null || s2 == null || s3 == null) return null
+    v1 = s1
+    v2 = s2
+    v3 = s3
   } catch {
     return null
   }
   if (isNaN(v1) || isNaN(v2) || isNaN(v3)) {
     return null
   }
-  const values = [v1, v2, v3] as number[]
+  const values = [v1, v2, v3]
   let value = Math.max(...values) - Math.min(...values)
   value = value / ((v1 + v2 + v3) / 3)
   value = value * 100
