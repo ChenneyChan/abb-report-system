@@ -11,6 +11,8 @@ import { InductionDef } from '@renderer/utils/bean/induction'
 import { PartialDischargeDef } from '@renderer/utils/bean/partial-discharge'
 import { floatFormat, getNumber, processIgnoreError, valueOfKey } from '@renderer/utils/index'
 import { NoiseDef } from './bean/noise'
+import { VoltageRatioNewDef } from './bean/voltage-ratio-new'
+import { VoltageCurrentDef } from './bean/voltage-current'
 
 const logger = getLogger('data-processor')
 
@@ -253,7 +255,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
 
     if (workflow.WorkflowType === '双低压') {
       // (RAB3+RBC3+RCA3)*1.5*(1000*RL1/HV/SQRT(3))^2
-      let temp = (1000 * workflow.RatedPower1) /workflow.RatedVoltageHv / Math.sqrt(3)
+      let temp = (1000 * workflow.RatedPower1) / workflow.RatedVoltageHv / Math.sqrt(3)
       let value11 = (sumResistance / 3) * 1.5 * temp * temp
       let finalValue = value11 * value2 + value4 * value3
       load.fpr1 = isNaN(finalValue) ? '' : floatFormat(finalValue, 2)
@@ -276,9 +278,9 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    * FPJ1=(HA/FIABC)^2*FP
    */
   processIgnoreError(() => {
-    let value = workflow.RatedCurrentHv / parseFloat(load.fiabc)
-    value = value * value * parseFloat(load.fp)
-    load.fpj1 = isNaN(value) ? '' : floatFormat(value, 2)
+    let value = workflow.RatedCurrentHv / load.fiabc
+    value = value * value * load.fp
+    load.fpj1 = value
   })
 
   /**
@@ -332,8 +334,8 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    * FPJ2=(FPJ1+FPR*(K^2-1))/K
    */
   processIgnoreError(() => {
-    const value = (parseFloat(load.fpj1) + parseFloat(load.fpr) * (K * K - 1)) / K
-    load.fpj2 = isNaN(value) ? '' : floatFormat(value, 2)
+    const value = (load.fpj1 + parseFloat(load.fpr) * (K * K - 1)) / K
+    load.fpj2 = value
   })
 
   /**
@@ -358,8 +360,8 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    * FSYD=(FPJ2/FSBZ-1)*100
    */
   processIgnoreError(() => {
-    const value = (parseFloat(load.fpj2) / getNumber(load.fsbz) - 1) * 100
-    load.fsyd = isNaN(value) ? '' : floatFormat(value, 2)
+    const value = (load.fpj2 / getNumber(load.fsbz) - 1) * 100
+    load.fsyd = value
   })
 
   /**
@@ -369,16 +371,16 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
   processIgnoreError(() => {
     // (HA/FIABC)*FUABC/HV*100)
     const value1 =
-      (((workflow.RatedCurrentHv / parseFloat(load.fiabc)) * parseFloat(load.fuabc)) /
+      (((workflow.RatedCurrentHv / load.fiabc) * load.fuabc) /
         workflow.RatedVoltageHv) *
       100
 
     // (FPJ1/10RL)^2*(K^2-1))
-    let value2 = parseFloat(load.fpj1) / 10 / workflow.RatedPower
+    let value2 = load.fpj1 / 10 / workflow.RatedPower
     value2 = value2 * value2 * (K * K - 1)
 
     const value = Math.sqrt(value1 * value1 + value2)
-    load.fuk = isNaN(value) ? '' : floatFormat(value, 2)
+    load.fuk = value
   })
 
   /**
@@ -410,7 +412,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
     const value2 = (parseFloat(load.fuabc_1) / workflow.RatedVoltageHv) * 100
 
     // (FPJ1/10RL1)
-    const value3 = parseFloat(load.fpj1) / 10 / workflow.RatedPower1
+    const value3 = load.fpj1 / 10 / workflow.RatedPower1
 
     // (K^2-1)
     const value4 = K * K - 1
@@ -438,7 +440,7 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
     const value2 = (parseFloat(load.fuabc_2) / workflow.RatedVoltageHv) * 100
 
     // (FPJ2/10RL2)
-    const value3 = parseFloat(load.fpj2) / 10 / workflow.RatedPower2
+    const value3 = load.fpj2 / 10 / workflow.RatedPower2
 
     // (K^2-1)
     const value4 = K * K - 1
@@ -452,8 +454,8 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    * DYYD=(FUK/ZKBZ-1)*100
    */
   processIgnoreError(() => {
-    const value = (parseFloat(load.fuk) / getNumber(load.zkbz) - 1) * 100
-    load.dyyd = isNaN(value) ? '' : floatFormat(value, 2)
+    const value = (load.fuk / getNumber(load.zkbz) - 1) * 100
+    load.dyyd = value
   })
 
   /**
@@ -491,8 +493,8 @@ function assignNoLoad(noLoad: NoLoadDef, workflow: WorkflowDef) {
    * KPJ=LV/KUABC*KPABC
    */
   processIgnoreError(() => {
-    const kpj = (workflow.RatedVoltageLv / parseFloat(noLoad.kuabc)) * parseFloat(noLoad.kpabc)
-    noLoad.kpj = isNaN(kpj) ? '' : Math.round(kpj).toString()
+    const kpj = (workflow.RatedVoltageLv / noLoad.kuabc) * noLoad.kpabc
+    noLoad.kpj = Math.round(kpj)
   })
 
   /**
@@ -500,8 +502,8 @@ function assignNoLoad(noLoad: NoLoadDef, workflow: WorkflowDef) {
    * KSYD=(KPJ/KSBZ-1)*100
    */
   processIgnoreError(() => {
-    const ksyd = (parseFloat(noLoad.kpj) / getNumber(noLoad.ksbz) - 1) * 100
-    noLoad.ksyd = isNaN(ksyd) ? '' : floatFormat(ksyd, 2)
+    const ksyd = (noLoad.kpj / getNumber(noLoad.ksbz) - 1) * 100
+    noLoad.ksyd = ksyd
   })
 
   /**
@@ -509,8 +511,8 @@ function assignNoLoad(noLoad: NoLoadDef, workflow: WorkflowDef) {
    * KIO=KIABC/LA*100
    */
   processIgnoreError(() => {
-    const kio = (parseFloat(noLoad.kiabc) / workflow.RatedCurrentLv) * 100
-    noLoad.kio = isNaN(kio) ? '' : floatFormat(kio, 2)
+    const kio = (noLoad.kiabc / workflow.RatedCurrentLv) * 100
+    noLoad.kio = kio
   })
 
   /**
@@ -518,8 +520,8 @@ function assignNoLoad(noLoad: NoLoadDef, workflow: WorkflowDef) {
    * DLYD=（KIO/IOBZ-1）*100
    */
   processIgnoreError(() => {
-    const dlyd = (parseFloat(noLoad.kio) / getNumber(noLoad.iobz) - 1) * 100
-    noLoad.dlyd = isNaN(dlyd) ? '' : floatFormat(dlyd, 2)
+    const dlyd = (noLoad.kio / getNumber(noLoad.iobz) - 1) * 100
+    noLoad.dlyd = dlyd
   })
 }
 function assignInsulation(insulation: InsulationDef, dcResistance: DCResistanceDef, _workflow: WorkflowDef) {
@@ -614,4 +616,64 @@ export function assignValueToReports(report: TestingReports) {
   processIgnoreError(() => assignPressure(report.pressure, report.workflow))
   processIgnoreError(() => assignPartialDischarge(report.partialDischarge, report.workflow))
   processIgnoreError(() => assignNoise(report.noise, report.workflow))
+}
+
+
+export function voltageRatioConvert(items: VoltageRatioNewDef[], workflow: WorkflowDef): VoltageRatioDef {
+  return null
+}
+
+export function loadConvert(items: VoltageCurrentDef[], workflow: WorkflowDef): LoadDef {
+  var itemMax = items.find((it) => { it.load_type === '负载' && it.tapping_position === '最大' })
+  var itemMin = items.find((it) => { it.load_type === '负载' && it.tapping_position === '最小' })
+  var itemRated = items.find((it) => { it.load_type === '负载' && it.tapping_position === '额定' })
+
+  var load = new LoadDef()
+  load.workflow_id = workflow.ID
+  load.fuab = itemMax.uab //  高压对低压1、2负载试验ab相电压
+  load.fubc = itemMax.ubc //  高压对低压1、2负载试验bc相电压
+  load.fuca = itemMax.uca //  高压对低压1、2负载试验ca相电压
+  load.fuabc = itemMax.uabc //  高压对低压1、2负载试验三相平均电压
+  load.fia = itemMax.ia //  高压对低压1、2负载试验a相电流
+  load.fib = itemMax.ib //  高压对低压1、2负载试验b相电流
+  load.fic = itemMax.ic //  高压对低压1、2负载试验c相电流
+  load.fiabc = itemMax.iabc //  高压对低压1、2负载试验三相平均电流
+  load.fp1 = itemMax.p1 //  高压对低压1、2负载试验a相损耗
+  load.fp2 = itemMax.p2 //  高压对低压1、2负载试验b相损耗
+  load.fp3 = itemMax.p3 //  高压对低压1、2负载试验c相损耗
+  load.fp = itemMax.p //  高压对低压1、2负载试验总损耗
+  // load.fpj1 = itemMax.uab //  高压对低压1、2校正到额定电流时损耗
+  // load.fpj2 = itemMax.uab //  高压对低压1、2校正到参考温度时损耗
+  // load.fuk = itemMax.uab //  高压对低压1、2负载试验阻抗电压
+  // load.dyyd = itemMax.uab //  高压对低压1、2负载试验阻抗电压余度
+  // load.fsyd = itemMax.uab //  高压对低压1、2负载试验损耗余度
+
+
+
+  return null
+}
+
+export function noLoadConvert(items: VoltageCurrentDef[], workflow: WorkflowDef): NoLoadDef {
+  var noload = new NoLoadDef()
+  noload.iobz = workflow.NoLoadCurrentS
+
+  var its = items.filter((it) => { return it.load_type === '空载' && it.tapping_position === '100%' })
+  if (its == null || its.length == 0) {
+    return noload
+  }
+  var it = its[0]
+  noload.workflow_id = workflow.ID
+  noload.kuab = it.uab
+  noload.kubc = it.ubc
+  noload.kuca = it.uca
+  noload.kuabc = it.uabc
+  noload.kia = it.ia
+  noload.kib = it.ib
+  noload.kic = it.ic
+  noload.kiabc = it.iabc
+  noload.kpa = it.p1
+  noload.kpb = it.p2
+  noload.kpc = it.p3
+  noload.kpabc = it.p
+  return null
 }

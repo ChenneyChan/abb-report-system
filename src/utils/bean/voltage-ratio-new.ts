@@ -27,7 +27,7 @@ export class VoltageRatioNewDef {
 export const VoltageRatioNewFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'workflow_id', routine_desc: '工作令编号', hv_spc_desc: '工作令编号', dlv_desc: '工作令编号', key: true },
   { name: 'TappingPosition', routine_desc: '分接', hv_spc_desc: '分接', dlv_desc: '分接', key: true },
-  { name: 'TappingVoltage', routine_desc: '分接电压（kv）', hv_spc_desc: '分接电压', dlv_desc: '分接电压', key: false },
+  { name: 'TappingVoltage', routine_desc: '分接电压（v）', hv_spc_desc: '分接电压', dlv_desc: '分接电压', key: false },
   { name: 'CalRatio', routine_desc: '计算比值', hv_spc_desc: '计算比值', dlv_desc: '计算比值', key: false },
   { name: 'ErrorAB', routine_desc: 'AB（%）', hv_spc_desc: 'AB（%）', dlv_desc: 'AB（%）', key: false },
   { name: 'ErrorBC', routine_desc: 'BC（%）', hv_spc_desc: 'BC（%）', dlv_desc: 'BC（%）', key: false },

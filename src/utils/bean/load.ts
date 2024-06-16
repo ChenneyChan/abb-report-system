@@ -19,23 +19,23 @@ export class LoadDef {
   zkbz1: string // 阻抗标准值1
   fzwd: string //  负载试验时环境温度
   ckwd: string //  参考温度（75、100、120、145）
-  fuab: string //  高压对低压1、2负载试验ab相电压
-  fubc: string //  高压对低压1、2负载试验bc相电压
-  fuca: string //  高压对低压1、2负载试验ca相电压
-  fuabc: string //  高压对低压1、2负载试验三相平均电压
-  fia: string //  高压对低压1、2负载试验a相电流
-  fib: string //  高压对低压1、2负载试验b相电流
-  fic: string //  高压对低压1、2负载试验c相电流
-  fiabc: string //  高压对低压1、2负载试验三相平均电流
-  fp1: string //  高压对低压1、2负载试验a相损耗
-  fp2: string //  高压对低压1、2负载试验b相损耗
-  fp3: string //  高压对低压1、2负载试验c相损耗
-  fp: string //  高压对低压1、2负载试验总损耗
-  fpj1: string //  高压对低压1、2校正到额定电流时损耗
-  fpj2: string //  高压对低压1、2校正到参考温度时损耗
-  fuk: string //  高压对低压1、2负载试验阻抗电压
-  dyyd: string //  高压对低压1、2负载试验阻抗电压余度
-  fsyd: string //  高压对低压1、2负载试验损耗余度
+  fuab: number //  高压对低压1、2负载试验ab相电压
+  fubc: number //  高压对低压1、2负载试验bc相电压
+  fuca: number //  高压对低压1、2负载试验ca相电压
+  fuabc: number //  高压对低压1、2负载试验三相平均电压
+  fia: number //  高压对低压1、2负载试验a相电流
+  fib: number //  高压对低压1、2负载试验b相电流
+  fic: number //  高压对低压1、2负载试验c相电流
+  fiabc: number //  高压对低压1、2负载试验三相平均电流
+  fp1: number //  高压对低压1、2负载试验a相损耗
+  fp2: number //  高压对低压1、2负载试验b相损耗
+  fp3: number //  高压对低压1、2负载试验c相损耗
+  fp: number //  高压对低压1、2负载试验总损耗
+  fpj1: number //  高压对低压1、2校正到额定电流时损耗
+  fpj2: number //  高压对低压1、2校正到参考温度时损耗
+  fuk: number //  高压对低压1、2负载试验阻抗电压
+  dyyd: number //  高压对低压1、2负载试验阻抗电压余度
+  fsyd: number //  高压对低压1、2负载试验损耗余度
   fuab_1: string //  高压对低压1负载试验ab相电压
   fubc_1: string //  高压对低压1负载试验bc相电压
   fuca_1: string //  高压对低压1负载试验ca相电压
