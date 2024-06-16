@@ -5,6 +5,10 @@ import CommonBeanDbOp from '@renderer/utils/database/commonBeanDbOp'
 
 const loadTableName = 'loadRecord'
 
+// 高压对低压1、2 === 高压对低压  三绕组     额定    双绕组
+// 高压对低压1 === 高压对低压1               最大
+// 高压对低压2 === 高压对低压2              最小
+
 /**
  * 数据结构定义
  */

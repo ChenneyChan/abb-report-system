@@ -2,6 +2,9 @@ import { ExperimentDataFieldDef } from '@renderer/types'
 import { MysqlError, OkPacket } from 'mysql'
 import CommonBeanDbOp from '../database/commonBeanDbOp'
 
+
+// 只用100%的计算和做报告
+
 const noLoadTableName = 'noLoadRecord'
 /**
  * 数据结构定义
