@@ -3,7 +3,13 @@
   "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
   "appId": "com.cheney.abb",
   "asar": true,
-  "productName": "ABBReportSystemII",
+  "extraFiles": [
+    {
+      "from": "./extraResources/",
+      "to": "extraResources"
+    }
+  ],
+  "productName": "ABB二期试验数据管理报表生成系统",
   "directories": {
     "output": "release/${version}"
   },
