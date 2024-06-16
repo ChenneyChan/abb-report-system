@@ -39,7 +39,7 @@
     <div class="key-field">
         <el-table :data="recordData" style="width: 100%" @row-dblclick="rowRecordRowDClock" border>
             <el-table-column prop="TappingPosition" label="分接" width="120" />
-            <el-table-column prop="TappingVoltage" label="分接电压（kv）" width="140" />
+            <el-table-column prop="TappingVoltage" label="分接电压（v）" width="140" />
             <el-table-column prop="CalRatio" label="计算比值" width="120" />
             <el-table-column prop="ErrorAB" label="AB误差（%）" width="120" />
             <el-table-column prop="ErrorBC" label="BC误差（%）" width="120" />

@@ -13,6 +13,7 @@ import { floatFormat, getNumber, processIgnoreError, valueOfKey } from '@rendere
 import { NoiseDef } from './bean/noise'
 import { VoltageRatioNewDef } from './bean/voltage-ratio-new'
 import { VoltageCurrentDef } from './bean/voltage-current'
+import { DCResistanceNewDef } from './bean/d-c-resistance-new'
 
 const logger = getLogger('data-processor')
 
@@ -721,5 +722,9 @@ export function inductionConvert(items: VoltageCurrentDef[], workflow: WorkflowD
   induction.workflow_id = workflow.ID
   induction.gydy = it.uabc
   induction.gypl = it.fu
+  return null
+}
+
+export function directResistanceConvert(items: DCResistanceNewDef[], workflow: WorkflowDef):DCResistanceDef {
   return null
 }

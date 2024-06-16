@@ -45,9 +45,7 @@
           <voltage-ratio-panel :workflow_id="workflow_id" :record-type="recordType" />
         </el-tab-pane>
         <el-tab-pane label="直流电阻">
-          <!--直流电阻 -->
-          <record-detail-panel title="直流电阻" :bean-field-def="dcResistanceFieldDef" :bean-data="dcResistance"
-            :record-type="recordType" @onEditDone="onDCResistanceEditDone"></record-detail-panel>
+          <direct-resistance-panel :workflow_id="workflow_id" :record-type="recordType" />
         </el-tab-pane>
         <el-tab-pane label="绝缘">
           <!--绝缘 -->
@@ -79,7 +77,7 @@ import RecordDetailPanel from '@renderer/components/RecordDetailPanel.vue'
 import VoltageCurrentPanel from '@renderer/components/VoltageCurrentPanel.vue'
 import CommonTempRisePanel from '@renderer/components/CommonTempRisePanel.vue'
 import VoltageRatioPanel from '@renderer/components/VoltageRatioPanel.vue'
-import { DCResistance, DCResistanceDef, DCResistanceFieldsDef } from '@renderer/utils/bean/d-c-resistance'
+import DirectResistancePanel from '@renderer/components/DirectResistancePanel.vue'
 import {
   PartialDischarge,
   PartialDischargeDef,
@@ -94,19 +92,17 @@ import { ElMessage } from 'element-plus'
 import { MysqlError, OkPacket } from 'mysql'
 import { printWorkflow, printSound } from '@renderer/utils/printer'
 import { SoundReport, TestingReports } from '../../types'
-import { assignValueToReports, inductionConvert, loadConvert, noLoadConvert, voltageRatioConvert } from '@renderer/utils/dataProcessor'
+import { assignValueToReports, directResistanceConvert, inductionConvert, loadConvert, noLoadConvert, voltageRatioConvert } from '@renderer/utils/dataProcessor'
 import { VoltageCurrent } from '@renderer/utils/bean/voltage-current'
 import { VoltageRatioNew } from '@renderer/utils/bean/voltage-ratio-new'
+import { DCResistanceNew } from '@renderer/utils/bean/d-c-resistance-new'
 
 export default defineComponent({
   name: 'VoltageRatioDetail',
-  components: { BeanDetailHead, RecordDetailPanel, VoltageCurrentPanel, CommonTempRisePanel, VoltageRatioPanel },
+  components: { BeanDetailHead, RecordDetailPanel, VoltageCurrentPanel, CommonTempRisePanel, VoltageRatioPanel, DirectResistancePanel },
   setup() {
     const logger = getLogger('related-record-page')
     const state = reactive({
-      dcResistanceFieldDef: null as ExperimentDataFieldDef[] | null,
-      dcResistance: null as DCResistanceDef | null,
-
       partialDischargeFieldDef: null as ExperimentDataFieldDef[] | null,
       partialDischarge: null as PartialDischargeDef | null,
 
@@ -140,14 +136,15 @@ export default defineComponent({
       // todo add load noload voltageratio
       const voltageCurrentInfos = await VoltageCurrent.getByWorkflowId(workflow.ID)
       const voltageRatios = await VoltageRatioNew.getByWorkflowId(workflow.ID)
+      const dcResistances = await DCResistanceNew.getByWorkflowId(workflow.ID)
       let testingReports = {} as TestingReports
       testingReports.partialDischarge = state.partialDischarge
       testingReports.noLoad = noLoadConvert(voltageCurrentInfos, workflow)
       testingReports.load = loadConvert(voltageCurrentInfos, workflow)
-      testingReports.dcResistance = state.dcResistance
+      testingReports.dcResistance = directResistanceConvert(dcResistances, workflow)
       testingReports.voltageRatio = voltageRatioConvert(voltageRatios, workflow)
-      testingReports.insulation = state.insulation
       testingReports.induction = inductionConvert(voltageCurrentInfos, workflow)
+      testingReports.insulation = state.insulation
       testingReports.pressure = state.pressure
       testingReports.noise = state.noise
       testingReports.workflow = workflow
@@ -162,20 +159,6 @@ export default defineComponent({
       recordTypeStr.value = workflow.WorkflowType
       workflow_id.value = workflow.ID
 
-      // 直流电阻 dcResistance
-      try {
-        const dcResistances = await DCResistance.getByWorkflowId(workflow.ID)
-        if (dcResistances.length != 1) {
-          state.dcResistance = new DCResistanceDef()
-          state.dcResistance.workflow_id = workflow.ID
-        } else state.dcResistance = dcResistances[0]
-      } catch (e) {
-        logger.error('dcResistance ', e)
-        state.dcResistance = new DCResistanceDef()
-        state.dcResistance.workflow_id = workflow.ID
-      }
-      state.dcResistanceFieldDef = DCResistanceFieldsDef
-
       // 局放 partialDischarge
       try {
         const partialDischarges = await PartialDischarge.getByWorkflowId(workflow.ID)
@@ -189,9 +172,6 @@ export default defineComponent({
         state.partialDischarge.workflow_id = workflow.ID
       }
       state.partialDischargeFieldDef = PartialDischargeFieldsDef
-
-      const voltageCurrentNewList = await VoltageCurrent.getByWorkflowId(workflow.ID)
-      const voltageRatioNewList = await VoltageRatioNew.getByWorkflowId(workflow.ID)
 
       // // 噪声 noise
       // try {
@@ -250,24 +230,6 @@ export default defineComponent({
       } else {
         console.log(`result.insertId = ${result.insertId}`)
         ElMessage.success('提交成功！')
-      }
-    }
-
-    const onDCResistanceEditDone = async (value) => {
-      state.dcResistance = value
-      let update = true
-      try {
-        const items = await DCResistance.getByWorkflowId(workflow.ID)
-        if (items.length != 1) {
-          update = false
-        }
-      } catch (e) {
-        update = false
-      }
-      if (update) {
-        DCResistance.updateDb(state.dcResistance, insertCallback)
-      } else {
-        DCResistance.insertDb(state.dcResistance, insertCallback)
       }
     }
 
@@ -401,6 +363,7 @@ export default defineComponent({
       await printWorkflow(workflow, (success: boolean) => {
         if (state.noise == null) {
           ElMessage.warning('噪声测试数据不存在！')
+          printing.value = false
           return
         }
         printing.value = false
@@ -436,7 +399,6 @@ export default defineComponent({
       goBack,
       genReport,
       genSound,
-      onDCResistanceEditDone,
       onInsulationEditDone,
       onPressureEditDone,
       onNoiseEditDone,
