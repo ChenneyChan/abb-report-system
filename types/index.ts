@@ -52,6 +52,10 @@ export class TestingReports {
   pressure?: PressureDef
   voltageRatio?: VoltageRatioDef
   noise?: NoiseDef
+  extend?: {
+    value1?: number
+    value2?: number
+  }
 }
 
 export interface FaltalRecord {
