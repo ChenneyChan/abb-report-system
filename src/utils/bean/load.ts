@@ -36,40 +36,40 @@ export class LoadDef {
   fuk: number //  高压对低压1、2负载试验阻抗电压
   dyyd: number //  高压对低压1、2负载试验阻抗电压余度
   fsyd: number //  高压对低压1、2负载试验损耗余度
-  fuab_1: string //  高压对低压1负载试验ab相电压
-  fubc_1: string //  高压对低压1负载试验bc相电压
-  fuca_1: string //  高压对低压1负载试验ca相电压
-  fuabc_1: string //  高压对低压1负载试验三相平均电压
-  fia_1: string //  高压对低压1负载试验a相电流
-  fib_1: string //  高压对低压1负载试验b相电流
-  fic_1: string //  高压对低压1负载试验c相电流
-  fiabc_1: string //  高压对低压1负载试验三相平均电流
-  fp1_1: string //  高压对低压1负载试验a相损耗
-  fp2_1: string //  高压对低压1负载试验b相损耗
-  fp3_1: string //  高压对低压1负载试验c相损耗
-  fp_1: string //  高压对低压1负载试验总损耗
-  fpj1_1: string //  高压对低压1校正到额定电流时损耗
-  fpj2_1: string //  高压对低压1校正到参考温度时损耗
-  fuk_1: string //  高压对低压1负载试验阻抗电压
-  dyyd_1: string //  高压对低压1负载试验阻抗电压余度
-  fsyd_1: string //  高压对低压1负载试验损耗余度
-  fuab_2: string //  高压对低压2负载试验ab相电压
-  fubc_2: string //  高压对低压2负载试验bc相电压
-  fuca_2: string //  高压对低压2负载试验ca相电压
-  fuabc_2: string //  高压对低压2负载试验三相平均电压
-  fia_2: string //  高压对低压2负载试验a相电流
-  fib_2: string //  高压对低压2负载试验b相电流
-  fic_2: string //  高压对低压2负载试验c相电流
-  fiabc_2: string //  高压对低压2负载试验三相平均电流
-  fp1_2: string //  高压对低压2负载试验a相损耗
-  fp2_2: string //  高压对低压2负载试验b相损耗
-  fp3_2: string //  高压对低压2负载试验c相损耗
-  fp_2: string //  高压对低压2负载试验总损耗
-  fpj1_2: string //  高压对低压2校正到额定电流时损耗
-  fpj2_2: string //  高压对低压2校正到参考温度时损耗
-  fuk_2: string //  高压对低压2负载试验阻抗电压
-  dyyd_2: string //  高压对低压2负载试验阻抗电压余度
-  fsyd_2: string //  高压对低压2负载试验损耗余度
+  fuab_1: number //  高压对低压1负载试验ab相电压
+  fubc_1: number //  高压对低压1负载试验bc相电压
+  fuca_1: number //  高压对低压1负载试验ca相电压
+  fuabc_1: number //  高压对低压1负载试验三相平均电压
+  fia_1: number //  高压对低压1负载试验a相电流
+  fib_1: number //  高压对低压1负载试验b相电流
+  fic_1: number //  高压对低压1负载试验c相电流
+  fiabc_1: number //  高压对低压1负载试验三相平均电流
+  fp1_1: number //  高压对低压1负载试验a相损耗
+  fp2_1: number //  高压对低压1负载试验b相损耗
+  fp3_1: number //  高压对低压1负载试验c相损耗
+  fp_1: number //  高压对低压1负载试验总损耗
+  fpj1_1: number //  高压对低压1校正到额定电流时损耗
+  fpj2_1: number //  高压对低压1校正到参考温度时损耗
+  fuk_1: number //  高压对低压1负载试验阻抗电压
+  dyyd_1: number //  高压对低压1负载试验阻抗电压余度
+  fsyd_1: number //  高压对低压1负载试验损耗余度
+  fuab_2: number //  高压对低压2负载试验ab相电压
+  fubc_2: number //  高压对低压2负载试验bc相电压
+  fuca_2: number //  高压对低压2负载试验ca相电压
+  fuabc_2: number //  高压对低压2负载试验三相平均电压
+  fia_2: number //  高压对低压2负载试验a相电流
+  fib_2: number //  高压对低压2负载试验b相电流
+  fic_2: number //  高压对低压2负载试验c相电流
+  fiabc_2: number //  高压对低压2负载试验三相平均电流
+  fp1_2: number //  高压对低压2负载试验a相损耗
+  fp2_2: number //  高压对低压2负载试验b相损耗
+  fp3_2: number //  高压对低压2负载试验c相损耗
+  fp_2: number //  高压对低压2负载试验总损耗
+  fpj1_2: number //  高压对低压2校正到额定电流时损耗
+  fpj2_2: number //  高压对低压2校正到参考温度时损耗
+  fuk_2: number //  高压对低压2负载试验阻抗电压
+  dyyd_2: number //  高压对低压2负载试验阻抗电压余度
+  fsyd_2: number //  高压对低压2负载试验损耗余度
   fpr: string // 电阻损耗
   fpr1: string // 容量1下的电阻损耗
   fpr2: string // 容量2下的电阻损耗
