@@ -135,37 +135,6 @@ CREATE TABLE IF NOT EXISTS `pressureRecord` (
   )ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 
-
-CREATE TABLE IF NOT EXISTS `voltageRatioRecord` (
-  `workflow_id` VARCHAR(16) NOT NULL,
- `fjdy1` VARCHAR(16), `fjdy2` VARCHAR(16), `fjdy3` VARCHAR(16), `fjdy4` VARCHAR(16), `fjdy5` VARCHAR(16), `fjdy6` VARCHAR(16), `fjdy7` VARCHAR(16), `fjdy8` VARCHAR(16), `fjdy9` VARCHAR(16),
- `bz1` VARCHAR(16), `bz2` VARCHAR(16), `bz3` VARCHAR(16), `bz4` VARCHAR(16), `bz5` VARCHAR(16), `bz6` VARCHAR(16), `bz7` VARCHAR(16), `bz8` VARCHAR(16), `bz9` VARCHAR(16),
- `wca1` VARCHAR(16), `wcb1` VARCHAR(16), `wcc1` VARCHAR(16), `wca2` VARCHAR(16), `wcb2` VARCHAR(16), `wcc2` VARCHAR(16), `wca3` VARCHAR(16), `wcb3` VARCHAR(16), `wcc3` VARCHAR(16),
- `wca4` VARCHAR(16), `wcb4` VARCHAR(16), `wcc4` VARCHAR(16), `wca5` VARCHAR(16), `wcb5` VARCHAR(16), `wcc5` VARCHAR(16), `wca6` VARCHAR(16), `wcb6` VARCHAR(16), `wcc6` VARCHAR(16),
- `wca7` VARCHAR(16), `wcb7` VARCHAR(16), `wcc7` VARCHAR(16), `wca8` VARCHAR(16), `wcb8` VARCHAR(16), `wcc8` VARCHAR(16), `wca9` VARCHAR(16), `wcb9` VARCHAR(16), `wcc9` VARCHAR(16),
- `fjdy1_2` VARCHAR(16), `fjdy2_2` VARCHAR(16), `fjdy3_2` VARCHAR(16), `fjdy4_2` VARCHAR(16), `fjdy5_2` VARCHAR(16), `fjdy6_2` VARCHAR(16), `fjdy7_2` VARCHAR(16), `fjdy8_2` VARCHAR(16), `fjdy9_2` VARCHAR(16),
- `bz1_2` VARCHAR(16), `bz2_2` VARCHAR(16), `bz3_2` VARCHAR(16), `bz4_2` VARCHAR(16), `bz5_2` VARCHAR(16), `bz6_2` VARCHAR(16), `bz7_2` VARCHAR(16), `bz8_2` VARCHAR(16), `bz9_2` VARCHAR(16),
- `wca1_2` VARCHAR(16), `wcb1_2` VARCHAR(16), `wcc1_2` VARCHAR(16), `wca2_2` VARCHAR(16), `wcb2_2` VARCHAR(16), `wcc2_2` VARCHAR(16), `wca3_2` VARCHAR(16), `wcb3_2` VARCHAR(16), `wcc3_2` VARCHAR(16),
- `wca4_2` VARCHAR(16), `wcb4_2` VARCHAR(16), `wcc4_2` VARCHAR(16), `wca5_2` VARCHAR(16), `wcb5_2` VARCHAR(16), `wcc5_2` VARCHAR(16), `wca6_2` VARCHAR(16), `wcb6_2` VARCHAR(16), `wcc6_2` VARCHAR(16),
- `wca7_2` VARCHAR(16), `wcb7_2` VARCHAR(16), `wcc7_2` VARCHAR(16), `wca8_2` VARCHAR(16), `wcb8_2` VARCHAR(16), `wcc8_2` VARCHAR(16), `wca9_2` VARCHAR(16), `wcb9_2` VARCHAR(16), `wcc9_2` VARCHAR(16),
- `ljz1` VARCHAR(16), `ljz2` VARCHAR(16),
-  PRIMARY KEY (`workflow_id`),
-  FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
-  )ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
-
-
-CREATE TABLE IF NOT EXISTS `dcResistanceRecord` (
-  `workflow_id` VARCHAR(16) NOT NULL,
-  `tappingPosition` VARCHAR(16) NOT NULL,
-  `AB` FLOAT,
-  `BC` FLOAT,
-  `CA` FLOAT,
-  `temperature` FLOAT,
-  PRIMARY KEY (`workflow_id`, `tappingPosition`),
-  FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
-  )ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
 CREATE TABLE IF NOT EXISTS `partialDischargeRecord` (
   `workflow_id` VARCHAR(16) NOT NULL,
   `pca18` FLOAT,
@@ -177,7 +146,6 @@ CREATE TABLE IF NOT EXISTS `partialDischargeRecord` (
   PRIMARY KEY (`workflow_id`),
   FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
   )ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
 
 
 CREATE TABLE IF NOT EXISTS `noiseRecord` (
