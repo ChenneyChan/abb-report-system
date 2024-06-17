@@ -164,7 +164,7 @@ function update(workflow: WorkflowDef, isNew: boolean): Promise<OkPacket> {
             'TotalLosses145S = ?, TotalLosses145D = ?, ImpedanceS = ?, ImpedanceD = ?, NoLoadCurrentS = ?, NoLoadCurrentD = ?, ' +
             'RatedVoltageInterval = ?, Remark = ?, RefTemperature = ?, WorkflowType = ?, FatalMark = ?, HVMaterial = ?, LVMaterial = ?, SoundPowerLevel = ?, ' +
             'RatedPower1 = ?, RatedPower2 = ?, RatedVoltageYv = ?, RatedCurrentYv = ?, ResistanceAO2 = ?, ResistanceBO2 = ?, ResistanceCO2 = ?, ResistanceYW = ?, ImpedanceYS = ?, ' +
-            'Coolant = ?, FanMode = ?, Flow = ?, K2 = ?, BackpackPower = ?, TempRiseReference = ?, ExternalCirculation = ?, FirstTempRise = ?, BackpackPerformance = ?'
+            'Coolant = ?, FanMode = ?, Flow = ?, K2 = ?, BackpackPower = ?, TempRiseReference = ?, ExternalCirculation = ?, FirstTempRise = ?, BackpackPerformance = ?' +
           ' WHERE ID = ?'
           addSqlParams = [
             workflow.RatedPower,
@@ -240,7 +240,6 @@ function update(workflow: WorkflowDef, isNew: boolean): Promise<OkPacket> {
             workflow.ID
           ]
         }
-
         connection.query(addSql, addSqlParams, function (err: MysqlError | null, result: OkPacket) {
           connection.release()
           if (err) {
