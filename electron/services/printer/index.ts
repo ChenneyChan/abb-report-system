@@ -3,8 +3,6 @@ import { tmpdir } from 'os'
 import { exec, ExecException } from 'child_process'
 import path from 'path'
 import { FaltalRecord, TestingReports } from '../../../types'
-import XlsxTemplate from 'xlsx-template'
-import xlsx  from 'node-xlsx'
 
 // const templateFilePath = ''
 const templateFolderPath = path.join(process.cwd(), '/extraResources')
@@ -103,34 +101,11 @@ const processData = (values: TestingReports) => {
   }
 }
 
-const jsonToExcel = (values: any, inFile: string, sheet: number | string, outFile: string) => {
-  // Load an XLSX file into memory
-  const data = fs.readFileSync(inFile)
-  console.log('open source file success')
-
-  // 将模板文件内容加载到 XlsxTemplate 实例中
-  const template = new XlsxTemplate(data);
-
-  console.log('done load template')
-
-  // Replacements take place on first sheet
-  const sheetNumber = sheet
-
-  // 替换模板中的标记（这里假设模板中有 {{title}} 和 {{rows}})
-  template.substitute(sheetNumber, values)
-
-  // 生成填充数据后的工作簿
-  const filledBuffer = template.generate({type: 'blob'});
-
-  // Write to xlsx file
-  fs.writeFileSync(outFile, filledBuffer);
-}
-
 function writeSourceRecord(json: string) {
-  const file = tmpdir + '\\' + '__temp__source_data__.xlsx'
+  const file = tmpdir + '\\' + '__temp__source_data__.json'
   const obj = JSON.parse(json) as TestingReports
   const is_dlv = obj.workflow.WorkflowType === '双低压' || obj.workflow.WorkflowType === '三绕组'
-  const template_file = is_dlv ? 'source_data_dlv_template.xlsx' : 'source_data_template.xlsx'
+  // const template_file = is_dlv ? 'source_data_dlv_template.xlsx' : 'source_data_template.xlsx'
 
   if (is_dlv) {
     const workflow = obj.workflow
@@ -145,12 +120,12 @@ function writeSourceRecord(json: string) {
   }
   // 对数据做一下处理
   processData(obj)
-
-  try {
-    jsonToExcel(obj, path.join(templateFolderPath, 'templates', template_file), 1, file)
-  } catch(err) {
-    console.log(`export xlsx error ${err}`)
-  }
+  fs.writeFileSync(file, JSON.stringify(obj), {})
+  // try {
+  //   jsonToExcel(obj, path.join(templateFolderPath, 'templates', template_file), 1, file)
+  // } catch(err) {
+  //   console.log(`export xlsx error ${err}`)
+  // }
   return file
 }
 
@@ -187,7 +162,24 @@ export function printWorkflow(workflowJsonString: string, callback: (error?: any
 export function exportFatalRecords(fatals: FaltalRecord[], outFile: string) {
   try {
     console.log(`exportFatalRecords, out = ${outFile}`)
-    jsonToExcel({ fatals }, path.join(templateFolderPath, 'templates', 'fatal_records_template.xlsx'), 1, outFile)
+    // jsonToExcel({ fatals }, path.join(templateFolderPath, 'templates', 'fatal_records_template.xlsx'), 1, outFile)
+
+    const file = tmpdir + '\\' + '__temp__fatal_records__.json'
+    console.log(`save json to file : ${file}`)
+
+    fs.writeFileSync(file, JSON.stringify({ fatals }), {})
+    const executablePath = path.join(process.cwd(), 'extraResources', 'workflow-printer', 'FrameworkExcel.exe')
+
+    const cmd = executablePath + ' exportFatalRecords ' + file + ' ' + outFile
+    exec(cmd, (err: ExecException) => {
+      if (err) {
+        console.log(err)
+        // callback(err, false)
+      } else {
+        // callback(null, true)
+      }
+    })
+
     return true
   } catch {
     return false
