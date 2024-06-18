@@ -8,6 +8,8 @@ import { PressureDef } from '@renderer/utils/bean/pressure'
 import { VoltageRatioDef } from '@renderer/utils/bean/voltage-ratio'
 import { WorkflowDef } from '@renderer/types'
 import { NoiseDef } from '@renderer/utils/bean/noise'
+import { CommonTempRiseConfigDef } from '@renderer/utils/bean/common-temp-rise-config'
+import { CommonTempRiseTestRecordDef } from '@renderer/utils/bean/common-temp-rise-record'
 
 export interface ReportEventData {
   template: string
@@ -69,4 +71,10 @@ export interface FaltalRecord {
 export interface SoundReport {
   workflow: WorkflowDef
   noise: NoiseDef
+}
+
+export interface CommTempRiseReport {
+  workflow: WorkflowDef
+  testInfo: CommonTempRiseConfigDef
+  testRecordInfo: CommonTempRiseTestRecordDef[]
 }

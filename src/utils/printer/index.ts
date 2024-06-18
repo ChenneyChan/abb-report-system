@@ -3,7 +3,7 @@ import { Insulation } from '../bean/insulation'
 import { PartialDischarge } from '../bean/partial-discharge'
 import { Pressure } from '../bean/pressure'
 import { getLogger } from '../logger'
-import { FaltalRecord, ReportEventData, SoundReport, TestingReports } from '../../../types'
+import { CommTempRiseReport, FaltalRecord, ReportEventData, SoundReport, TestingReports } from '../../../types'
 import { assignValueToReports, directResistanceConvert, inductionConvert, loadConvert, noLoadConvert, voltageRatioConvert } from '@renderer/utils/dataProcessor'
 import { VoltageCurrent } from '../bean/voltage-current'
 import { VoltageRatioNew } from '../bean/voltage-ratio-new'
@@ -91,4 +91,15 @@ export function printSound(data: SoundReport, callback: (success: boolean) => vo
     callback(true)
   })
   ipcRenderer.send('m-event-print-sound', JSON.stringify(data))
+}
+
+export function exportCommTempRise(data: CommTempRiseReport, callback: (success: boolean) => void) {
+  console.log(`print commTempRise for workflow-id ${data.workflow?.ID}`)
+  // listen for replay
+  ipcRenderer.once('m-event-comm-temp-rise-reply', (event, arg) => {
+    logger.info(`print result = ${arg}`)
+    console.log(arg)
+    callback(true)
+  })
+  ipcRenderer.send('m-event-comm-temp-rise', JSON.stringify(data))
 }

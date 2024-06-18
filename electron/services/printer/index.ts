@@ -2,7 +2,7 @@ import fs from 'fs'
 import { tmpdir } from 'os'
 import { exec, ExecException } from 'child_process'
 import path from 'path'
-import { FaltalRecord, TestingReports } from '../../../types'
+import { CommTempRiseReport, FaltalRecord, TestingReports } from '../../../types'
 
 // const templateFilePath = ''
 const templateFolderPath = path.join(process.cwd(), '/extraResources')
@@ -200,6 +200,34 @@ export function printSound(data: string, callback: (error?: any, success?: boole
     const executablePath = path.join(process.cwd(), 'extraResources', 'workflow-printer', 'FrameworkExcel.exe')
 
     const cmd = executablePath + ' ' + file + ' NULL_FOR_SOUND'
+    exec(cmd, (err: ExecException) => {
+      if (err) {
+        console.log(err)
+        callback(err, false)
+      } else {
+        callback(null, true)
+      }
+    })
+  } catch (err) {
+    console.log(`fail to write json file ${err}`)
+    callback(err, false)
+  }
+}
+
+export function exportCommonTempRise(data: string, callback: (error?: any, success?: boolean) => void) {
+  console.log('exportCommonTempRise')
+
+  const file = tmpdir + '\\' + '__temp__com__temp__rise__.json'
+  console.log(`save json to file : ${file}`)
+
+  const json = data
+  try {
+    fs.writeFileSync(file, json, {})
+    console.log('save to json file success')
+
+    const executablePath = path.join(process.cwd(), 'extraResources', 'workflow-printer', 'FrameworkExcel.exe')
+
+    const cmd = executablePath + ' ' + file + ' NULL_FOR_COMMON_TEMP_RISE'
     exec(cmd, (err: ExecException) => {
       if (err) {
         console.log(err)

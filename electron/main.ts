@@ -8,8 +8,8 @@ import remote from "@electron/remote/main"
 import dataToXlsx from './services/xlsx'
 import { loadConfig, writeConfig } from './config-manager'
 import { IpcMainEvent } from 'electron/main'
-import { exportFatalRecords, printSound, printWorkflow } from './services/printer'
-import { ConfigDef, FaltalRecord, ReportEventData, ReportEventResult, SoundReport } from '../types'
+import { exportCommonTempRise, exportFatalRecords, printSound, printWorkflow } from './services/printer'
+import { CommTempRiseReport, ConfigDef, FaltalRecord, ReportEventData, ReportEventResult, SoundReport } from '../types'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -95,6 +95,17 @@ function initIpc() {
         e.reply('m-event-print-sound-reply', false)
       } else {
         e.reply('m-event-print-sound-reply', success)
+      }
+    })
+  })
+
+  ipcMain.on('m-event-comm-temp-rise', async (e: IpcMainEvent, data: string) => {
+    console.log('m-event-comm-temp-rise')
+    exportCommonTempRise(data, (error, success) => {
+      if (error) {
+        e.reply('m-event-comm-temp-rise-reply', false)
+      } else {
+        e.reply('m-event-comm-temp-rise-reply', success)
       }
     })
   })

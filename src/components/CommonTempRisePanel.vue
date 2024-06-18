@@ -33,6 +33,7 @@
             @change="testingKeyChange">
             <el-option v-for="item in coolingModeOptions" :key="item.value" :label="item.value" :value="item.value" />
         </el-select>
+        <el-button type="primary" @click="handleExportData">导出常规报告试验数据</el-button>
     </div>
     <el-divider />
     <div ref="formBox">
@@ -222,7 +223,7 @@
 <script lang="ts">
 import { ExperimentDataFieldDef, WorkflowDef } from '@renderer/types';
 import { defineComponent, nextTick, onBeforeMount, onMounted, ref, watch } from 'vue'
-import { CommonTempRiseConfigFieldsDef, CommonTempRiseConfig } from '@renderer/utils/bean/common-temp-rise-config';
+import { CommonTempRiseConfigFieldsDef, CommonTempRiseConfig, CommonTempRiseConfigDef } from '@renderer/utils/bean/common-temp-rise-config';
 import { CommonTempRiseTestRecord, CommonTempRiseTestRecordDef, CommonTempRiseTestRecordFieldsDef } from '@renderer/utils/bean/common-temp-rise-record';
 import { ElMessage, ElMessageBox, TableColumnCtx } from 'element-plus';
 import { getLogger } from '@renderer/utils/logger';
@@ -232,6 +233,8 @@ import { MysqlError, OkPacket } from 'mysql';
 import { dateTimeFormat } from '@renderer/utils';
 import workflowDbOp from '@renderer/utils/database/workflow-db-op';
 import { CommonTempRiseTestResistance, CommonTempRiseTestResistanceDef, CommonTempRiseTestResistanceFieldsDef } from '@renderer/utils/bean/common-temp-rise-resistance';
+import { exportCommTempRise } from '@renderer/utils/printer';
+import { CommTempRiseReport } from '../../types';
 
 export default defineComponent({
     name: 'CommonTempRisePanel',
@@ -464,12 +467,23 @@ export default defineComponent({
             })
         }
 
+        const handleExportData = () => {
+            logger.info('handleExportData')
+            const data = {
+                workflow: workflow.value,
+                testInfo: { testing_phase: testingPhaseValue.value, testing_status: testingStatusValue.value, cooling_mode: coolingModeValue.value } as CommonTempRiseConfigDef,
+                testRecordInfo: recordData.value
+            } as CommTempRiseReport
+            exportCommTempRise(data, () => { })
+        }
+
         return {
             title, formBox, editable, beanFieldDef, recordData, workflow, tempRiseCoolResistancebeanFieldDef, tempRiseCoolResistance,
             testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions,
             coolingModeValue, coolingModeOptions, powerRecordRowDialogVisible, selectedTempRisePowerRecord, tempRiseTestRecordFieldDef,
             resistanceRecordRowDialogVisible, selectedTempRiseResistanceRecord, resistanceData, tempRiseTestResistanceFieldDef,
-            submit, testingKeyChange, timestampformatter, tempRiseRecordRowDClock, handleUpdateTempRiseRecord, handleUpdateTempRiseResistance, tempRiseResistanceRowDClock
+            submit, testingKeyChange, timestampformatter, tempRiseRecordRowDClock, handleUpdateTempRiseRecord, handleUpdateTempRiseResistance,
+            tempRiseResistanceRowDClock, handleExportData
         }
     }
 })
