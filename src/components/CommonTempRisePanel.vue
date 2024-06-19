@@ -471,8 +471,9 @@ export default defineComponent({
             logger.info('handleExportData')
             const data = {
                 workflow: workflow.value,
-                testInfo: { testing_phase: testingPhaseValue.value, testing_status: testingStatusValue.value, cooling_mode: coolingModeValue.value } as CommonTempRiseConfigDef,
-                testRecordInfo: recordData.value
+                tempRiseResistanceTestConfig: { testing_phase: testingPhaseValue.value, testing_status: testingStatusValue.value, cooling_mode: coolingModeValue.value } as CommonTempRiseConfigDef,
+                tempRiseResistanceTestRecords: recordData.value,
+                coolResistance: tempRiseCoolResistance.value
             } as CommTempRiseReport
             exportCommTempRise(data, () => { })
         }

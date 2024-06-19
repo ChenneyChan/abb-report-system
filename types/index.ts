@@ -10,6 +10,7 @@ import { WorkflowDef } from '@renderer/types'
 import { NoiseDef } from '@renderer/utils/bean/noise'
 import { CommonTempRiseConfigDef } from '@renderer/utils/bean/common-temp-rise-config'
 import { CommonTempRiseTestRecordDef } from '@renderer/utils/bean/common-temp-rise-record'
+import { TempRiseCoolResistanceDef } from '@renderer/utils/bean/temp-rise-cool-resistance'
 
 export interface ReportEventData {
   template: string
@@ -75,6 +76,7 @@ export interface SoundReport {
 
 export interface CommTempRiseReport {
   workflow: WorkflowDef
-  testInfo: CommonTempRiseConfigDef
-  testRecordInfo: CommonTempRiseTestRecordDef[]
+  tempRiseResistanceTestConfig: CommonTempRiseConfigDef
+  tempRiseResistanceTestRecords: CommonTempRiseTestRecordDef[]
+  coolResistance: TempRiseCoolResistanceDef
 }
