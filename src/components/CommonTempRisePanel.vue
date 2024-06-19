@@ -151,7 +151,7 @@
             </div>
         </el-tab-pane>
 
-        <el-tab-pane label="温升电阻数据">
+        <el-tab-pane label="负载热电阻">
             <div class="key-field">
                 <el-table :data="resistanceData" style="width: 100%" @row-dblclick="tempRiseResistanceRowDClock">
                     <!-- <el-table-column :prop="field.name" :label="field.routine_desc" width="100" v-show="!field.key"  v-for="(field, index) in tempRiseTestResistanceFieldDef"/> -->
@@ -362,11 +362,16 @@ export default defineComponent({
             { value: 10, label: 10 },
         ])
 
+        var currentTempRisePowerConfig: CommonTempRiseConfigDef = null
+        var currentTempRiseResistanceConfig: CommonTempRiseConfigDef = null
+
         const updatePowerRecords = async () => {
             var _vs = await CommonTempRiseConfig.getByKey(workflow.value.ID, testingPhaseValue.value, testingStatusValue.value, testingIndexValue.value, coolingModeValue.value, 1)
             if (_vs == null || _vs.length == 0) {
                 recordData.value = null
+                currentTempRisePowerConfig = null
             } else {
+                currentTempRisePowerConfig = _vs[0]
                 CommonTempRiseTestRecord.getById(_vs[0].ID).then((v) => {
                     recordData.value = v
                     for (var item of recordData.value) {
@@ -383,7 +388,9 @@ export default defineComponent({
             var _vs = await CommonTempRiseConfig.getByKey(workflow.value.ID, testingPhaseValue.value, testingStatusValue.value, testingIndexValue.value, coolingModeValue.value, 2)
             if (_vs == null || _vs.length == 0) {
                 resistanceData.value = null
+                currentTempRiseResistanceConfig = null
             } else {
+                currentTempRiseResistanceConfig = _vs[0]
                 CommonTempRiseTestResistance.getById(_vs[0].ID).then((v) => {
                     resistanceData.value = v
                 })
@@ -467,12 +474,16 @@ export default defineComponent({
             })
         }
 
-        const handleExportData = () => {
+        const handleExportData = async () => {
             logger.info('handleExportData')
+            var configs = await CommonTempRiseConfig.getByWorkflowId(workflow.value.ID)
+            var testValues = await CommonTempRiseTestRecord.getByWorkflowId(workflow.value.ID)
             const data = {
                 workflow: workflow.value,
-                tempRiseResistanceTestConfig: { testing_phase: testingPhaseValue.value, testing_status: testingStatusValue.value, cooling_mode: coolingModeValue.value } as CommonTempRiseConfigDef,
-                tempRiseResistanceTestRecords: recordData.value,
+                currentTempRiseResistanceConfig: currentTempRiseResistanceConfig,
+                currentTempRisePowerConfig: currentTempRisePowerConfig,
+                tempRiseResistanceTestConfigs: configs,
+                tempRiseResistanceTestRecords: testValues,
                 coolResistance: tempRiseCoolResistance.value
             } as CommTempRiseReport
             exportCommTempRise(data, () => { })

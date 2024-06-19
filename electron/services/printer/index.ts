@@ -2,7 +2,7 @@ import fs from 'fs'
 import { tmpdir } from 'os'
 import { exec, ExecException } from 'child_process'
 import path from 'path'
-import { CommTempRiseReport, FaltalRecord, TestingReports } from '../../../types'
+import { FaltalRecord, TestingReports } from '../../../types'
 
 // const templateFilePath = ''
 const templateFolderPath = path.join(process.cwd(), '/extraResources')

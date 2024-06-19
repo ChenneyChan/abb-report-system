@@ -76,7 +76,9 @@ export interface SoundReport {
 
 export interface CommTempRiseReport {
   workflow: WorkflowDef
-  tempRiseResistanceTestConfig: CommonTempRiseConfigDef
+  currentTempRisePowerConfig: CommonTempRiseConfigDef
+  currentTempRiseResistanceConfig: CommonTempRiseConfigDef
+  tempRiseResistanceTestConfigs: CommonTempRiseConfigDef[]
   tempRiseResistanceTestRecords: CommonTempRiseTestRecordDef[]
   coolResistance: TempRiseCoolResistanceDef
 }

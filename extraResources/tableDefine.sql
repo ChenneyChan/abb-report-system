@@ -293,6 +293,7 @@ CREATE TABLE `commonTempRiseTestRecord` (
     `WindingBTemperature` FLOAT,
     `WindingCTemperature` FLOAT,
     `CoreTemperature` FLOAT,
+    `workflow_id` VARCHAR(16),
     PRIMARY KEY (`ID`, `Timestamp`),
     FOREIGN KEY (`ID`) REFERENCES `commonTempRiseConfigRecord`(`ID`) on update cascade on delete cascade
 )ENGINE=InnoDB DEFAULT CHARSET=utf8;

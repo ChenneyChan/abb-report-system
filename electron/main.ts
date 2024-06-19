@@ -9,7 +9,7 @@ import dataToXlsx from './services/xlsx'
 import { loadConfig, writeConfig } from './config-manager'
 import { IpcMainEvent } from 'electron/main'
 import { exportCommonTempRise, exportFatalRecords, printSound, printWorkflow } from './services/printer'
-import { CommTempRiseReport, ConfigDef, FaltalRecord, ReportEventData, ReportEventResult, SoundReport } from '../types'
+import { ConfigDef, FaltalRecord, ReportEventData, ReportEventResult, SoundReport } from '../types'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 

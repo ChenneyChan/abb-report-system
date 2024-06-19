@@ -28,6 +28,7 @@ export class CommonTempRiseTestRecordDef {
   WindingBTemperature: number
   WindingCTemperature: number
   CoreTemperature: number
+  workflow_id: string
 }
 
 /**
@@ -56,6 +57,7 @@ export const CommonTempRiseTestRecordFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'AmbientBTemperature', routine_desc: '环境温度B', hv_spc_desc: '环境温度B', dlv_desc: '环境温度B', key: false },
   { name: 'AmbientCTemperature', routine_desc: '环境温度C', hv_spc_desc: '环境温度C', dlv_desc: '环境温度C', key: false },
   { name: 'AmbientDTemperature', routine_desc: '环境温度D', hv_spc_desc: '环境温度D', dlv_desc: '环境温度D', key: false },
+  { name: 'workflow_id', routine_desc: 'none', hv_spc_desc: 'none', dlv_desc: 'none', key: false },
 ]
 
 /**
@@ -102,5 +104,9 @@ export class CommonTempRiseTestRecord {
 
   static getById(id: string): Promise<CommonTempRiseTestRecordDef[]> {
     return this.dbOp.query(`ID = "${id}"`)
+  }
+
+  static getByWorkflowId(id: string): Promise<CommonTempRiseTestRecordDef[]> {
+    return this.dbOp.query(`workflow_id = "${id}"`)
   }
 }
