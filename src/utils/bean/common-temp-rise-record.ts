@@ -28,6 +28,16 @@ export class CommonTempRiseTestRecordDef {
   WindingBTemperature: number
   WindingCTemperature: number
   CoreTemperature: number
+  Outlet1: number
+  Outlet2: number
+  Outlet3: number
+  Outlet4: number
+  Outlet5: number
+  Outlet6: number
+  Inlet1: number
+  Inlet2: number
+  Inlet3: number
+  TopTemperature: number
   workflow_id: string
 }
 
@@ -57,6 +67,17 @@ export const CommonTempRiseTestRecordFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'AmbientBTemperature', routine_desc: '环境温度B', hv_spc_desc: '环境温度B', dlv_desc: '环境温度B', key: false },
   { name: 'AmbientCTemperature', routine_desc: '环境温度C', hv_spc_desc: '环境温度C', dlv_desc: '环境温度C', key: false },
   { name: 'AmbientDTemperature', routine_desc: '环境温度D', hv_spc_desc: '环境温度D', dlv_desc: '环境温度D', key: false },
+
+  { name: 'Outlet1', routine_desc: '罩壳出风口温度1', hv_spc_desc: '罩壳出风口温度1', dlv_desc: '罩壳出风口温度1', key: false },
+  { name: 'Outlet2', routine_desc: '罩壳出风口温度2', hv_spc_desc: '罩壳出风口温度2', dlv_desc: '罩壳出风口温度2', key: false },
+  { name: 'Outlet3', routine_desc: '罩壳出风口温度3', hv_spc_desc: '罩壳出风口温度3', dlv_desc: '罩壳出风口温度3', key: false },
+  { name: 'Outlet4', routine_desc: '罩壳出风口温度4', hv_spc_desc: '罩壳出风口温度4', dlv_desc: '罩壳出风口温度4', key: false },
+  { name: 'Outlet5', routine_desc: '罩壳出风口温度5', hv_spc_desc: '罩壳出风口温度5', dlv_desc: '罩壳出风口温度5', key: false },
+  { name: 'Outlet6', routine_desc: '罩壳出风口温度6', hv_spc_desc: '罩壳出风口温度6', dlv_desc: '罩壳出风口温度6', key: false },
+  { name: 'Inlet1', routine_desc: '罩壳进风口温度1', hv_spc_desc: '罩壳进风口温度1', dlv_desc: '罩壳进风口温度1', key: false },
+  { name: 'Inlet2', routine_desc: '罩壳进风口温度2', hv_spc_desc: '罩壳进风口温度2', dlv_desc: '罩壳进风口温度2', key: false },
+  { name: 'Inlet3', routine_desc: '罩壳进风口温度3', hv_spc_desc: '罩壳进风口温度3', dlv_desc: '罩壳进风口温度3', key: false },
+  { name: 'TopTemperature', routine_desc: '罩壳顶部温度', hv_spc_desc: '罩壳顶部温度', dlv_desc: '罩壳顶部温度', key: false },
   { name: 'workflow_id', routine_desc: 'none', hv_spc_desc: 'none', dlv_desc: 'none', key: false },
 ]
 

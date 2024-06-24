@@ -122,18 +122,20 @@
             <div class="key-field">
                 <el-table :data="recordData" style="width: 100%" @row-dblclick="tempRiseRecordRowDClock">
                     <el-table-column prop="Timestamp" label="时间戳" width="180" />
-                    <el-table-column label="电压数据">
+                    <el-table-column label="电压数据" v-if="coolingModeValue != 'AFWF'">
                         <el-table-column prop="ua" label="A相" width="100" />
                         <el-table-column prop="ub" label="B相" width="100" />
                         <el-table-column prop="uc" label="C相" width="100" />
                         <el-table-column prop="u3" label="平均" width="100" />
                     </el-table-column>
-                    <el-table-column label="电流数据">
+                    <el-table-column label="电流数据" v-if="coolingModeValue != 'AFWF'">
                         <el-table-column prop="ia" label="A相" width="100" />
                         <el-table-column prop="ib" label="B相" width="100" />
                         <el-table-column prop="ic" label="C相" width="100" />
                         <el-table-column prop="i3" label="平均" width="100" />
                     </el-table-column>
+                    <el-table-column prop="u3" label="平均电压" width="100" v-if="coolingModeValue === 'AFWF'"/>
+                    <el-table-column prop="i3" label="平均电流" width="100" v-if="coolingModeValue === 'AFWF'"/>
                     <el-table-column prop="p3" label="总损耗" width="100" />
                     <el-table-column label="绕组温度">
                         <el-table-column prop="WindingATemperature" label="A" width="100" />
@@ -141,12 +143,26 @@
                         <el-table-column prop="WindingCTemperature" label="C" width="100" />
                     </el-table-column>
                     <el-table-column prop="CoreTemperature" label="铁心温度" width="100" />
-                    <el-table-column label="环境温度">
+                    <el-table-column label="环境温度" v-if="coolingModeValue != 'AFWF'">
                         <el-table-column prop="AmbientATemperature" label="A" width="100" />
                         <el-table-column prop="AmbientBTemperature" label="B" width="100" />
                         <el-table-column prop="AmbientCTemperature" label="C" width="100" />
                         <el-table-column prop="AmbientDTemperature" label="D" width="100" />
                     </el-table-column>
+                    <el-table-column label="罩壳出风口温度" v-if="coolingModeValue === 'AFWF'">
+                        <el-table-column prop="Outlet1" label="1" width="100" />
+                        <el-table-column prop="Outlet2" label="2" width="100" />
+                        <el-table-column prop="Outlet3" label="3" width="100" />
+                        <el-table-column prop="Outlet4" label="4" width="100" />
+                        <el-table-column prop="Outlet5" label="5" width="100" />
+                        <el-table-column prop="Outlet6" label="6" width="100" />
+                    </el-table-column>
+                    <el-table-column label="罩壳进风口温度" v-if="coolingModeValue === 'AFWF'">
+                        <el-table-column prop="Inlet1" label="1" width="100" />
+                        <el-table-column prop="Inlet2" label="2" width="100" />
+                        <el-table-column prop="Inlet3" label="3" width="100" />
+                    </el-table-column>
+                    <el-table-column prop="TopTemperature" label="罩壳顶部温度" width="100" v-if="coolingModeValue === 'AFWF'"/>
                 </el-table>
             </div>
         </el-tab-pane>
