@@ -33,7 +33,8 @@
             @change="testingKeyChange">
             <el-option v-for="item in coolingModeOptions" :key="item.value" :label="item.value" :value="item.value" />
         </el-select>
-        <el-button type="primary" @click="handleExportData">导出常规报告试验数据</el-button>
+        <el-button type="primary" @click="handleExportData" v-loading.fullscreen.lock="printing"
+            element-loading-text="导出中...">导出温升试验报告</el-button>
     </div>
     <el-divider />
     <div ref="formBox">
@@ -134,8 +135,8 @@
                         <el-table-column prop="ic" label="C相" width="100" />
                         <el-table-column prop="i3" label="平均" width="100" />
                     </el-table-column>
-                    <el-table-column prop="u3" label="平均电压" width="100" v-if="coolingModeValue === 'AFWF'"/>
-                    <el-table-column prop="i3" label="平均电流" width="100" v-if="coolingModeValue === 'AFWF'"/>
+                    <el-table-column prop="u3" label="平均电压" width="100" v-if="coolingModeValue === 'AFWF'" />
+                    <el-table-column prop="i3" label="平均电流" width="100" v-if="coolingModeValue === 'AFWF'" />
                     <el-table-column prop="p3" label="总损耗" width="100" />
                     <el-table-column label="绕组温度">
                         <el-table-column prop="WindingATemperature" label="A" width="100" />
@@ -162,7 +163,8 @@
                         <el-table-column prop="Inlet2" label="2" width="100" />
                         <el-table-column prop="Inlet3" label="3" width="100" />
                     </el-table-column>
-                    <el-table-column prop="TopTemperature" label="罩壳顶部温度" width="100" v-if="coolingModeValue === 'AFWF'"/>
+                    <el-table-column prop="TopTemperature" label="罩壳顶部温度" width="100"
+                        v-if="coolingModeValue === 'AFWF'" />
                 </el-table>
             </div>
         </el-tab-pane>
@@ -277,6 +279,7 @@ export default defineComponent({
         const editable = ref(false)
 
         const title = ref('常规温升')
+        const printing = ref(false)
 
         const powerRecordRowDialogVisible = ref(false)
         const resistanceRecordRowDialogVisible = ref(false)
@@ -492,6 +495,7 @@ export default defineComponent({
 
         const handleExportData = async () => {
             logger.info('handleExportData')
+            printing.value = true
             var configs = await CommonTempRiseConfig.getByWorkflowId(workflow.value.ID)
             var testValues = await CommonTempRiseTestRecord.getByWorkflowId(workflow.value.ID)
             const data = {
@@ -502,14 +506,14 @@ export default defineComponent({
                 tempRiseResistanceTestRecords: testValues,
                 coolResistance: tempRiseCoolResistance.value
             } as CommTempRiseReport
-            exportCommTempRise(data, () => { })
+            exportCommTempRise(data, () => { printing.value = false })
         }
 
         return {
             title, formBox, editable, beanFieldDef, recordData, workflow, tempRiseCoolResistancebeanFieldDef, tempRiseCoolResistance,
             testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions,
             coolingModeValue, coolingModeOptions, powerRecordRowDialogVisible, selectedTempRisePowerRecord, tempRiseTestRecordFieldDef,
-            resistanceRecordRowDialogVisible, selectedTempRiseResistanceRecord, resistanceData, tempRiseTestResistanceFieldDef,
+            resistanceRecordRowDialogVisible, selectedTempRiseResistanceRecord, resistanceData, tempRiseTestResistanceFieldDef, printing,
             submit, testingKeyChange, timestampformatter, tempRiseRecordRowDClock, handleUpdateTempRiseRecord, handleUpdateTempRiseResistance,
             tempRiseResistanceRowDClock, handleExportData
         }
