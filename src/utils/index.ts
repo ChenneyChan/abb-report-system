@@ -134,3 +134,11 @@ export function getNumber(stringWithNumber: string): number {
   if (value && value[0]) return parseFloat(value[0])
   return null
 }
+
+export function isValidNumber(value: any): boolean {
+  return value !== null && value !== undefined && !Number.isNaN(Number(value));
+}
+
+export function numberToString(value: number): string {
+  return isValidNumber(value) ? value.toString() : ""
+}
