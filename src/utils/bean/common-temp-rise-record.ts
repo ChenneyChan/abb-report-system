@@ -38,6 +38,15 @@ export class CommonTempRiseTestRecordDef {
   Inlet2: number
   Inlet3: number
   TopTemperature: number
+  OutletWaterTemperature: number
+  InletWaterTemperature: number
+  AmbientTemperature1: number
+  AmbientTemperature2: number
+  OutletAirTemperature1: number
+  OutletAirTemperature2: number
+  OutletAirTemperature3: number
+  OutletAirTemperature4: number
+  WaterFlowRate: number
   workflow_id: string
 }
 
@@ -78,6 +87,15 @@ export const CommonTempRiseTestRecordFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'Inlet2', routine_desc: '罩壳进风口温度2', hv_spc_desc: '罩壳进风口温度2', dlv_desc: '罩壳进风口温度2', key: false },
   { name: 'Inlet3', routine_desc: '罩壳进风口温度3', hv_spc_desc: '罩壳进风口温度3', dlv_desc: '罩壳进风口温度3', key: false },
   { name: 'TopTemperature', routine_desc: '罩壳顶部温度', hv_spc_desc: '罩壳顶部温度', dlv_desc: '罩壳顶部温度', key: false },
+  { name: 'OutletWaterTemperature', routine_desc: '出水口温度', hv_spc_desc: '出水口温度', dlv_desc: '出水口温度', key: false },
+  { name: 'InletWaterTemperature', routine_desc: '进水口温度', hv_spc_desc: '进水口温度', dlv_desc: '进水口温度', key: false },
+  { name: 'AmbientTemperature1', routine_desc: '外循环环境温度1', hv_spc_desc: '外循环环境温度1', dlv_desc: '外循环环境温度1', key: false },
+  { name: 'AmbientTemperature2', routine_desc: '外循环环境温度2', hv_spc_desc: '外循环环境温度2', dlv_desc: '外循环环境温度2', key: false },
+  { name: 'OutletAirTemperature1', routine_desc: '外循环出风口温度1', hv_spc_desc: '外循环出风口温度1', dlv_desc: '外循环出风口温度1', key: false },
+  { name: 'OutletAirTemperature2', routine_desc: '外循环出风口温度2', hv_spc_desc: '外循环出风口温度2', dlv_desc: '外循环出风口温度2', key: false },
+  { name: 'OutletAirTemperature3', routine_desc: '外循环出风口温度3', hv_spc_desc: '外循环出风口温度3', dlv_desc: '外循环出风口温度3', key: false },
+  { name: 'OutletAirTemperature4', routine_desc: '外循环出风口温度4', hv_spc_desc: '外循环出风口温度4', dlv_desc: '外循环出风口温度4', key: false },
+  { name: 'WaterFlowRate', routine_desc: '冷却液流量', hv_spc_desc: '冷却液流量', dlv_desc: '冷却液流量', key: false },
   { name: 'workflow_id', routine_desc: 'none', hv_spc_desc: 'none', dlv_desc: 'none', key: false },
 ]
 

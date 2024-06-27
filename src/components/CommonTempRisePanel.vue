@@ -165,6 +165,22 @@
                     </el-table-column>
                     <el-table-column prop="TopTemperature" label="罩壳顶部温度" width="100"
                         v-if="coolingModeValue === 'AFWF'" />
+                    <el-table-column label="冷却液进出口温度" v-if="coolingModeValue === 'AFWF'">
+                        <el-table-column prop="OutletWaterTemperature" label="出水" width="100" />
+                        <el-table-column prop="InletWaterTemperature" label="回水" width="100" />
+                    </el-table-column>
+                    <el-table-column label="外循环出风口温度" v-if="coolingModeValue === 'AFWF'">
+                        <el-table-column prop="OutletAirTemperature1" label="1" width="100" />
+                        <el-table-column prop="OutletAirTemperature2" label="2" width="100" />
+                        <el-table-column prop="OutletAirTemperature3" label="3" width="100" />
+                        <el-table-column prop="OutletAirTemperature4" label="4" width="100" />
+                    </el-table-column>
+                    <el-table-column label="外循环内部环境温度" v-if="coolingModeValue === 'AFWF'">
+                        <el-table-column prop="AmbientTemperature1" label="1" width="100" />
+                        <el-table-column prop="AmbientTemperature2" label="2" width="100" />
+                    </el-table-column>
+                    <el-table-column prop="WaterFlowRate" label="冷却液流量m3/h" width="100"
+                        v-if="coolingModeValue === 'AFWF'" />
                 </el-table>
             </div>
         </el-tab-pane>
