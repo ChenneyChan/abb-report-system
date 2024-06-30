@@ -11,6 +11,7 @@ import { NoiseDef } from '@renderer/utils/bean/noise'
 import { CommonTempRiseConfigDef } from '@renderer/utils/bean/common-temp-rise-config'
 import { CommonTempRiseTestRecordDef } from '@renderer/utils/bean/common-temp-rise-record'
 import { TempRiseCoolResistanceDef } from '@renderer/utils/bean/temp-rise-cool-resistance'
+import { CommonTempRiseTestResistanceDef } from '@renderer/utils/bean/common-temp-rise-resistance'
 
 export interface ReportEventData {
   template: string
@@ -80,5 +81,6 @@ export interface CommTempRiseReport {
   currentTempRiseResistanceConfig: CommonTempRiseConfigDef
   tempRiseResistanceTestConfigs: CommonTempRiseConfigDef[]
   tempRiseResistanceTestRecords: CommonTempRiseTestRecordDef[]
+  tempRiseTestResistances: CommonTempRiseTestResistanceDef[]
   coolResistance: TempRiseCoolResistanceDef
 }

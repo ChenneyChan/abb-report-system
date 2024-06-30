@@ -61,20 +61,26 @@ export class CommonTempRiseTestResistance {
   static insertDb(bean: CommonTempRiseTestResistanceDef, callback: (err: MysqlError | null, result?: OkPacket) => void) {
     console.log('try insert to db')
 
-    this.dbOp
+    CommonTempRiseTestResistance.dbOp
       .insert(bean, CommonTempRiseTestResistanceFieldsDef)
       .then((result) => callback(null, result))
       .catch((error) => callback(error))
   }
 
   static updateDb(bean: CommonTempRiseTestResistanceDef, callback: (err: MysqlError | null, result?: OkPacket) => void) {
-    this.dbOp
+    CommonTempRiseTestResistance.dbOp
       .update(bean, CommonTempRiseTestResistanceFieldsDef)
       .then((result) => callback(null, result))
       .catch((error) => callback(error))
   }
 
   static getById(id: string): Promise<CommonTempRiseTestResistanceDef[]> {
-    return this.dbOp.query(`ID = "${id}"`)
+    return CommonTempRiseTestResistance.dbOp.query(`ID = "${id}"`)
+  }
+
+  static getByWorkflowId(id: string): Promise<CommonTempRiseTestResistanceDef[]> {
+    const sql = `select * from commontempriseconfigrecord AS S LEFT JOIN commonTempRiseTestResistance AS T ` +
+      `ON S.ID = T.ID where workflow_id = "${id}" AND testing_mode = 2`
+    return CommonBeanDbOp.queryBySql(sql)
   }
 }

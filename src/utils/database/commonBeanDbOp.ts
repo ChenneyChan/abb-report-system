@@ -50,6 +50,56 @@ class CommonBeanDbOp<T> {
     })
   }
 
+  /**
+  * query db records
+  * @param conditionKey custom condition like 'name = cheney and age = 10', or key field name
+  * @param keyValue if condition is key field name, this is non null as key field value, or this is null
+  */
+  public static queryBySql<T>(sql: string): Promise<T[]> {
+    let thiz = this
+    return new Promise((resolve, reject) => {
+      getConnectionAsync()
+        .then((connection: PoolConnection) => {
+          logger.log(`SQL ${sql}`)
+          connection.query(sql, function (error, results: T[]) {
+            connection.release()
+            if (error) {
+              reject(error)
+              return
+            }
+            logger.info(`result size ${results.length}`)
+            resolve(results)
+          })
+        })
+        .catch((err) => logger.error(`fail to connect to db`, err))
+    })
+  }
+
+  /**
+* query db records
+* @param conditionKey custom condition like 'name = cheney and age = 10', or key field name
+* @param keyValue if condition is key field name, this is non null as key field value, or this is null
+*/
+  public count(condition?: string): Promise<number> {
+    let thiz = this
+    return new Promise((resolve, reject) => {
+      getConnectionAsync()
+        .then((connection: PoolConnection) => {
+          logger.log(`count ${condition}`)
+          connection.query(`SELECT COUNT(*) AS COUNT FROM ${this.tableName} ${condition}`, function (error, results: { COUNT: number }[]) {
+            connection.release()
+            if (error) {
+              reject(error)
+              return
+            }
+            logger.info(`result size ${results.length}`)
+            resolve(results[0].COUNT)
+          })
+        })
+        .catch((err) => logger.error(`fail to connect to db`, err))
+    })
+  }
+
   public getAll(start: number | null, limit: number | null): Promise<T[]> {
     let thiz = this
     return new Promise((resolve, reject) => {

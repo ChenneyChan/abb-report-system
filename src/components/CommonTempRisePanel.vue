@@ -518,13 +518,15 @@ export default defineComponent({
             printing.value = true
             var configs = await CommonTempRiseConfig.getByWorkflowId(workflow.value.ID)
             var testValues = await CommonTempRiseTestRecord.getByWorkflowId(workflow.value.ID)
+            var tempRiseTestResistances = await CommonTempRiseTestResistance.getByWorkflowId(workflow.value.ID)
             const data = {
                 workflow: workflow.value,
                 currentTempRiseResistanceConfig: currentTempRiseResistanceConfig,
                 currentTempRisePowerConfig: currentTempRisePowerConfig,
                 tempRiseResistanceTestConfigs: configs,
                 tempRiseResistanceTestRecords: testValues,
-                coolResistance: tempRiseCoolResistance.value
+                coolResistance: tempRiseCoolResistance.value,
+                tempRiseTestResistances: tempRiseTestResistances
             } as CommTempRiseReport
             exportCommTempRise(data, () => { printing.value = false })
         }
