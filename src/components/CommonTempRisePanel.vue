@@ -33,7 +33,7 @@
             element-loading-text="导出中...">导出温升试验报告</el-button>
         <el-divider />
         <el-text>试验过程选择：</el-text>
-        <el-select v-model="testingPhaseValue" placeholder="Select" style="width: 120px; margin: 10px;"
+        <el-select v-model="testingPhaseValue" placeholder="Select" style="width: 140px; margin: 10px;"
             @change="testingKeyChange">
             <el-option v-for="item in testingPhaseOptions" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
@@ -462,6 +462,22 @@ export default defineComponent({
         onBeforeMount(() => {
             workflow.value = store.getters.workflowForRecords as WorkflowDef
             console.log('CommonTempRisePanel workflow_id = ' + workflow.value.ID)
+            if (workflow.value != null) {
+                if (workflow.value.WorkflowType === '三绕组' && workflow.value.RatedPower1 != workflow.value.RatedPower2) {
+                    testingPhaseOptions.value = [{
+                        value: '空载',
+                        label: '空载',
+                    },
+                    {
+                        value: '负载（大容量）',
+                        label: '负载（大容量）',
+                    },
+                    {
+                        value: '负载（小容量）',
+                        label: '负载（小容量）',
+                    },]
+                }
+            }
             updateCoolResistanceInfo()
             updatePowerRecords()
             updateResistanceRecords()
