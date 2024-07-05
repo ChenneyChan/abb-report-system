@@ -15,10 +15,6 @@
     </div>
     <div class="control-field">
         <el-text>试验项选择：</el-text>
-        <el-select v-model="testingPhaseValue" placeholder="Select" style="width: 120px; margin: 10px;"
-            @change="testingKeyChange">
-            <el-option v-for="item in testingPhaseOptions" :key="item.value" :label="item.label" :value="item.value" />
-        </el-select>
         <el-select v-model="testingStatusValue" placeholder="Select" style="width: 120px; margin: 10px"
             @change="testingKeyChange">
             <el-option v-for="item in testingStatusOptions" :key="item.value" :label="item.label" :value="item.value" />
@@ -35,6 +31,12 @@
         </el-select>
         <el-button type="primary" @click="handleExportData" v-loading.fullscreen.lock="printing"
             element-loading-text="导出中...">导出温升试验报告</el-button>
+        <el-divider />
+        <el-text>试验过程选择：</el-text>
+        <el-select v-model="testingPhaseValue" placeholder="Select" style="width: 120px; margin: 10px;"
+            @change="testingKeyChange">
+            <el-option v-for="item in testingPhaseOptions" :key="item.value" :label="item.label" :value="item.value" />
+        </el-select>
     </div>
     <el-divider />
     <div ref="formBox">
@@ -70,6 +72,12 @@
                     <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="相对于"
                         style="margin-bottom: 14px">
                         <el-input v-model="workflow.TempRiseRelativeTo" :disabled="false" :readonly="!editable" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12" :lg="8">
+                    <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="备注"
+                        style="margin-bottom: 14px">
+                        <el-input v-model="tempRisePowerConfigRemark" :disabled="false" :readonly="!editable" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -335,6 +343,11 @@ export default defineComponent({
                 })
             }
 
+            if (currentTempRisePowerConfig != null) {
+                currentTempRisePowerConfig.remark = tempRisePowerConfigRemark.value
+                CommonTempRiseConfig.updateDb(currentTempRisePowerConfig, (err) => { if (err) { logger.error(err) } })
+            }
+
             ctx.emit('onEditDone', "")
             editable.value = false
         }
@@ -403,14 +416,17 @@ export default defineComponent({
 
         var currentTempRisePowerConfig: CommonTempRiseConfigDef = null
         var currentTempRiseResistanceConfig: CommonTempRiseConfigDef = null
+        var tempRisePowerConfigRemark = ref<string>('')
 
         const updatePowerRecords = async () => {
             var _vs = await CommonTempRiseConfig.getByKey(workflow.value.ID, testingPhaseValue.value, testingStatusValue.value, testingIndexValue.value, coolingModeValue.value, 1)
             if (_vs == null || _vs.length == 0) {
                 recordData.value = null
                 currentTempRisePowerConfig = null
+                tempRisePowerConfigRemark.value = ''
             } else {
                 currentTempRisePowerConfig = _vs[0]
+                tempRisePowerConfigRemark.value = currentTempRisePowerConfig.remark
                 CommonTempRiseTestRecord.getById(_vs[0].ID).then((v) => {
                     recordData.value = v
                     for (var item of recordData.value) {
@@ -534,7 +550,7 @@ export default defineComponent({
         return {
             title, formBox, editable, beanFieldDef, recordData, workflow, tempRiseCoolResistancebeanFieldDef, tempRiseCoolResistance,
             testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions,
-            coolingModeValue, coolingModeOptions, powerRecordRowDialogVisible, selectedTempRisePowerRecord, tempRiseTestRecordFieldDef,
+            coolingModeValue, coolingModeOptions, powerRecordRowDialogVisible, selectedTempRisePowerRecord, tempRiseTestRecordFieldDef, tempRisePowerConfigRemark,
             resistanceRecordRowDialogVisible, selectedTempRiseResistanceRecord, resistanceData, tempRiseTestResistanceFieldDef, printing, fieldWidth,
             submit, testingKeyChange, timestampformatter, tempRiseRecordRowDClock, handleUpdateTempRiseRecord, handleUpdateTempRiseResistance,
             tempRiseResistanceRowDClock, handleExportData

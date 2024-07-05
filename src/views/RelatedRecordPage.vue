@@ -219,8 +219,8 @@ export default defineComponent({
     })
 
     const title = computed(() => {
-      let status = state.import ? '导入' : '更新'
-      return '电力试验数据-' + status
+      // let status = state.import ? '导入' : '更新'
+      return '试验数据-' + workflow_id.value
     })
 
     const insertCallback = (err: MysqlError | null, result?: OkPacket) => {
