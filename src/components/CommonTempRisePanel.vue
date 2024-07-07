@@ -131,20 +131,22 @@
             <div class="key-field">
                 <el-table :data="recordData" style="width: 100%" @row-dblclick="tempRiseRecordRowDClock">
                     <el-table-column prop="Timestamp" label="时间戳" width="100" :formatter="timestampformatter" />
-                    <el-table-column label="电压数据" v-if="coolingModeValue != 'AFWF'">
+                    <el-table-column label="电压数据" v-if="tempTestMode === 'COMMON'">
                         <el-table-column prop="ua" label="A相" :width="fieldWidth" />
                         <el-table-column prop="ub" label="B相" :width="fieldWidth" />
                         <el-table-column prop="uc" label="C相" :width="fieldWidth" />
                         <el-table-column prop="u3" label="平均" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column label="电流数据" v-if="coolingModeValue != 'AFWF'">
+                    <el-table-column label="电流数据" v-if="tempTestMode === 'COMMON'">
                         <el-table-column prop="ia" label="A相" :width="fieldWidth" />
                         <el-table-column prop="ib" label="B相" :width="fieldWidth" />
                         <el-table-column prop="ic" label="C相" :width="fieldWidth" />
                         <el-table-column prop="i3" label="平均" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column prop="u3" label="平均电压" :width="fieldWidth" v-if="coolingModeValue === 'AFWF'" />
-                    <el-table-column prop="i3" label="平均电流" :width="fieldWidth" v-if="coolingModeValue === 'AFWF'" />
+                    <el-table-column prop="u3" label="平均电压" :width="fieldWidth"
+                        v-if="tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR'" />
+                    <el-table-column prop="i3" label="平均电流" :width="fieldWidth"
+                        v-if="tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR'" />
                     <el-table-column prop="p3" label="总损耗" :width="fieldWidth" />
                     <el-table-column label="绕组温度">
                         <el-table-column prop="WindingATemperature" label="A" :width="fieldWidth" />
@@ -152,13 +154,13 @@
                         <el-table-column prop="WindingCTemperature" label="C" :width="fieldWidth" />
                     </el-table-column>
                     <el-table-column prop="CoreTemperature" label="铁心温度" :width="fieldWidth" />
-                    <el-table-column label="环境温度" v-if="coolingModeValue != 'AFWF'">
+                    <el-table-column label="环境温度" v-if="tempTestMode === 'COMMON'">
                         <el-table-column prop="AmbientATemperature" label="A" :width="fieldWidth" />
                         <el-table-column prop="AmbientBTemperature" label="B" :width="fieldWidth" />
                         <el-table-column prop="AmbientCTemperature" label="C" :width="fieldWidth" />
                         <el-table-column prop="AmbientDTemperature" label="D" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column label="罩壳出风口温度" v-if="coolingModeValue === 'AFWF'">
+                    <el-table-column label="罩壳出风口温度" v-if="tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR'">
                         <el-table-column prop="Outlet1" label="1" :width="fieldWidth" />
                         <el-table-column prop="Outlet2" label="2" :width="fieldWidth" />
                         <el-table-column prop="Outlet3" label="3" :width="fieldWidth" />
@@ -166,29 +168,29 @@
                         <el-table-column prop="Outlet5" label="5" :width="fieldWidth" />
                         <el-table-column prop="Outlet6" label="6" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column label="罩壳进风口温度" v-if="coolingModeValue === 'AFWF'">
+                    <el-table-column label="罩壳进风口温度" v-if="tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR'">
                         <el-table-column prop="Inlet1" label="1" :width="fieldWidth" />
                         <el-table-column prop="Inlet2" label="2" :width="fieldWidth" />
                         <el-table-column prop="Inlet3" label="3" :width="fieldWidth" />
                     </el-table-column>
                     <el-table-column prop="TopTemperature" label="罩壳顶部温度" :width="fieldWidth"
-                        v-if="coolingModeValue === 'AFWF'" />
-                    <el-table-column label="冷却液进出口温度" v-if="coolingModeValue === 'AFWF'">
+                        v-if="tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR'" />
+                    <el-table-column label="冷却液进出口温度" v-if="tempTestMode === 'AFWF'">
                         <el-table-column prop="OutletWaterTemperature" label="出水" :width="fieldWidth" />
                         <el-table-column prop="InletWaterTemperature" label="回水" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column label="外循环出风口温度" v-if="coolingModeValue === 'AFWF'">
+                    <el-table-column label="外循环出风口温度" v-if="tempTestMode === 'AFWF'">
                         <el-table-column prop="OutletAirTemperature1" label="1" :width="fieldWidth" />
                         <el-table-column prop="OutletAirTemperature2" label="2" :width="fieldWidth" />
                         <el-table-column prop="OutletAirTemperature3" label="3" :width="fieldWidth" />
                         <el-table-column prop="OutletAirTemperature4" label="4" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column label="外循环内部环境温度" v-if="coolingModeValue === 'AFWF'">
+                    <el-table-column label="外循环内部环境温度" v-if="tempTestMode === 'AFWF'">
                         <el-table-column prop="AmbientTemperature1" label="1" :width="fieldWidth" />
                         <el-table-column prop="AmbientTemperature2" label="2" :width="fieldWidth" />
                     </el-table-column>
                     <el-table-column prop="WaterFlowRate" label="冷却液流量m3/h" :width="fieldWidth"
-                        v-if="coolingModeValue === 'AFWF'" />
+                        v-if="tempTestMode === 'AFWF'" />
                 </el-table>
             </div>
         </el-tab-pane>
@@ -359,7 +361,11 @@ export default defineComponent({
         }
 
         const timestampformatter = (row: CommonTempRiseTestRecordDef, column: TableColumnCtx<CommonTempRiseTestRecordDef>) => {
-            return row.Timestamp.split(' ')[1]
+            const time = row.Timestamp.split(' ')[1]
+            if (time === '00:00:00' && row.Timestamp == recordData.value[0].Timestamp) {
+                return '温度通道'
+            }
+            return time
         }
 
         const fieldWidth = computed(() => {
@@ -413,6 +419,19 @@ export default defineComponent({
             { value: 9, label: 9 },
             { value: 10, label: 10 },
         ])
+
+        const tempTestMode = computed(() => {
+            if (coolingModeValue.value === 'AN' || (coolingModeValue.value === 'AF' && workflow.value.TempRiseRelativeTo != '进风口温度')) {
+                return 'COMMON'
+            }
+            if (coolingModeValue.value === 'AF' && workflow.value.TempRiseRelativeTo == '进风口温度') {
+                return 'AF_AIR'
+            }
+            if (coolingModeValue.value === 'AFWF') {
+                return 'AFWF'
+            }
+            return 'COMMON'
+        })
 
         var currentTempRisePowerConfig: CommonTempRiseConfigDef = null
         var currentTempRiseResistanceConfig: CommonTempRiseConfigDef = null
@@ -567,7 +586,7 @@ export default defineComponent({
             title, formBox, editable, beanFieldDef, recordData, workflow, tempRiseCoolResistancebeanFieldDef, tempRiseCoolResistance,
             testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions,
             coolingModeValue, coolingModeOptions, powerRecordRowDialogVisible, selectedTempRisePowerRecord, tempRiseTestRecordFieldDef, tempRisePowerConfigRemark,
-            resistanceRecordRowDialogVisible, selectedTempRiseResistanceRecord, resistanceData, tempRiseTestResistanceFieldDef, printing, fieldWidth,
+            resistanceRecordRowDialogVisible, selectedTempRiseResistanceRecord, resistanceData, tempRiseTestResistanceFieldDef, printing, fieldWidth, tempTestMode,
             submit, testingKeyChange, timestampformatter, tempRiseRecordRowDClock, handleUpdateTempRiseRecord, handleUpdateTempRiseResistance,
             tempRiseResistanceRowDClock, handleExportData
         }
