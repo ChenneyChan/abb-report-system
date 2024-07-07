@@ -202,10 +202,14 @@
                     <el-table-column>
                         <el-table-column prop="SortIndex" label="序号" width="120" v-show="false" />
                         <el-table-column prop="CurrentTime" label="采集时间" width="120" />
-                        <el-table-column prop="CurrentHV" label="高压电流" width="120" />
-                        <el-table-column prop="CurrentLV" label="低压电流" width="120" />
-                        <el-table-column prop="ResistanceHV" label="高压电阻" width="120" />
-                        <el-table-column prop="ResistanceLV" label="低压电阻" width="120" />
+                        <el-table-column prop="VoltageType" label="试验项" width="120" v-if="isSanRanZu"
+                            :formatter="voltageTypeFormatter" />
+                        <el-table-column prop="CurrentHV" label="电流" width="120" v-if="isSanRanZu" />
+                        <el-table-column prop="ResistanceHV" label="电阻" width="120" v-if="isSanRanZu" />
+                        <el-table-column prop="CurrentHV" label="高压电流" width="120" v-if="!isSanRanZu" />
+                        <el-table-column prop="ResistanceHV" label="高压电阻" width="120" v-if="!isSanRanZu" />
+                        <el-table-column prop="CurrentLV" label="低压电流" width="120" v-if="!isSanRanZu" />
+                        <el-table-column prop="ResistanceLV" label="低压电阻" width="120" v-if="!isSanRanZu" />
                     </el-table-column>
                 </el-table>
             </div>
@@ -368,6 +372,19 @@ export default defineComponent({
             return time
         }
 
+        const voltageTypeFormatter = (row: CommonTempRiseTestResistanceDef) => {
+            if (row.VoltageType === 1) {
+                return '高压'
+            }
+            if (row.VoltageType === 2) {
+                return '低压1'
+            }
+            if (row.VoltageType === 3) {
+                return '低压2'
+            }
+            return '常规'
+        }
+
         const fieldWidth = computed(() => {
             return coolingModeValue.value === 'AFWF' ? 68 : 100
         })
@@ -431,6 +448,10 @@ export default defineComponent({
                 return 'AFWF'
             }
             return 'COMMON'
+        })
+
+        const isSanRanZu = computed(() => {
+            return workflow.value.WorkflowType === '三绕组'
         })
 
         var currentTempRisePowerConfig: CommonTempRiseConfigDef = null
@@ -584,11 +605,11 @@ export default defineComponent({
 
         return {
             title, formBox, editable, beanFieldDef, recordData, workflow, tempRiseCoolResistancebeanFieldDef, tempRiseCoolResistance,
-            testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions,
+            testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions, isSanRanZu,
             coolingModeValue, coolingModeOptions, powerRecordRowDialogVisible, selectedTempRisePowerRecord, tempRiseTestRecordFieldDef, tempRisePowerConfigRemark,
             resistanceRecordRowDialogVisible, selectedTempRiseResistanceRecord, resistanceData, tempRiseTestResistanceFieldDef, printing, fieldWidth, tempTestMode,
             submit, testingKeyChange, timestampformatter, tempRiseRecordRowDClock, handleUpdateTempRiseRecord, handleUpdateTempRiseResistance,
-            tempRiseResistanceRowDClock, handleExportData
+            tempRiseResistanceRowDClock, handleExportData, voltageTypeFormatter
         }
     }
 })

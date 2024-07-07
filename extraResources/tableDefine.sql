@@ -320,13 +320,14 @@ CREATE TABLE `commonTempRiseTestRecord` (
 
 CREATE TABLE `commonTempRiseTestResistance` (
     `ID` VARCHAR(16) NOT NULL COMMENT '试验ID',
+    `VoltageType` TINYINT NOT NULL COMMENT '电压类型',
     `SortIndex` INT NOT NULL COMMENT '序号',
     `CurrentTime` VARCHAR(16) NOT NULL,
     `CurrentHV`  FLOAT,
     `CurrentLV`  FLOAT,
     `ResistanceHV`  FLOAT,
     `ResistanceLV`  FLOAT,
-    PRIMARY KEY (`ID`, `SortIndex`),
+    PRIMARY KEY (`ID`, `VoltageType`, `SortIndex`),
     FOREIGN KEY (`ID`) REFERENCES `commonTempRiseConfigRecord`(`ID`) on update cascade on delete cascade
 )ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
