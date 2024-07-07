@@ -195,7 +195,7 @@
             </div>
         </el-tab-pane>
 
-        <el-tab-pane label="负载热电阻">
+        <el-tab-pane :label="resistanceTitle">
             <div class="key-field">
                 <el-table :data="resistanceData" style="width: 100%" @row-dblclick="tempRiseResistanceRowDClock">
                     <!-- <el-table-column :prop="field.name" :label="field.routine_desc" width="100" v-show="!field.key"  v-for="(field, index) in tempRiseTestResistanceFieldDef"/> -->
@@ -454,6 +454,10 @@ export default defineComponent({
             return workflow.value.WorkflowType === '三绕组'
         })
 
+        const resistanceTitle = computed(()=>{
+            return testingPhaseValue.value + '热电阻'
+        })
+
         var currentTempRisePowerConfig: CommonTempRiseConfigDef = null
         var currentTempRiseResistanceConfig: CommonTempRiseConfigDef = null
         var tempRisePowerConfigRemark = ref<string>('')
@@ -591,10 +595,18 @@ export default defineComponent({
             var configs = await CommonTempRiseConfig.getByWorkflowId(workflow.value.ID)
             var testValues = await CommonTempRiseTestRecord.getByWorkflowId(workflow.value.ID)
             var tempRiseTestResistances = await CommonTempRiseTestResistance.getByWorkflowId(workflow.value.ID)
+            var powerConfig = currentTempRisePowerConfig
+            if (powerConfig == null) {
+                powerConfig = new CommonTempRiseConfigDef()
+                powerConfig.cooling_mode = coolingModeValue.value
+                powerConfig.testing_phase = testingPhaseValue.value
+                powerConfig.testing_status = testingStatusValue.value
+                powerConfig.testing_index = testingIndexValue.value
+            }
             const data = {
                 workflow: workflow.value,
                 currentTempRiseResistanceConfig: currentTempRiseResistanceConfig,
-                currentTempRisePowerConfig: currentTempRisePowerConfig,
+                currentTempRisePowerConfig: powerConfig,
                 tempRiseResistanceTestConfigs: configs,
                 tempRiseResistanceTestRecords: testValues,
                 coolResistance: tempRiseCoolResistance.value,
@@ -605,7 +617,7 @@ export default defineComponent({
 
         return {
             title, formBox, editable, beanFieldDef, recordData, workflow, tempRiseCoolResistancebeanFieldDef, tempRiseCoolResistance,
-            testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions, isSanRanZu,
+            testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions, isSanRanZu, resistanceTitle,
             coolingModeValue, coolingModeOptions, powerRecordRowDialogVisible, selectedTempRisePowerRecord, tempRiseTestRecordFieldDef, tempRisePowerConfigRemark,
             resistanceRecordRowDialogVisible, selectedTempRiseResistanceRecord, resistanceData, tempRiseTestResistanceFieldDef, printing, fieldWidth, tempTestMode,
             submit, testingKeyChange, timestampformatter, tempRiseRecordRowDClock, handleUpdateTempRiseRecord, handleUpdateTempRiseResistance,
