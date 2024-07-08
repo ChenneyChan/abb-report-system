@@ -5,8 +5,8 @@
   "asar": true,
   "extraFiles": [
     {
-      "from": "./extraResources/",
-      "to": "extraResources"
+      "from": "./extraResources/workflow-printer",
+      "to": "extraResources/workflow-printer"
     }
   ],
   "productName": "ABB二期试验数据管理报表生成系统",
