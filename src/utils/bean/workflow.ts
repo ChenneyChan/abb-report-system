@@ -78,10 +78,10 @@ class Workflow extends WorkflowDef {
     if (is_routine || isDLVSamePower) {
       this.RatedPower = getNumber(parseCell(sheet, 'Q6'))
       this.RatedVoltageHv = getNumber(parseCell(sheet, 'F13'))
-      var  ratedVoltageLv = parseCell(sheet, 'F14')
+      var ratedVoltageLv = parseCell(sheet, 'F14')
       this.RatedVoltageLv = getNumber(ratedVoltageLv)
       this.RatedCurrentHv = getNumber(parseCell(sheet, 'F15'))
-      var  ratedCurrentLv = parseCell(sheet, 'F18')
+      var ratedCurrentLv = parseCell(sheet, 'F18')
       this.RatedCurrentLv = getNumber(ratedCurrentLv)
       this.RatedVoltageInterval = parseCell(sheet, 'C3')
       if (isDLVSamePower) {
@@ -112,10 +112,15 @@ class Workflow extends WorkflowDef {
       this.RatedPower = getNumber(RatedPower.split('(')[0])
       let begin = RatedPower.indexOf('(')
       let end = RatedPower.indexOf(')')
-      const SubRatedPower = RatedPower.substring(begin + 1, end)
-      const SubRatedPowers = SubRatedPower.split('+')
-      this.RatedPower1 = getNumber(SubRatedPowers[0])
-      this.RatedPower2 = SubRatedPowers.length > 1 ? getNumber(SubRatedPowers[1]) : null
+      if (begin >= 0 && end >= 0) {
+        const SubRatedPower = RatedPower.substring(begin + 1, end)
+        const SubRatedPowers = SubRatedPower.split('+')
+        this.RatedPower1 = getNumber(SubRatedPowers[0])
+        this.RatedPower2 = SubRatedPowers.length > 1 ? getNumber(SubRatedPowers[1]) : null
+      } else {
+        this.RatedPower1 = getNumber(parseCell(sheet, 'S6'))
+        this.RatedPower2 = getNumber(parseCell(sheet, 'U6'))
+      }
       this.RatedVoltageHv = getNumber(parseCell(sheet, 'F13'))
       this.RatedVoltageLv = getNumber(parseCell(sheet, 'F14'))
       this.RatedVoltageYv = getNumber(parseCell(sheet, 'F15'))
