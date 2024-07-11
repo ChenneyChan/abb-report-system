@@ -17,7 +17,7 @@ export class CommonTempRiseConfigDef {
   cooling_mode: string
   testing_mode: number  // 1、电流电压功率；2、电阻
   remark: string
-  datetime: number
+  datetime: string
 }
 
 /**

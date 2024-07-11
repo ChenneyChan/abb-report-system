@@ -40,38 +40,42 @@
     </div>
     <el-divider />
     <div ref="formBox">
-        <el-form label-position="right" label-width="200px" :model="workflow" class="m-font-default" size="default">
+        <el-form label-position="right" label-width="200px" :model="currentTempRiseCommonInfo" class="m-font-default"
+            size="default">
             <el-row :gutter="20">
                 <el-col :span="12" :lg="8">
                     <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="试验电压"
                         style="margin-bottom: 14px">
-                        <el-input v-model="workflow.TempRiseTestingVoltage" :disabled="false" :readonly="!editable" />
+                        <el-input v-model="currentTempRiseCommonInfo.TempRiseTestingVoltage" :disabled="false"
+                            :readonly="!editable" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12" :lg="8">
                     <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="试验电流"
                         style="margin-bottom: 14px">
-                        <el-input v-model="workflow.TempRiseTestingCurrent" :disabled="false" :readonly="!editable" />
+                        <el-input v-model="currentTempRiseCommonInfo.TempRiseTestingCurrent" :disabled="false"
+                            :readonly="!editable" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12" :lg="8">
                     <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="高压校正系数"
                         style="margin-bottom: 14px">
-                        <el-input v-model="workflow.TempRiseHVCorrectionFactor" :disabled="false"
+                        <el-input v-model="currentTempRiseCommonInfo.TempRiseHVCorrectionFactor" :disabled="false"
                             :readonly="!editable" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12" :lg="8">
                     <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="低压校正系数"
                         style="margin-bottom: 14px">
-                        <el-input v-model="workflow.TempRiseLVCorrectionFactor" :disabled="false"
+                        <el-input v-model="currentTempRiseCommonInfo.TempRiseLVCorrectionFactor" :disabled="false"
                             :readonly="!editable" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12" :lg="8">
                     <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="相对于"
                         style="margin-bottom: 14px">
-                        <el-input v-model="workflow.TempRiseRelativeTo" :disabled="false" :readonly="!editable" />
+                        <el-input v-model="currentTempRiseCommonInfo.TempRiseRelativeTo" :disabled="false"
+                            :readonly="!editable" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12" :lg="8">
@@ -283,6 +287,7 @@ import workflowDbOp from '@renderer/utils/database/workflow-db-op';
 import { CommonTempRiseTestResistance, CommonTempRiseTestResistanceDef, CommonTempRiseTestResistanceFieldsDef } from '@renderer/utils/bean/common-temp-rise-resistance';
 import { exportCommTempRise } from '@renderer/utils/printer';
 import { CommTempRiseReport } from '../../types';
+import { TempRiseCommonInfo, TempRiseCommonInfoDef } from '@renderer/utils/bean/temp-rise-common-info';
 
 export default defineComponent({
     name: 'CommonTempRisePanel',
@@ -326,10 +331,12 @@ export default defineComponent({
         const store = useStore()
 
         const submit = () => {
-            workflowDbOp.updateComonTempRiseFields(workflow.value)
-                .then(() => {
-                })
-                .catch(() => ElMessage.error('温升电压电流等数据更新失败！'))
+            if (isTempRiseCommonInfoFromDB) {
+                TempRiseCommonInfo.updateDb(currentTempRiseCommonInfo.value, (err) => { if (err) { ElMessage.error('温升电压电流等数据更新失败！') } })
+            } else {
+                TempRiseCommonInfo.insertDb(currentTempRiseCommonInfo.value, (err) => { if (err) { ElMessage.error('温升电压电流等数据更新失败！') } })
+            }
+
             if (tempRiseCoolResistance.value.workflow_id != workflow.value.ID) {
                 tempRiseCoolResistance.value.workflow_id = workflow.value.ID
                 TempRiseCoolResistance.insertDb(tempRiseCoolResistance.value, (err: MysqlError | null, result?: OkPacket) => {
@@ -362,6 +369,7 @@ export default defineComponent({
             console.log('selection key change')
             updatePowerRecords()
             updateResistanceRecords()
+            updateTempRiseCommonInfo()
         }
 
         const timestampformatter = (row: CommonTempRiseTestRecordDef, column: TableColumnCtx<CommonTempRiseTestRecordDef>) => {
@@ -454,10 +462,12 @@ export default defineComponent({
             return workflow.value.WorkflowType === '三绕组'
         })
 
-        const resistanceTitle = computed(()=>{
+        const resistanceTitle = computed(() => {
             return testingPhaseValue.value + '热电阻'
         })
 
+        var isTempRiseCommonInfoFromDB = false
+        var currentTempRiseCommonInfo = ref<TempRiseCommonInfoDef>(new TempRiseCommonInfoDef())
         var currentTempRisePowerConfig: CommonTempRiseConfigDef = null
         var currentTempRiseResistanceConfig: CommonTempRiseConfigDef = null
         var tempRisePowerConfigRemark = ref<string>('')
@@ -503,6 +513,20 @@ export default defineComponent({
             }
         }
 
+        const updateTempRiseCommonInfo = async () => {
+            var _ts = await TempRiseCommonInfo.getByKey(workflow.value.ID, testingIndexValue.value, coolingModeValue.value)
+            if (_ts != null && _ts.length != 0) {
+                currentTempRiseCommonInfo.value = _ts[0]
+                isTempRiseCommonInfoFromDB = true
+            } else {
+                currentTempRiseCommonInfo.value = new TempRiseCommonInfoDef()
+                currentTempRiseCommonInfo.value.workflow_id = workflow.value.ID
+                currentTempRiseCommonInfo.value.TestIndex = testingIndexValue.value
+                currentTempRiseCommonInfo.value.CoolingMode = coolingModeValue.value
+                isTempRiseCommonInfoFromDB = false
+            }
+        }
+
         onBeforeMount(() => {
             workflow.value = store.getters.workflowForRecords as WorkflowDef
             console.log('CommonTempRisePanel workflow_id = ' + workflow.value.ID)
@@ -525,6 +549,7 @@ export default defineComponent({
             updateCoolResistanceInfo()
             updatePowerRecords()
             updateResistanceRecords()
+            updateTempRiseCommonInfo()
         })
 
         onMounted(() => {
@@ -594,6 +619,9 @@ export default defineComponent({
             printing.value = true
             var configs = await CommonTempRiseConfig.getByWorkflowId(workflow.value.ID)
             var testValues = await CommonTempRiseTestRecord.getByWorkflowId(workflow.value.ID)
+            if (testValues != null) {
+                testValues.forEach(v => v.Timestamp = dateTimeFormat(v.Timestamp))
+            }
             var tempRiseTestResistances = await CommonTempRiseTestResistance.getByWorkflowId(workflow.value.ID)
             var powerConfig = currentTempRisePowerConfig
             if (powerConfig == null) {
@@ -603,10 +631,14 @@ export default defineComponent({
                 powerConfig.testing_status = testingStatusValue.value
                 powerConfig.testing_index = testingIndexValue.value
             }
+            if (powerConfig != null) {
+                powerConfig.datetime = dateTimeFormat(powerConfig.datetime)
+            }
             const data = {
                 workflow: workflow.value,
                 currentTempRiseResistanceConfig: currentTempRiseResistanceConfig,
                 currentTempRisePowerConfig: powerConfig,
+                currentTempRiseCommonInfo: currentTempRiseCommonInfo.value,
                 tempRiseResistanceTestConfigs: configs,
                 tempRiseResistanceTestRecords: testValues,
                 coolResistance: tempRiseCoolResistance.value,
@@ -616,7 +648,7 @@ export default defineComponent({
         }
 
         return {
-            title, formBox, editable, beanFieldDef, recordData, workflow, tempRiseCoolResistancebeanFieldDef, tempRiseCoolResistance,
+            title, formBox, editable, beanFieldDef, recordData, workflow, tempRiseCoolResistancebeanFieldDef, tempRiseCoolResistance, currentTempRiseCommonInfo,
             testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions, isSanRanZu, resistanceTitle,
             coolingModeValue, coolingModeOptions, powerRecordRowDialogVisible, selectedTempRisePowerRecord, tempRiseTestRecordFieldDef, tempRisePowerConfigRemark,
             resistanceRecordRowDialogVisible, selectedTempRiseResistanceRecord, resistanceData, tempRiseTestResistanceFieldDef, printing, fieldWidth, tempTestMode,

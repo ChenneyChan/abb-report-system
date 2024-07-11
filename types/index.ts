@@ -12,6 +12,7 @@ import { CommonTempRiseConfigDef } from '@renderer/utils/bean/common-temp-rise-c
 import { CommonTempRiseTestRecordDef } from '@renderer/utils/bean/common-temp-rise-record'
 import { TempRiseCoolResistanceDef } from '@renderer/utils/bean/temp-rise-cool-resistance'
 import { CommonTempRiseTestResistanceDef } from '@renderer/utils/bean/common-temp-rise-resistance'
+import { TempRiseCommonInfoDef } from '@renderer/utils/bean/temp-rise-common-info'
 
 export interface ReportEventData {
   template: string
@@ -78,6 +79,7 @@ export interface SoundReport {
 export interface CommTempRiseReport {
   workflow: WorkflowDef
   currentTempRisePowerConfig: CommonTempRiseConfigDef
+  currentTempRiseCommonInfo: TempRiseCommonInfoDef
   currentTempRiseResistanceConfig: CommonTempRiseConfigDef
   tempRiseResistanceTestConfigs: CommonTempRiseConfigDef[]
   tempRiseResistanceTestRecords: CommonTempRiseTestRecordDef[]
