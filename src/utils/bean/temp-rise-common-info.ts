@@ -30,11 +30,11 @@ export class TempRiseCommonInfoDef {
   workflow_id: string
   TestIndex: number
   CoolingMode: string
-  TempRiseTestingVoltage: number = null // 试验电压
-  TempRiseTestingCurrent: number = null // 试验电流
-  TempRiseHVCorrectionFactor: number = null // 高压校正系数
-  TempRiseLVCorrectionFactor: number = null // 低压校正系数
-  TempRiseRelativeTo = '' // 相对于
+  TempRiseTestingVoltage: number // 试验电压
+  TempRiseTestingCurrent: number // 试验电流
+  TempRiseHVCorrectionFactor: number // 高压校正系数
+  TempRiseLVCorrectionFactor: number // 低压校正系数
+  TempRiseRelativeTo: string // 相对于
 }
 
 /**

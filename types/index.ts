@@ -85,4 +85,5 @@ export interface CommTempRiseReport {
   tempRiseResistanceTestRecords: CommonTempRiseTestRecordDef[]
   tempRiseTestResistances: CommonTempRiseTestResistanceDef[]
   coolResistance: TempRiseCoolResistanceDef
+  resistanceStartTime: string
 }

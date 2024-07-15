@@ -270,6 +270,19 @@
             </span>
         </template>
     </el-dialog>
+
+    <el-dialog v-model="exportRangeSelectDialogVisible" title="选择负载热电阻开始时间" width="30%">
+        <strong>负载热电阻开始时间</strong>
+        <el-select v-model="tempRiseResistanceStartTime">
+            <el-option v-for="type in tempRiseResistanceTimeRanges" :key="type" :label="type" :value="type"></el-option>
+        </el-select>
+        <template #footer>
+            <span class="dialog-footer">
+                <el-button @click="exportRangeSelectDialogVisible = false">取消</el-button>
+                <el-button type="primary" @click="handleStartExport()">开始导出</el-button>
+            </span>
+        </template>
+    </el-dialog>
 </template>
 
 <script lang="ts">
@@ -283,7 +296,6 @@ import { useStore } from 'vuex';
 import { TempRiseCoolResistance, TempRiseCoolResistanceDef, TempRiseCoolResistanceFieldsDef } from '@renderer/utils/bean/temp-rise-cool-resistance';
 import { MysqlError, OkPacket } from 'mysql';
 import { dateTimeFormat } from '@renderer/utils';
-import workflowDbOp from '@renderer/utils/database/workflow-db-op';
 import { CommonTempRiseTestResistance, CommonTempRiseTestResistanceDef, CommonTempRiseTestResistanceFieldsDef } from '@renderer/utils/bean/common-temp-rise-resistance';
 import { exportCommTempRise } from '@renderer/utils/printer';
 import { CommTempRiseReport } from '../../types';
@@ -318,6 +330,7 @@ export default defineComponent({
 
         const powerRecordRowDialogVisible = ref(false)
         const resistanceRecordRowDialogVisible = ref(false)
+        const exportRangeSelectDialogVisible = ref(false)
 
         const beanFieldDef = ref<ExperimentDataFieldDef[]>(CommonTempRiseConfigFieldsDef)
         const tempRiseTestRecordFieldDef = ref<ExperimentDataFieldDef[]>(CommonTempRiseTestRecordFieldsDef)
@@ -332,9 +345,9 @@ export default defineComponent({
 
         const submit = () => {
             if (isTempRiseCommonInfoFromDB) {
-                TempRiseCommonInfo.updateDb(currentTempRiseCommonInfo.value, (err) => { if (err) { ElMessage.error('温升电压电流等数据更新失败！') } })
+                TempRiseCommonInfo.updateDb(currentTempRiseCommonInfo.value, (err: MysqlError) => { if (err) { ElMessage.error('温升电压电流等数据更新失败！' + err) } })
             } else {
-                TempRiseCommonInfo.insertDb(currentTempRiseCommonInfo.value, (err) => { if (err) { ElMessage.error('温升电压电流等数据更新失败！') } })
+                TempRiseCommonInfo.insertDb(currentTempRiseCommonInfo.value, (err: MysqlError) => { if (err) { ElMessage.error('温升电压电流等数据更新失败！') } })
             }
 
             if (tempRiseCoolResistance.value.workflow_id != workflow.value.ID) {
@@ -616,6 +629,30 @@ export default defineComponent({
 
         const handleExportData = async () => {
             logger.info('handleExportData')
+
+            tempRiseResistanceStartTime.value = null
+            var tempRiseTestResistances: CommonTempRiseTestResistanceDef[] = null
+            var _vs = await CommonTempRiseConfig.getByKey(workflow.value.ID, '负载', testingStatusValue.value, testingIndexValue.value, coolingModeValue.value, 2)
+            if (_vs != null && _vs.length > 0) {
+                tempRiseTestResistances = await CommonTempRiseTestResistance.getById(_vs[0].ID)
+            }
+            tempRiseResistanceTimeRanges.value = []
+            if (tempRiseTestResistances != null && tempRiseTestResistances.length > 0) {
+                if (workflow.value.WorkflowType === '三绕组') {
+                    tempRiseTestResistances.forEach((v) => { if (v.VoltageType === 1) { tempRiseResistanceTimeRanges.value.push(v.CurrentTime) } })
+                } else {
+                    tempRiseTestResistances.forEach((v) => tempRiseResistanceTimeRanges.value.push(v.CurrentTime))
+                }
+                exportRangeSelectDialogVisible.value = true
+            } else {
+                handleStartExport()
+            }
+        }
+
+        const tempRiseResistanceStartTime = ref<string>(null)
+        const tempRiseResistanceTimeRanges = ref<string[]>([])
+
+        const handleStartExport = async () => {
             printing.value = true
             var configs = await CommonTempRiseConfig.getByWorkflowId(workflow.value.ID)
             var testValues = await CommonTempRiseTestRecord.getByWorkflowId(workflow.value.ID)
@@ -642,7 +679,8 @@ export default defineComponent({
                 tempRiseResistanceTestConfigs: configs,
                 tempRiseResistanceTestRecords: testValues,
                 coolResistance: tempRiseCoolResistance.value,
-                tempRiseTestResistances: tempRiseTestResistances
+                tempRiseTestResistances: tempRiseTestResistances,
+                resistanceStartTime: tempRiseResistanceStartTime.value,
             } as CommTempRiseReport
             exportCommTempRise(data, () => { printing.value = false })
         }
@@ -652,6 +690,7 @@ export default defineComponent({
             testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions, isSanRanZu, resistanceTitle,
             coolingModeValue, coolingModeOptions, powerRecordRowDialogVisible, selectedTempRisePowerRecord, tempRiseTestRecordFieldDef, tempRisePowerConfigRemark,
             resistanceRecordRowDialogVisible, selectedTempRiseResistanceRecord, resistanceData, tempRiseTestResistanceFieldDef, printing, fieldWidth, tempTestMode,
+            exportRangeSelectDialogVisible, tempRiseResistanceStartTime, tempRiseResistanceTimeRanges, handleStartExport,
             submit, testingKeyChange, timestampformatter, tempRiseRecordRowDClock, handleUpdateTempRiseRecord, handleUpdateTempRiseResistance,
             tempRiseResistanceRowDClock, handleExportData, voltageTypeFormatter
         }

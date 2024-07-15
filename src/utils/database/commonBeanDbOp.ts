@@ -174,6 +174,7 @@ class CommonBeanDbOp<T> {
         }
       }
       logger.info(`sql = ${sqlOption}`)
+      logger.info(`fields = ${sqlFieldValues.join(';')}`)
 
       getConnectionAsync()
         .then((connection: PoolConnection) => {
