@@ -240,7 +240,7 @@
       const workflowTypes = ref([
         { value: '双绕组', label: '双绕组' },
         { value: '三绕组', label: '三绕组' },
-        { value: '水冷产品', label: '水冷产品' }
+        // { value: '水冷产品', label: '水冷产品' }
       ])
 
       const isManager = ref(false) // 是否是管理员登录，非管理员不能删除工作令

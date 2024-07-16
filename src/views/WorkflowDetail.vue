@@ -288,47 +288,47 @@
               <el-input v-model="workflow.ResistanceCO2" />
             </el-form-item>
           </el-col>
-          <el-col v-if="workflow.WorkflowType === '水冷产品'" :span="span">
+          <el-col :span="span">
             <el-form-item label="冷却剂">
               <el-input v-model="workflow.Coolant" />
             </el-form-item>
           </el-col>
-          <el-col v-if="workflow.WorkflowType === '水冷产品'" :span="span">
+          <el-col :span="span">
             <el-form-item label="风机模式">
               <el-input v-model="workflow.FanMode" />
             </el-form-item>
           </el-col>
-          <el-col v-if="workflow.WorkflowType === '水冷产品'" :span="span">
+          <el-col :span="span">
             <el-form-item label="流量(m3/h)">
               <el-input v-model="workflow.Flow" />
             </el-form-item>
           </el-col>
-          <el-col v-if="workflow.WorkflowType === '水冷产品'" :span="span">
+          <el-col :span="span">
             <el-form-item label="K2值">
               <el-input v-model="workflow.K2" />
             </el-form-item>
           </el-col>
-          <el-col v-if="workflow.WorkflowType === '水冷产品'" :span="span">
+          <el-col :span="span">
             <el-form-item label="背包功率">
               <el-input v-model="workflow.BackpackPower" />
             </el-form-item>
           </el-col>
-          <el-col v-if="workflow.WorkflowType === '水冷产品'" :span="span">
+          <el-col :span="span">
             <el-form-item label="温升参考">
               <el-input v-model="workflow.TempRiseReference" />
             </el-form-item>
           </el-col>
-          <el-col v-if="workflow.WorkflowType === '水冷产品'" :span="span">
+          <el-col :span="span">
             <el-form-item label="外循环">
               <el-input v-model="workflow.ExternalCirculation" />
             </el-form-item>
           </el-col>
-          <el-col v-if="workflow.WorkflowType === '水冷产品'" :span="span">
+          <el-col :span="span">
             <el-form-item label="首台温升">
               <el-input v-model="workflow.FirstTempRise" />
             </el-form-item>
           </el-col>
-          <el-col v-if="workflow.WorkflowType === '水冷产品'" :span="span">
+          <el-col :span="span">
             <el-form-item label="背包性能">
               <el-input v-model="workflow.BackpackPerformance" />
             </el-form-item>
@@ -408,7 +408,7 @@
       const workflowTypes = ref([
         { value: '双绕组', label: '双绕组' },
         { value: '三绕组', label: '三绕组' },
-        { value: '水冷产品', label: '水冷产品' },
+        // { value: '水冷产品', label: '水冷产品' },
       ])
       const dialogVisible = ref(false)
       const router = useRouter()
