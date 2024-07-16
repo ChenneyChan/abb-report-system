@@ -668,7 +668,7 @@ export default defineComponent({
                 powerConfig.testing_status = testingStatusValue.value
                 powerConfig.testing_index = testingIndexValue.value
             }
-            if (powerConfig != null) {
+            if (powerConfig != null && powerConfig.datetime != null) {
                 powerConfig.datetime = dateTimeFormat(powerConfig.datetime)
             }
             const data = {
