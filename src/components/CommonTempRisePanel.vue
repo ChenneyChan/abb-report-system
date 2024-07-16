@@ -44,14 +44,14 @@
             size="default">
             <el-row :gutter="20">
                 <el-col :span="12" :lg="8">
-                    <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="试验电压"
+                    <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="试验电压(V)"
                         style="margin-bottom: 14px">
                         <el-input v-model="currentTempRiseCommonInfo.TempRiseTestingVoltage" :disabled="false"
                             :readonly="!editable" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12" :lg="8">
-                    <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="试验电流"
+                    <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="试验电流(A)"
                         style="margin-bottom: 14px">
                         <el-input v-model="currentTempRiseCommonInfo.TempRiseTestingCurrent" :disabled="false"
                             :readonly="!editable" />
@@ -135,36 +135,36 @@
             <div class="key-field">
                 <el-table :data="recordData" style="width: 100%" @row-dblclick="tempRiseRecordRowDClock">
                     <el-table-column prop="Timestamp" label="时间戳" width="100" :formatter="timestampformatter" />
-                    <el-table-column label="电压数据" v-if="tempTestMode === 'COMMON'">
+                    <el-table-column label="电压数据（V）" v-if="tempTestMode === 'COMMON'">
                         <el-table-column prop="ua" label="A相" :width="fieldWidth" />
                         <el-table-column prop="ub" label="B相" :width="fieldWidth" />
                         <el-table-column prop="uc" label="C相" :width="fieldWidth" />
                         <el-table-column prop="u3" label="平均" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column label="电流数据" v-if="tempTestMode === 'COMMON'">
+                    <el-table-column label="电流数据（A）" v-if="tempTestMode === 'COMMON'">
                         <el-table-column prop="ia" label="A相" :width="fieldWidth" />
                         <el-table-column prop="ib" label="B相" :width="fieldWidth" />
                         <el-table-column prop="ic" label="C相" :width="fieldWidth" />
                         <el-table-column prop="i3" label="平均" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column prop="u3" label="平均电压" :width="fieldWidth"
+                    <el-table-column prop="u3" label="平均电压（V）" :width="fieldWidth"
                         v-if="tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR'" />
-                    <el-table-column prop="i3" label="平均电流" :width="fieldWidth"
+                    <el-table-column prop="i3" label="平均电流（A）" :width="fieldWidth"
                         v-if="tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR'" />
-                    <el-table-column prop="p3" label="总损耗" :width="fieldWidth" />
-                    <el-table-column label="绕组温度">
+                    <el-table-column prop="p3" label="总损耗（W）" :width="fieldWidth" />
+                    <el-table-column label="绕组温度（℃）">
                         <el-table-column prop="WindingATemperature" label="A" :width="fieldWidth" />
                         <el-table-column prop="WindingBTemperature" label="B" :width="fieldWidth" />
                         <el-table-column prop="WindingCTemperature" label="C" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column prop="CoreTemperature" label="铁心温度" :width="fieldWidth" />
-                    <el-table-column label="环境温度" v-if="tempTestMode === 'COMMON'">
+                    <el-table-column prop="CoreTemperature" label="铁心温度（℃）" :width="fieldWidth" />
+                    <el-table-column label="环境温度（℃）" v-if="tempTestMode === 'COMMON'">
                         <el-table-column prop="AmbientATemperature" label="A" :width="fieldWidth" />
                         <el-table-column prop="AmbientBTemperature" label="B" :width="fieldWidth" />
                         <el-table-column prop="AmbientCTemperature" label="C" :width="fieldWidth" />
                         <el-table-column prop="AmbientDTemperature" label="D" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column label="罩壳出风口温度" v-if="tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR'">
+                    <el-table-column label="罩壳出风口温度（℃）" v-if="tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR'">
                         <el-table-column prop="Outlet1" label="1" :width="fieldWidth" />
                         <el-table-column prop="Outlet2" label="2" :width="fieldWidth" />
                         <el-table-column prop="Outlet3" label="3" :width="fieldWidth" />
@@ -172,28 +172,28 @@
                         <el-table-column prop="Outlet5" label="5" :width="fieldWidth" />
                         <el-table-column prop="Outlet6" label="6" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column label="罩壳进风口温度" v-if="tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR'">
+                    <el-table-column label="罩壳进风口温度（℃）" v-if="tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR'">
                         <el-table-column prop="Inlet1" label="1" :width="fieldWidth" />
                         <el-table-column prop="Inlet2" label="2" :width="fieldWidth" />
                         <el-table-column prop="Inlet3" label="3" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column prop="TopTemperature" label="罩壳顶部温度" :width="fieldWidth"
+                    <el-table-column prop="TopTemperature" label="罩壳顶部温度（℃）" :width="fieldWidth"
                         v-if="tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR'" />
-                    <el-table-column label="冷却液进出口温度" v-if="tempTestMode === 'AFWF'">
+                    <el-table-column label="冷却液进出口温度（℃）" v-if="tempTestMode === 'AFWF'">
                         <el-table-column prop="OutletWaterTemperature" label="出水" :width="fieldWidth" />
                         <el-table-column prop="InletWaterTemperature" label="回水" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column label="外循环出风口温度" v-if="tempTestMode === 'AFWF'">
+                    <el-table-column label="外循环出风口温度（℃）" v-if="tempTestMode === 'AFWF'">
                         <el-table-column prop="OutletAirTemperature1" label="1" :width="fieldWidth" />
                         <el-table-column prop="OutletAirTemperature2" label="2" :width="fieldWidth" />
                         <el-table-column prop="OutletAirTemperature3" label="3" :width="fieldWidth" />
                         <el-table-column prop="OutletAirTemperature4" label="4" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column label="外循环内部环境温度" v-if="tempTestMode === 'AFWF'">
+                    <el-table-column label="外循环内部环境温度（℃）" v-if="tempTestMode === 'AFWF'">
                         <el-table-column prop="AmbientTemperature1" label="1" :width="fieldWidth" />
                         <el-table-column prop="AmbientTemperature2" label="2" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column prop="WaterFlowRate" label="冷却液流量m3/h" :width="fieldWidth"
+                    <el-table-column prop="WaterFlowRate" label="冷却液流量（m3/h）" :width="fieldWidth"
                         v-if="tempTestMode === 'AFWF'" />
                 </el-table>
             </div>
@@ -208,12 +208,12 @@
                         <el-table-column prop="CurrentTime" label="采集时间" width="120" />
                         <el-table-column prop="VoltageType" label="试验项" width="120" v-if="isSanRanZu"
                             :formatter="voltageTypeFormatter" />
-                        <el-table-column prop="CurrentHV" label="电流" width="120" v-if="isSanRanZu" />
+                        <el-table-column prop="CurrentHV" label="电流（A）" width="120" v-if="isSanRanZu" />
                         <el-table-column prop="ResistanceHV" label="电阻" width="120" v-if="isSanRanZu" />
-                        <el-table-column prop="CurrentHV" label="高压电流" width="120" v-if="!isSanRanZu" />
-                        <el-table-column prop="ResistanceHV" label="高压电阻" width="120" v-if="!isSanRanZu" />
-                        <el-table-column prop="CurrentLV" label="低压电流" width="120" v-if="!isSanRanZu" />
-                        <el-table-column prop="ResistanceLV" label="低压电阻" width="120" v-if="!isSanRanZu" />
+                        <el-table-column prop="CurrentHV" label="高压电流（A）" width="140" v-if="!isSanRanZu" />
+                        <el-table-column prop="ResistanceHV" label="高压电阻（Ω）" width="140" v-if="!isSanRanZu" />
+                        <el-table-column prop="CurrentLV" label="低压电流（A）" width="140" v-if="!isSanRanZu" />
+                        <el-table-column prop="ResistanceLV" label="低压电阻（Ω）" width="140" v-if="!isSanRanZu" />
                     </el-table-column>
                 </el-table>
             </div>

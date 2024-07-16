@@ -126,7 +126,7 @@ export default defineComponent({
                         v3.load_type = '空载'
                         v3.tapping_position = '90%'
                     }
-                    _vs = [v1, v2, v3]
+                    _vs = [v3, v1, v2]
                 } else if (props.testType === '负载') {
                     var key = props.recordType == 1 ? "最大" : "高-低"
                     var v1 = _vs.find((v) => v.tapping_position === key)

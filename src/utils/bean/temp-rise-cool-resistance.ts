@@ -28,16 +28,16 @@ export class TempRiseCoolResistanceDef {
 // routine_desc：常规字段名称，hv_spc_desc：高压串并联字段名称，dlv_desc：双低压字段名称
 export const TempRiseCoolResistanceFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'workflow_id', routine_desc: 'none', hv_spc_desc: 'none', dlv_desc: 'none', key: true },
-  { name: 'highVoltageResistance1', routine_desc: '第一次高压电阻', hv_spc_desc: '第一次高压电阻', dlv_desc: '第一次高压电阻', key: false },
-  { name: 'lowVoltageResistance11', routine_desc: '第一次低压电阻1', hv_spc_desc: '第一次低压电阻1', dlv_desc: '第一次低压电阻1', key: false },
-  { name: 'lowVoltageResistance12', routine_desc: '第一次低压电阻2', hv_spc_desc: '第一次低压电阻2', dlv_desc: '第一次低压电阻2', key: false },
-  { name: 'highVoltageResistance2', routine_desc: '第二次高压电阻', hv_spc_desc: '第二次高压电阻', dlv_desc: '第二次高压电阻', key: false },
-  { name: 'lowVoltageResistance21', routine_desc: '第二次低压电阻1', hv_spc_desc: '第二次低压电阻1', dlv_desc: '第二次低压电阻1', key: false },
-  { name: 'lowVoltageResistance22', routine_desc: '第二次低压电阻2', hv_spc_desc: '第二次低压电阻2', dlv_desc: '第二次低压电阻2', key: false },
-  { name: 'highVoltageCurrent', routine_desc: '高压电阻电流', hv_spc_desc: '高压电阻电流', dlv_desc: '高压电阻电流', key: false },
-  { name: 'lowVoltageCurrent1', routine_desc: '低压电阻电流1', hv_spc_desc: '低压电阻电流1', dlv_desc: '低压电阻电流1', key: false },
-  { name: 'lowVoltageCurrent2', routine_desc: '低压电阻电流2', hv_spc_desc: '低压电阻电流2', dlv_desc: '低压电阻电流2', key: false },
-  { name: 'temperature', routine_desc: '试验温度', hv_spc_desc: '试验温度', dlv_desc: '试验温度', key: false },
+  { name: 'highVoltageResistance1', routine_desc: '第一次高压电阻(Ω)', hv_spc_desc: '第一次高压电阻(Ω)', dlv_desc: '第一次高压电阻(Ω)', key: false },
+  { name: 'lowVoltageResistance11', routine_desc: '第一次低压电阻1(Ω)', hv_spc_desc: '第一次低压电阻1(Ω)', dlv_desc: '第一次低压电阻1(Ω)', key: false },
+  { name: 'lowVoltageResistance12', routine_desc: '第一次低压电阻2(Ω)', hv_spc_desc: '第一次低压电阻2(Ω)', dlv_desc: '第一次低压电阻2(Ω)', key: false },
+  { name: 'highVoltageResistance2', routine_desc: '第二次高压电阻(Ω)', hv_spc_desc: '第二次高压电阻(Ω)', dlv_desc: '第二次高压电阻(Ω)', key: false },
+  { name: 'lowVoltageResistance21', routine_desc: '第二次低压电阻1(Ω)', hv_spc_desc: '第二次低压电阻1(Ω)', dlv_desc: '第二次低压电阻1(Ω)', key: false },
+  { name: 'lowVoltageResistance22', routine_desc: '第二次低压电阻2(Ω)', hv_spc_desc: '第二次低压电阻2(Ω)', dlv_desc: '第二次低压电阻2(Ω)', key: false },
+  { name: 'highVoltageCurrent', routine_desc: '高压电阻电流(A)', hv_spc_desc: '高压电阻电流(A)', dlv_desc: '高压电阻电流(A)', key: false },
+  { name: 'lowVoltageCurrent1', routine_desc: '低压电阻电流1(A)', hv_spc_desc: '低压电阻电流1(A)', dlv_desc: '低压电阻电流1(A)', key: false },
+  { name: 'lowVoltageCurrent2', routine_desc: '低压电阻电流2(A)', hv_spc_desc: '低压电阻电流2(A)', dlv_desc: '低压电阻电流2(A)', key: false },
+  { name: 'temperature', routine_desc: '试验温度(℃)', hv_spc_desc: '试验温度(℃)', dlv_desc: '试验温度(℃)', key: false },
 ]
 
 /**
