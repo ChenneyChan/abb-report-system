@@ -264,7 +264,7 @@ class Workflow extends WorkflowDef {
     console.log(`TappingVoltages = ${tvString}`)
 
     // 解析水冷字段
-    if (type === '水冷产品') {
+    if (parseCell(sheet, 'A32') === '冷却剂') {
       this.Coolant = parseCell(sheet, 'D32')
       this.FanMode = parseCell(sheet, 'I32')
       this.Flow = parseFloat(parseCell(sheet, 'D33'))
