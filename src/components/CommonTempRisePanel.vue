@@ -31,6 +31,8 @@
         </el-select>
         <el-button type="primary" @click="handleExportData" v-loading.fullscreen.lock="printing"
             element-loading-text="导出中...">导出温升试验报告</el-button>
+        <el-button type="primary" @click="handleExportResistanceData" v-loading.fullscreen.lock="printing"
+            element-loading-text="导出中...">导出热电阻过程数据</el-button>
         <el-divider />
         <el-text>试验过程选择：</el-text>
         <el-select v-model="testingPhaseValue" placeholder="Select" style="width: 140px; margin: 10px;"
@@ -685,12 +687,16 @@ export default defineComponent({
             exportCommTempRise(data, () => { printing.value = false })
         }
 
+        const handleExportResistanceData = () => {
+
+        }
+
         return {
             title, formBox, editable, beanFieldDef, recordData, workflow, tempRiseCoolResistancebeanFieldDef, tempRiseCoolResistance, currentTempRiseCommonInfo,
             testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions, isSanRanZu, resistanceTitle,
             coolingModeValue, coolingModeOptions, powerRecordRowDialogVisible, selectedTempRisePowerRecord, tempRiseTestRecordFieldDef, tempRisePowerConfigRemark,
             resistanceRecordRowDialogVisible, selectedTempRiseResistanceRecord, resistanceData, tempRiseTestResistanceFieldDef, printing, fieldWidth, tempTestMode,
-            exportRangeSelectDialogVisible, tempRiseResistanceStartTime, tempRiseResistanceTimeRanges, handleStartExport,
+            exportRangeSelectDialogVisible, tempRiseResistanceStartTime, tempRiseResistanceTimeRanges, handleStartExport, handleExportResistanceData,
             submit, testingKeyChange, timestampformatter, tempRiseRecordRowDClock, handleUpdateTempRiseRecord, handleUpdateTempRiseResistance,
             tempRiseResistanceRowDClock, handleExportData, voltageTypeFormatter
         }
