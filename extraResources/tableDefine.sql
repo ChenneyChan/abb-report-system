@@ -270,6 +270,7 @@ CREATE TABLE IF NOT EXISTS `commonTempRiseConfigRecord` (
   `cooling_mode` VARCHAR(16) NOT NULL COMMENT "冷却方式",
   `testing_mode` INT NOT NULL DEFAULT 1 COMMENT "试验类型",
   `remark` VARCHAR(256) COMMENT "备注",
+  `testing_user` VARCHAR(32) COMMENT "用户",
   `datetime` DATETIME COMMENT "试验时间",
   PRIMARY KEY (`ID`),
   FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade

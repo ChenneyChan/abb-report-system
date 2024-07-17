@@ -17,6 +17,7 @@ export class CommonTempRiseConfigDef {
   cooling_mode: string
   testing_mode: number  // 1、电流电压功率；2、电阻
   remark: string
+  testing_user: string
   datetime: string
 }
 
@@ -32,6 +33,7 @@ export const CommonTempRiseConfigFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'testing_index', routine_desc: '试验次数', hv_spc_desc: '试验次数', dlv_desc: '试验次数', key: false },
   { name: 'cooling_mode', routine_desc: '冷却方式', hv_spc_desc: '冷却方式', dlv_desc: '冷却方式', key: false },
   { name: 'testing_index', routine_desc: '试验类型', hv_spc_desc: '试验类型', dlv_desc: '试验类型', key: false },
+  { name: 'testing_user', routine_desc: '试验人员', hv_spc_desc: '试验人员', dlv_desc: '试验人员', key: false },
   { name: 'remark', routine_desc: '备注', hv_spc_desc: '备注', dlv_desc: '备注', key: false },
 ]
 
