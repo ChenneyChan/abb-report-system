@@ -264,7 +264,7 @@ class Workflow extends WorkflowDef {
     console.log(`TappingVoltages = ${tvString}`)
 
     // 解析水冷字段
-    if (parseCell(sheet, 'A32') === '冷却剂') {
+    if (type === '双绕组' && parseCell(sheet, 'A32') === '冷却剂') {
       this.Coolant = parseCell(sheet, 'D32')
       this.FanMode = parseCell(sheet, 'I32')
       this.Flow = parseFloat(parseCell(sheet, 'D33'))
@@ -274,6 +274,16 @@ class Workflow extends WorkflowDef {
       this.ExternalCirculation = parseCell(sheet, 'O32')
       this.FirstTempRise = parseCell(sheet, 'O33')
       this.BackpackPerformance = parseCell(sheet, 'O34')
+    } else if (type === '三绕组' && parseCell(sheet, 'A33') === '冷却剂') {
+      this.Coolant = parseCell(sheet, 'D33')
+      this.FanMode = parseCell(sheet, 'I33')
+      this.Flow = parseFloat(parseCell(sheet, 'D34'))
+      this.K2 = parseFloat(parseCell(sheet, 'I34'))
+      this.BackpackPower = parseFloat(parseCell(sheet, 'D35'))
+      this.TempRiseReference = parseCell(sheet, 'I35')
+      this.ExternalCirculation = parseCell(sheet, 'O33')
+      this.FirstTempRise = parseCell(sheet, 'O34')
+      this.BackpackPerformance = parseCell(sheet, 'O35')
     }
 
     this.HVMaterial = 'Cu'
