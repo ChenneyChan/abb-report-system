@@ -181,12 +181,14 @@ class Workflow extends WorkflowDef {
       this.ResistanceAO2 = !isDLVSamePower ? null : this.ResistanceAO
       this.ResistanceBO2 = !isDLVSamePower ? null : this.ResistanceBO
       this.ResistanceCO2 = !isDLVSamePower ? null : this.ResistanceCO
+      this.YWTempRise = !isDLVSamePower ? null : this.LWTempRise
       loadLossIndex = '22'
       totalLossIndex = '24'
     } else if (type == '三绕组') {
       this.CoreTempRise = getNumber(parseCell(sheet, 'H25'))
       this.HWTempRise = getNumber(parseCell(sheet, 'H26'))
       this.LWTempRise = getNumber(parseCell(sheet, 'H27'))
+      this.YWTempRise = getNumber(parseCell(sheet, 'H28'))
       this.ResistanceHW = getNumber(parseCell(sheet, 'Q20'))
       this.ResistanceYW = getNumber(parseCell(sheet, 'Q22'))
       this.ResistanceLW = getNumber(parseCell(sheet, 'Q24'))

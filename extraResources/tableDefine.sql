@@ -40,6 +40,7 @@ CREATE TABLE IF NOT EXISTS `Workflow` (
  CoreTempRise DOUBLE COMMENT '铁芯温升(K)',
  HWTempRise DOUBLE COMMENT '高压线圈温升(K)',
  LWTempRise DOUBLE COMMENT '低压线圈温升(K)',
+ YWTempRise DOUBLE COMMENT '低压线圈温升2(K)',
  SoundLevel VARCHAR(12) COMMENT '变压器噪声(dB)',
  PartialDischarge VARCHAR(20) COMMENT '局放(pc)',
  TecnicalStandard VARCHAR(64) COMMENT '参考标准',

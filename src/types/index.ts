@@ -37,6 +37,7 @@ export class WorkflowDef {
   CoreTempRise:number = null // 铁芯温升(K)
   HWTempRise:number = null // 高压线圈温升(K)
   LWTempRise:number = null // 低压线圈温升(K)
+  YWTempRise:number = null // 低压线圈温升(K)
   SoundLevel = '' // 变压器噪声(dB)
   PartialDischarge = '' // 局放(pc)
   TecnicalStandard = '' // 参考标准

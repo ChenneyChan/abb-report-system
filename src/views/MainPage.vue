@@ -102,6 +102,7 @@
         <el-table-column prop="CoreTempRise" label="铁芯温升(K)" width="" />
         <el-table-column prop="HWTempRise" label="高压线圈温升(K)" width="" />
         <el-table-column prop="LWTempRise" label="低压线圈温升(K)" width="" />
+        <el-table-column prop="YWTempRise" label="低压线圈温升2(K)" width="" />
         <el-table-column prop="SoundLevel" label="变压器噪声(dB)" width="" />
         <el-table-column prop="PartialDischarge" label="局放(pc)" width="" />
 

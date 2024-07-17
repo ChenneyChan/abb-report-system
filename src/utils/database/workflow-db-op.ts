@@ -63,7 +63,7 @@ function update(workflow: WorkflowDef, isNew: boolean): Promise<OkPacket> {
       .then((connection: PoolConnection) => {
         const fields =
           'ID, RatedPower, RatedVoltageHv, RatedVoltageLv, RatedCurrentHv, RatedCurrentLv, No, Date, CAL, Type, Phase, Frequency, CONNSymbol, CoolingType, Location, InsulationLevel, InsulationClass, ' +
-          'CoreTempRise, HWTempRise, LWTempRise, SoundLevel, PartialDischarge, TecnicalStandard, ResistanceAO, ResistanceBO, ResistanceCO, Operator, ' +
+          'CoreTempRise, HWTempRise, LWTempRise, YWTempRise, SoundLevel, PartialDischarge, TecnicalStandard, ResistanceAO, ResistanceBO, ResistanceCO, Operator, ' +
           'ProtectionDegree, FirstOrderNo, ResistanceHW, ResistanceLW, LoadLosses75S, LoadLosses75D, LoadLosses145S, LoadLosses145D, NoLoadLossesS, ' +
           'NoLoadLossesD, TotalLosses75S, TotalLosses75D, TotalLosses145S, TotalLosses145D, ImpedanceS, ImpedanceD, NoLoadCurrentS, NoLoadCurrentD, ' +
           'RatedVoltageInterval, Remark, RefTemperature, WorkflowType, FatalMark, HVMaterial, LVMaterial, TappingVoltages, SoundPowerLevel, ' +
@@ -71,7 +71,7 @@ function update(workflow: WorkflowDef, isNew: boolean): Promise<OkPacket> {
           'Coolant, FanMode, Flow, K2, BackpackPower, TempRiseReference, ExternalCirculation, FirstTempRise, BackpackPerformance'
         const masks =
           '?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ' +
-          '?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ' +
+          '?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ' +
           '?, ?, ?, ?, ?, ?, ?, ?, ?, ' +
           '?, ?, ?, ?, ?, ?, ?, ?, ?'
         let addSql
@@ -99,6 +99,7 @@ function update(workflow: WorkflowDef, isNew: boolean): Promise<OkPacket> {
             workflow.CoreTempRise,
             workflow.HWTempRise,
             workflow.LWTempRise,
+            workflow.YWTempRise,
             workflow.SoundLevel,
             workflow.PartialDischarge,
             workflow.TecnicalStandard,
@@ -157,7 +158,7 @@ function update(workflow: WorkflowDef, isNew: boolean): Promise<OkPacket> {
             'UPDATE workflow SET ' +
             'RatedPower = ?, RatedVoltageHv = ?, RatedVoltageLv = ?, RatedCurrentHv = ?, RatedCurrentLv = ?, ' +
             'No = ?, Date = ?, CAL = ?, Type = ?, Phase = ?, Frequency = ?, CONNSymbol = ?, CoolingType = ?, Location = ?, ' +
-            'InsulationLevel = ?, InsulationClass = ?, CoreTempRise = ?, HWTempRise = ?, LWTempRise = ?, SoundLevel = ?, PartialDischarge = ?, TecnicalStandard = ?,' +
+            'InsulationLevel = ?, InsulationClass = ?, CoreTempRise = ?, HWTempRise = ?, LWTempRise = ?, YWTempRise = ?, SoundLevel = ?, PartialDischarge = ?, TecnicalStandard = ?,' +
             'ResistanceAO = ?, ResistanceBO = ?, ResistanceCO = ?, Operator = ?,' +
             'ProtectionDegree = ?, FirstOrderNo = ?, ResistanceHW = ?, ResistanceLW = ?, LoadLosses75S = ?, LoadLosses75D = ?, ' +
             'LoadLosses145S = ?, LoadLosses145D = ?, NoLoadLossesS = ?, NoLoadLossesD = ?, TotalLosses75S = ?, TotalLosses75D = ?, ' +
@@ -186,6 +187,7 @@ function update(workflow: WorkflowDef, isNew: boolean): Promise<OkPacket> {
             workflow.CoreTempRise,
             workflow.HWTempRise,
             workflow.LWTempRise,
+            workflow.YWTempRise,
             workflow.SoundLevel,
             workflow.PartialDischarge,
             workflow.TecnicalStandard,

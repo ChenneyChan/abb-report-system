@@ -3,14 +3,8 @@
     <bean-detail-head :title="title" @onSubmit="submit" @switchEdit="enableEdit" @goBack="goBack"></bean-detail-head>
 
     <div v-if="workflow != null" class="border-box">
-      <el-form
-        label-position="right"
-        label-width="180px"
-        :model="workflow"
-        class="m-font-default"
-        size="default"
-        :disabled="!editable"
-      >
+      <el-form label-position="right" label-width="180px" :model="workflow" class="m-font-default" size="default"
+        :disabled="!editable">
         <el-row :gutter="4">
           <el-col :span="span">
             <el-form-item label="工作令编号" required>
@@ -24,12 +18,8 @@
           <el-col :span="span">
             <el-form-item label="工作令类型" required>
               <el-select v-model="workflow.WorkflowType" disabled>
-                <el-option
-                  v-for="type in workflowTypes"
-                  :key="type.value"
-                  :label="type.label"
-                  :value="type.value"
-                ></el-option>
+                <el-option v-for="type in workflowTypes" :key="type.value" :label="type.label"
+                  :value="type.value"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
@@ -152,8 +142,13 @@
             </el-form-item>
           </el-col>
           <el-col :span="span">
-            <el-form-item label="低压线圈温升(K)">
+            <el-form-item :label="workflow.WorkflowType === '三绕组' ? '低压线圈温升1(K)' : '低压线圈温升(K)'">
               <el-input v-model="workflow.LWTempRise" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="span" v-if="workflow.WorkflowType === '三绕组'">
+            <el-form-item label="低压线圈温升2(K)">
+              <el-input v-model="workflow.YWTempRise" />
             </el-form-item>
           </el-col>
           <el-col :span="span">
@@ -203,9 +198,7 @@
           </el-col>
 
           <el-col :span="span">
-            <el-form-item
-              :label="workflow.WorkflowType === '三绕组' ? '75°C时低压2线圈电阻(Ω)' : '75°C时低压线圈电阻(Ω)'"
-            >
+            <el-form-item :label="workflow.WorkflowType === '三绕组' ? '75°C时低压2线圈电阻(Ω)' : '75°C时低压线圈电阻(Ω)'">
               <el-input v-model="workflow.ResistanceLW" />
             </el-form-item>
           </el-col>
@@ -384,178 +377,178 @@
 </template>
 
 <script lang="ts">
-  import WorkflowDbOp from '../utils/database/workflow-db-op'
-  import { computed, defineComponent, onMounted, onUnmounted, ref } from 'vue'
-  import { useStore } from 'vuex'
-  import { useRouter } from 'vue-router'
-  import { ElMessage, ElNotification } from 'element-plus'
-  import BeanDetailHead from '@renderer/components/CommonlHeader.vue'
-  import { getLogger } from '../utils/logger'
-  import { dataFormat, getNumber } from '@renderer/utils'
-  import { MysqlError, OkPacket } from 'mysql'
-  import { WorkflowDef } from '@renderer/types'
-  import { generateDefaultTestingTable } from '@renderer/utils/dataProcessor'
+import WorkflowDbOp from '../utils/database/workflow-db-op'
+import { computed, defineComponent, onMounted, onUnmounted, ref } from 'vue'
+import { useStore } from 'vuex'
+import { useRouter } from 'vue-router'
+import { ElMessage, ElNotification } from 'element-plus'
+import BeanDetailHead from '@renderer/components/CommonlHeader.vue'
+import { getLogger } from '../utils/logger'
+import { dataFormat, getNumber } from '@renderer/utils'
+import { MysqlError, OkPacket } from 'mysql'
+import { WorkflowDef } from '@renderer/types'
+import { generateDefaultTestingTable } from '@renderer/utils/dataProcessor'
 
-  export default defineComponent({
-    name: 'WorkflowDetail',
-    components: { BeanDetailHead },
-    setup() {
-      const logger = getLogger('workflow-detail')
-      const workflow = ref<WorkflowDef | null>(null)
-      const isImport = ref<boolean>(false)
-      const span = ref<number>(12)
-      const editable = ref<boolean>(false)
-      const workflowTypes = ref([
-        { value: '双绕组', label: '双绕组' },
-        { value: '三绕组', label: '三绕组' },
-        // { value: '水冷产品', label: '水冷产品' },
-      ])
-      const dialogVisible = ref(false)
-      const router = useRouter()
+export default defineComponent({
+  name: 'WorkflowDetail',
+  components: { BeanDetailHead },
+  setup() {
+    const logger = getLogger('workflow-detail')
+    const workflow = ref<WorkflowDef | null>(null)
+    const isImport = ref<boolean>(false)
+    const span = ref<number>(12)
+    const editable = ref<boolean>(false)
+    const workflowTypes = ref([
+      { value: '双绕组', label: '双绕组' },
+      { value: '三绕组', label: '三绕组' },
+      // { value: '水冷产品', label: '水冷产品' },
+    ])
+    const dialogVisible = ref(false)
+    const router = useRouter()
 
-      const store = useStore()
+    const store = useStore()
 
-      const show145TempValue = computed(() => {
-        const w = workflow.value
-        if (w == null || w.RefTemperature == null) {
-          return false
-        }
-        return getNumber(w.RefTemperature) != 75
-      })
-      const status = computed(() => {
-        return isImport.value ? '导入' : '更新'
-      })
-
-      const title = computed(() => {
-        return '工作令-' + status.value
-      })
-
-      const goBack = function () {
-        router.push('/')
+    const show145TempValue = computed(() => {
+      const w = workflow.value
+      if (w == null || w.RefTemperature == null) {
+        return false
       }
-      const enableEdit = function () {
-        editable.value = !editable.value
+      return getNumber(w.RefTemperature) != 75
+    })
+    const status = computed(() => {
+      return isImport.value ? '导入' : '更新'
+    })
+
+    const title = computed(() => {
+      return '工作令-' + status.value
+    })
+
+    const goBack = function () {
+      router.push('/')
+    }
+    const enableEdit = function () {
+      editable.value = !editable.value
+    }
+    const submit = function () {
+      console.log('submit workflow, key = ' + workflow.value.ID)
+      if (workflow.value.ID === '') {
+        ElMessage.error({
+          message: '请输入正确的工作令编号'
+        })
+        return
       }
-      const submit = function () {
-        console.log('submit workflow, key = ' + workflow.value.ID)
-        if (workflow.value.ID === '') {
-          ElMessage.error({
-            message: '请输入正确的工作令编号'
+      WorkflowDbOp.update(workflow.value, isImport.value)
+        .then((result: OkPacket) => {
+          ElMessage.success({
+            //   message: `数据${status.value}成功${isImport.value ? '，编号' + result.insertId : ''}`
+            message: `数据${status.value}成功`
           })
-          return
-        }
-        WorkflowDbOp.update(workflow.value, isImport.value)
-          .then((result: OkPacket) => {
-            ElMessage.success({
-              //   message: `数据${status.value}成功${isImport.value ? '，编号' + result.insertId : ''}`
-              message: `数据${status.value}成功`
-            })
-            console.log('--------------------------INSERT----------------------------')
-            // console.log('INSERT ID:',result.insertId);
-            console.log('INSERT RESULT:\r\n', JSON.stringify(result))
-            console.log('-----------------------------------------------------------------\n\n')
+          console.log('--------------------------INSERT----------------------------')
+          // console.log('INSERT ID:',result.insertId);
+          console.log('INSERT RESULT:\r\n', JSON.stringify(result))
+          console.log('-----------------------------------------------------------------\n\n')
 
-            generateDefaultTestingTable(workflow.value)
+          generateDefaultTestingTable(workflow.value)
 
-            setTimeout(() => {
-              router.push('/')
-            }, 1000)
+          setTimeout(() => {
+            router.push('/')
+          }, 1000)
+        })
+        .catch((err: MysqlError) => {
+          logger.error('[INSERT ERROR] - ' + err.message)
+          console.log(`${JSON.stringify(err)}`)
+          let message: string
+          let title = isImport.value ? '导入失败' : '更新失败'
+          if (err.code === 'ER_DUP_ENTRY') {
+            message = '<strong>工作令编号重复，请输入唯一的工作令编号</strong>'
+          } else {
+            if (err.code === 'WARN_DATA_TRUNCATED') {
+              const regex = /'(.*?)'/g;
+              let match = regex.exec(err.sqlMessage)
+              console.log(match[0])
+              message = `<strong>数据${status.value}失败，请重试</strong><br/><strong>错误码：</strong>${err.code}<br/><strong>错误信息：</strong>${match[0]}字段错误`
+            } else
+              message = `<strong>数据${status.value}失败，请重试</strong><br/><strong>错误码：</strong>${err.code}<br/><strong>错误信息：</strong>${err.sqlMessage}`
+          }
+          ElNotification({
+            title,
+            message,
+            type: 'error',
+            dangerouslyUseHTMLString: true,
+            position: 'bottom-right'
           })
-          .catch((err: MysqlError) => {
-            logger.error('[INSERT ERROR] - ' + err.message)
-            console.log(`${JSON.stringify(err)}`)
-            let message: string
-            let title = isImport.value ? '导入失败' : '更新失败'
-            if (err.code === 'ER_DUP_ENTRY') {
-              message = '<strong>工作令编号重复，请输入唯一的工作令编号</strong>'
-            } else {
-              if (err.code === 'WARN_DATA_TRUNCATED') {
-                const regex = /'(.*?)'/g;
-                let match = regex.exec(err.sqlMessage)
-                console.log(match[0])
-                message = `<strong>数据${status.value}失败，请重试</strong><br/><strong>错误码：</strong>${err.code}<br/><strong>错误信息：</strong>${match[0]}字段错误`
-              } else
-                message = `<strong>数据${status.value}失败，请重试</strong><br/><strong>错误码：</strong>${err.code}<br/><strong>错误信息：</strong>${err.sqlMessage}`
-            }
-            ElNotification({
-              title,
-              message,
-              type: 'error',
-              dangerouslyUseHTMLString: true,
-              position: 'bottom-right'
-            })
-          })
+        })
+    }
+    const resizeSpan = () => {
+      let formContainer = document.querySelector('.border-box')
+      if (formContainer == null) {
+        return
       }
-      const resizeSpan = () => {
-        let formContainer = document.querySelector('.border-box')
-        if (formContainer == null) {
-          return
-        }
-        if (formContainer.clientWidth > 855) {
-          span.value = 8
-        } else if (formContainer.clientWidth > 680) {
-          span.value = 12
-        } else {
-          span.value = 24
-        }
-      }
-
-      const workflowIdFodModify = ref('')
-      const handleConfirm = () => {
-        console.log(`workflowIdFodModify = ${workflowIdFodModify.value}`)
-        dialogVisible.value = false
-        if (workflowIdFodModify.value !== workflow.value.ID && workflowIdFodModify.value.length > 0) {
-          WorkflowDbOp.updateId(workflow.value, workflowIdFodModify.value)
-            .then(() => {
-              workflow.value.ID = workflowIdFodModify.value
-              ElMessage.success('更新成功！')
-            })
-            .catch((err) => {
-              logger.error(err)
-              ElMessage.error('更新失败！')
-            })
-        }
-      }
-
-      onMounted(() => {
-        workflow.value = store.getters.workflow
-        isImport.value = store.getters.isImport
-        console.log(workflow.value, isImport.value)
-        console.log(workflow.value.ID)
-        if (isImport.value) workflow.value.Date = dataFormat(new Date(), 'yyyy-MM-dd HH:mm:ss')
-        editable.value = isImport.value
-        setTimeout(() => {
-          resizeSpan()
-        }, 10)
-
-        // 添加 resize 绑定事件
-        window.addEventListener('resize', resizeSpan, false)
-        // 工作令ID更改
-        workflowIdFodModify.value = workflow.value.ID
-      })
-
-      onUnmounted(() => {
-        window.removeEventListener('resize', resizeSpan)
-      })
-
-      return {
-        workflow,
-        workflowTypes,
-        isImport,
-        span,
-        editable,
-        title,
-        goBack,
-        enableEdit,
-        submit,
-        resizeSpan,
-        workflowIdFodModify,
-        dialogVisible,
-        show145TempValue,
-        handleConfirm
+      if (formContainer.clientWidth > 855) {
+        span.value = 8
+      } else if (formContainer.clientWidth > 680) {
+        span.value = 12
+      } else {
+        span.value = 24
       }
     }
-  })
+
+    const workflowIdFodModify = ref('')
+    const handleConfirm = () => {
+      console.log(`workflowIdFodModify = ${workflowIdFodModify.value}`)
+      dialogVisible.value = false
+      if (workflowIdFodModify.value !== workflow.value.ID && workflowIdFodModify.value.length > 0) {
+        WorkflowDbOp.updateId(workflow.value, workflowIdFodModify.value)
+          .then(() => {
+            workflow.value.ID = workflowIdFodModify.value
+            ElMessage.success('更新成功！')
+          })
+          .catch((err) => {
+            logger.error(err)
+            ElMessage.error('更新失败！')
+          })
+      }
+    }
+
+    onMounted(() => {
+      workflow.value = store.getters.workflow
+      isImport.value = store.getters.isImport
+      console.log(workflow.value, isImport.value)
+      console.log(workflow.value.ID)
+      if (isImport.value) workflow.value.Date = dataFormat(new Date(), 'yyyy-MM-dd HH:mm:ss')
+      editable.value = isImport.value
+      setTimeout(() => {
+        resizeSpan()
+      }, 10)
+
+      // 添加 resize 绑定事件
+      window.addEventListener('resize', resizeSpan, false)
+      // 工作令ID更改
+      workflowIdFodModify.value = workflow.value.ID
+    })
+
+    onUnmounted(() => {
+      window.removeEventListener('resize', resizeSpan)
+    })
+
+    return {
+      workflow,
+      workflowTypes,
+      isImport,
+      span,
+      editable,
+      title,
+      goBack,
+      enableEdit,
+      submit,
+      resizeSpan,
+      workflowIdFodModify,
+      dialogVisible,
+      show145TempValue,
+      handleConfirm
+    }
+  }
+})
 </script>
 
 <style></style>
