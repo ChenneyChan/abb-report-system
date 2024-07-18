@@ -216,6 +216,8 @@
                         <el-table-column prop="ResistanceHV" label="高压电阻（Ω）" width="140" v-if="!isSanRanZu" />
                         <el-table-column prop="CurrentLV" label="低压电流（A）" width="140" v-if="!isSanRanZu" />
                         <el-table-column prop="ResistanceLV" label="低压电阻（Ω）" width="140" v-if="!isSanRanZu" />
+                        <el-table-column prop="CurrentYV" label="低压电流（A）" width="140" v-if="isSanRanZu" />
+                        <el-table-column prop="ResistanceYV" label="低压电阻（Ω）" width="140" v-if="isSanRanZu" />
                     </el-table-column>
                 </el-table>
             </div>

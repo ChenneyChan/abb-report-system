@@ -15,8 +15,10 @@ export class CommonTempRiseTestResistanceDef {
   CurrentTime: string
   CurrentHV: number
   CurrentLV: number
+  CurrentYV: number
   ResistanceHV: number
   ResistanceLV: number
+  ResistanceYV: number
 }
 
 /**
@@ -30,8 +32,10 @@ export const CommonTempRiseTestResistanceFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'CurrentTime', routine_desc: '采集时间', hv_spc_desc: '采集时间', dlv_desc: '采集时间', key: false },
   { name: 'CurrentHV', routine_desc: '高压电流', hv_spc_desc: '高压电流', dlv_desc: '高压电流', key: false },
   { name: 'ResistanceHV', routine_desc: '高压电阻', hv_spc_desc: '高压电阻', dlv_desc: '高压电阻', key: false },
-  { name: 'CurrentLV', routine_desc: '低压电流', hv_spc_desc: '低压电流', dlv_desc: '低压电流', key: false },
-  { name: 'ResistanceLV', routine_desc: '低压电阻', hv_spc_desc: '低压电阻', dlv_desc: '低压电阻', key: false },
+  { name: 'CurrentLV', routine_desc: '低压电流', hv_spc_desc: '低压电流', dlv_desc: '低压电流1', key: false },
+  { name: 'ResistanceLV', routine_desc: '低压电阻', hv_spc_desc: '低压电阻', dlv_desc: '低压电阻1', key: false },
+  { name: 'CurrentYV', routine_desc: '低压电流2', hv_spc_desc: '低压电流2', dlv_desc: '低压电流2', db_ignore: true },
+  { name: 'ResistanceYV', routine_desc: '低压电阻2', hv_spc_desc: '低压电阻2', dlv_desc: '低压电阻2', db_ignore: true },
 ]
 
 /**
