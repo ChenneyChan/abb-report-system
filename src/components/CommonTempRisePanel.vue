@@ -657,7 +657,6 @@ export default defineComponent({
         const handleExportData = async () => {
             logger.info('handleExportData')
 
-            tempRiseResistanceStartTime.value = null
             var tempRiseTestResistances: CommonTempRiseTestResistanceDef[] = null
             var _vs = await CommonTempRiseConfig.getByKey(workflow.value.ID, '负载', testingStatusValue.value, testingIndexValue.value, coolingModeValue.value, 2)
             if (_vs != null && _vs.length > 0) {
@@ -674,6 +673,7 @@ export default defineComponent({
             } else {
                 handleStartExport()
             }
+            tempRiseResistanceStartTime.value = tempRiseResistanceTimeRanges.value.length > 0 ? tempRiseResistanceTimeRanges.value[0] : null
         }
 
         const tempRiseResistanceStartTime = ref<string>(null)
