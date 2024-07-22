@@ -19,6 +19,9 @@ export class CommonTempRiseTestResistanceDef {
   ResistanceHV: number
   ResistanceLV: number
   ResistanceYV: number
+  hvFromDB: boolean
+  lv1FromDB: boolean
+  lv2FromDB: boolean
 }
 
 /**

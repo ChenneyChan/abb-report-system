@@ -563,6 +563,9 @@ export default defineComponent({
                                 ResistanceLV: (i < lv1.length ? lv1[i].ResistanceHV : null),
                                 CurrentYV: (i < lv2.length ? lv2[i].CurrentHV : null),
                                 ResistanceYV: (i < lv2.length ? lv2[i].ResistanceHV : null),
+                                hvFromDB: true,
+                                lv1FromDB: (i < lv1.length),
+                                lv2FromDB: (i < lv2.length),
                             } as CommonTempRiseTestResistanceDef
                             resistanceData.value.push(resistance)
                         }
@@ -668,6 +671,48 @@ export default defineComponent({
             if (selectedTempRiseResistanceRecord.value == null) {
                 return
             }
+            if (isSanRaoZu.value) {
+                var hv = {
+                    ID: selectedTempRiseResistanceRecord.value.ID,
+                    SortIndex: selectedTempRiseResistanceRecord.value.SortIndex,
+                    CurrentTime: selectedTempRiseResistanceRecord.value.CurrentTime,
+                    CurrentHV: selectedTempRiseResistanceRecord.value.CurrentHV,
+                    ResistanceHV: selectedTempRiseResistanceRecord.value.ResistanceHV,
+                    VoltageType: 1
+                } as CommonTempRiseTestResistanceDef
+                var lv1 = {
+                    ID: selectedTempRiseResistanceRecord.value.ID,
+                    SortIndex: selectedTempRiseResistanceRecord.value.SortIndex,
+                    CurrentTime: selectedTempRiseResistanceRecord.value.CurrentTime,
+                    CurrentHV: selectedTempRiseResistanceRecord.value.CurrentLV,
+                    ResistanceHV: selectedTempRiseResistanceRecord.value.ResistanceLV,
+                    VoltageType: 2
+                } as CommonTempRiseTestResistanceDef
+                var lv2 = {
+                    ID: selectedTempRiseResistanceRecord.value.ID,
+                    SortIndex: selectedTempRiseResistanceRecord.value.SortIndex,
+                    CurrentTime: selectedTempRiseResistanceRecord.value.CurrentTime,
+                    CurrentHV: selectedTempRiseResistanceRecord.value.CurrentYV,
+                    ResistanceHV: selectedTempRiseResistanceRecord.value.ResistanceYV,
+                    VoltageType: 3
+                } as CommonTempRiseTestResistanceDef
+
+                CommonTempRiseTestResistance.updateDb(hv, (err: MysqlError | null) => { if (err) { ElMessageBox.alert("数据刷新失败，请检查后重试"); } })
+
+                if (selectedTempRiseResistanceRecord.value.lv1FromDB) {
+                    CommonTempRiseTestResistance.updateDb(lv1, (err: MysqlError | null) => { if (err) { ElMessageBox.alert("数据刷新失败，请检查后重试"); } })
+                } else if (lv1.CurrentHV != null || lv1.ResistanceHV != null) {
+                    CommonTempRiseTestResistance.insertDb(lv1, (err: MysqlError | null) => { if (err) { ElMessageBox.alert("数据刷新失败，请检查后重试"); } else { selectedTempRiseResistanceRecord.value.lv1FromDB = true } })
+                }
+
+                if (selectedTempRiseResistanceRecord.value.lv2FromDB) {
+                    CommonTempRiseTestResistance.updateDb(lv2, (err: MysqlError | null) => { if (err) { ElMessageBox.alert("数据刷新失败，请检查后重试"); } })
+                } else if (lv2.CurrentHV != null || lv2.ResistanceHV != null) {
+                    CommonTempRiseTestResistance.insertDb(lv2, (err: MysqlError | null) => { if (err) { ElMessageBox.alert("数据刷新失败，请检查后重试"); } else { selectedTempRiseResistanceRecord.value.lv2FromDB = true } })
+                }
+                resistanceRecordRowDialogVisible.value = false
+                return
+            }
             CommonTempRiseTestResistance.updateDb(selectedTempRiseResistanceRecord.value, (err: MysqlError | null, result?: OkPacket) => {
                 if (err) {
                     ElMessageBox.alert("数据刷新失败，请检查后重试");
@@ -740,7 +785,7 @@ export default defineComponent({
         }
 
         const handleExportResistanceData = () => {
-            if (resistanceData.value == null || resistanceData.value.length == 0) {
+            if (resistanceDataSource == null || resistanceDataSource.length == 0) {
                 ElMessage({
                     message: "热电阻数据为空，无法导出！"
                 })
@@ -749,7 +794,7 @@ export default defineComponent({
             printing.value = true
             const data = {
                 workflow: workflow.value,
-                resistances: resistanceData.value,
+                resistances: resistanceDataSource,
                 testing_phase: testingPhaseValue.value,
                 testing_index: testingIndexValue.value,
                 testing_status: testingStatusValue.value,
