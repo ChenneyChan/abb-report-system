@@ -214,16 +214,16 @@
                     <el-table-column>
                         <el-table-column prop="SortIndex" label="序号" width="120" v-show="false" />
                         <el-table-column prop="CurrentTime" label="采集时间" width="120" />
-                        <el-table-column prop="VoltageType" label="试验项" width="120" v-if="isSanRanZu"
+                        <el-table-column prop="VoltageType" label="试验项" width="120" v-if="false"
                             :formatter="voltageTypeFormatter" />
-                        <el-table-column prop="CurrentHV" label="电流（A）" width="120" v-if="isSanRanZu" />
-                        <el-table-column prop="ResistanceHV" label="电阻" width="120" v-if="isSanRanZu" />
-                        <el-table-column prop="CurrentHV" label="高压电流（A）" width="140" v-if="!isSanRanZu" />
-                        <el-table-column prop="ResistanceHV" label="高压电阻（Ω）" width="140" v-if="!isSanRanZu" />
-                        <el-table-column prop="CurrentLV" label="低压电流（A）" width="140" v-if="!isSanRanZu" />
-                        <el-table-column prop="ResistanceLV" label="低压电阻（Ω）" width="140" v-if="!isSanRanZu" />
-                        <el-table-column prop="CurrentYV" label="低压电流（A）" width="140" v-if="isSanRanZu" />
-                        <el-table-column prop="ResistanceYV" label="低压电阻（Ω）" width="140" v-if="isSanRanZu" />
+                        <el-table-column prop="CurrentHV" label="高压电流（A）" width="140" />
+                        <el-table-column prop="ResistanceHV" label="高压电阻（Ω）" width="140" />
+                        <el-table-column prop="CurrentLV" label="低压电流（A）" width="140" v-if="!isSanRaoZu" />
+                        <el-table-column prop="ResistanceLV" label="低压电阻（Ω）" width="140" v-if="!isSanRaoZu" />
+                        <el-table-column prop="CurrentLV" label="低压1电流（A）" width="140" v-if="isSanRaoZu" />
+                        <el-table-column prop="ResistanceLV" label="低压1电阻（Ω）" width="140" v-if="isSanRaoZu" />
+                        <el-table-column prop="CurrentYV" label="低压2电流（A）" width="140" v-if="isSanRaoZu" />
+                        <el-table-column prop="ResistanceYV" label="低压2电阻（Ω）" width="140" v-if="isSanRaoZu" />
                     </el-table-column>
                 </el-table>
             </div>
@@ -436,6 +436,7 @@ export default defineComponent({
 
         const recordData = ref<CommonTempRiseTestRecordDef[]>([])
         const resistanceData = ref<CommonTempRiseTestResistanceDef[]>([])
+        var resistanceDataSource = null as (CommonTempRiseTestResistanceDef[] | null)
 
         const testingPhaseValue = ref('空载')
         const testingPhaseOptions = ref([
@@ -495,7 +496,7 @@ export default defineComponent({
             return 'COMMON'
         })
 
-        const isSanRanZu = computed(() => {
+        const isSanRaoZu = computed(() => {
             return workflow.value.WorkflowType === '三绕组'
         })
 
@@ -534,6 +535,7 @@ export default defineComponent({
         const updateResistanceRecords = async () => {
             var _vs = await CommonTempRiseConfig.getByKey(workflow.value.ID, testingPhaseValue.value, testingStatusValue.value, testingIndexValue.value, coolingModeValue.value, 2)
             if (_vs == null || _vs.length == 0) {
+                resistanceDataSource = null
                 resistanceData.value = null
                 currentTempRiseResistanceConfig = null
                 tempRiseResistanceTester.value = ''
@@ -541,7 +543,32 @@ export default defineComponent({
                 currentTempRiseResistanceConfig = _vs[0]
                 tempRiseResistanceTester.value = currentTempRiseResistanceConfig.testing_user
                 CommonTempRiseTestResistance.getById(_vs[0].ID).then((v) => {
-                    resistanceData.value = v
+                    resistanceDataSource = v
+                    // if (v.filter((item: CommonTempRiseTestResistanceDef) => { return item.VoltageType != 0 }).length > 0) {
+                    // }
+                    if (isSanRaoZu.value) {
+                        resistanceData.value = []
+                        var hv = v.filter((item: CommonTempRiseTestResistanceDef) => { return item.VoltageType == 1 }).sort((a, b) => a.SortIndex - b.SortIndex)
+                        var lv1 = v.filter((item: CommonTempRiseTestResistanceDef) => { return item.VoltageType == 2 }).sort((a, b) => a.SortIndex - b.SortIndex)
+                        var lv2 = v.filter((item: CommonTempRiseTestResistanceDef) => { return item.VoltageType == 3 }).sort((a, b) => a.SortIndex - b.SortIndex)
+
+                        for (var i = 0; i < hv.length; i++) {
+                            var resistance = {
+                                ID: hv[i].ID,
+                                SortIndex: hv[i].SortIndex,
+                                CurrentTime: hv[i].CurrentTime,
+                                CurrentHV: hv[i].CurrentHV,
+                                ResistanceHV: hv[i].ResistanceHV,
+                                CurrentLV: (i < lv1.length ? lv1[i].CurrentHV : null),
+                                ResistanceLV: (i < lv1.length ? lv1[i].ResistanceHV : null),
+                                CurrentYV: (i < lv2.length ? lv2[i].CurrentHV : null),
+                                ResistanceYV: (i < lv2.length ? lv2[i].ResistanceHV : null),
+                            } as CommonTempRiseTestResistanceDef
+                            resistanceData.value.push(resistance)
+                        }
+                    } else {
+                        resistanceData.value = v
+                    }
                 })
             }
         }
@@ -733,7 +760,7 @@ export default defineComponent({
 
         return {
             title, formBox, editable, beanFieldDef, recordData, workflow, tempRiseCoolResistancebeanFieldDef, tempRiseCoolResistance, currentTempRiseCommonInfo,
-            testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions, isSanRanZu, resistanceTitle,
+            testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions, isSanRaoZu, resistanceTitle,
             coolingModeValue, coolingModeOptions, powerRecordRowDialogVisible, selectedTempRisePowerRecord, tempRiseTestRecordFieldDef, tempRisePowerConfigRemark,
             resistanceRecordRowDialogVisible, selectedTempRiseResistanceRecord, resistanceData, tempRiseTestResistanceFieldDef, printing, fieldWidth, tempTestMode,
             tempRiseResistanceTester,
