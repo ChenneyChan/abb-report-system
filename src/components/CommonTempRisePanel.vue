@@ -307,7 +307,7 @@ import { TempRiseCoolResistance, TempRiseCoolResistanceDef, TempRiseCoolResistan
 import { MysqlError, OkPacket } from 'mysql';
 import { dateTimeFormat } from '@renderer/utils';
 import { CommonTempRiseTestResistance, CommonTempRiseTestResistanceDef, CommonTempRiseTestResistanceFieldsDef } from '@renderer/utils/bean/common-temp-rise-resistance';
-import { exportCommTempRise } from '@renderer/utils/printer';
+import { exportCommTempRise, exportCommTempRiseResisitance } from '@renderer/utils/printer';
 import { CommTempRiseReport } from '../../types';
 import { TempRiseCommonInfo, TempRiseCommonInfoDef } from '@renderer/utils/bean/temp-rise-common-info';
 
@@ -713,7 +713,22 @@ export default defineComponent({
         }
 
         const handleExportResistanceData = () => {
-
+            if (resistanceData.value == null || resistanceData.value.length == 0) {
+                ElMessage({
+                    message: "热电阻数据为空，无法导出！"
+                })
+                return
+            }
+            printing.value = true
+            const data = {
+                workflow: workflow.value,
+                resistances: resistanceData.value,
+                testing_phase: testingPhaseValue.value,
+                testing_index: testingIndexValue.value,
+                testing_status: testingStatusValue.value,
+                cooling_mode: coolingModeValue.value
+            }
+            exportCommTempRiseResisitance(data, () => { printing.value = false })
         }
 
         return {

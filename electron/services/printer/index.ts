@@ -241,3 +241,31 @@ export function exportCommonTempRise(data: string, callback: (error?: any, succe
     callback(err, false)
   }
 }
+
+export function exportCommonTempRiseResistance(data: string, callback: (error?: any, success?: boolean) => void) {
+  console.log('exportCommonTempRiseResistance')
+
+  const file = tmpdir + '\\' + '__temp__com__temp__rise_resistance__.json'
+  console.log(`save json to file : ${file}`)
+
+  const json = data
+  try {
+    fs.writeFileSync(file, json, {})
+    console.log('save to json file success')
+
+    const executablePath = path.join(process.cwd(), 'extraResources', 'workflow-printer', 'FrameworkExcel.exe')
+
+    const cmd = executablePath + ' ' + file + ' NULL_FOR_COMMON_TEMP_RISE_RESISTANCE'
+    exec(cmd, (err: ExecException) => {
+      if (err) {
+        console.log(err)
+        callback(err, false)
+      } else {
+        callback(null, true)
+      }
+    })
+  } catch (err) {
+    console.log(`fail to write json file ${err}`)
+    callback(err, false)
+  }
+}

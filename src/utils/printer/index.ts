@@ -8,6 +8,7 @@ import { assignValueToReports, directResistanceConvert, inductionConvert, loadCo
 import { VoltageCurrent } from '../bean/voltage-current'
 import { VoltageRatioNew } from '../bean/voltage-ratio-new'
 import { DCResistanceNew } from '../bean/d-c-resistance-new'
+import { CommonTempRiseTestResistanceDef } from '../bean/common-temp-rise-resistance'
 
 const logger = getLogger('config')
 
@@ -102,4 +103,15 @@ export function exportCommTempRise(data: CommTempRiseReport, callback: (success:
     callback(true)
   })
   ipcRenderer.send('m-event-comm-temp-rise', JSON.stringify(data))
+}
+
+export function exportCommTempRiseResisitance(data, callback: (success: boolean) => void) {
+  console.log(`print commTempRiseResistance`)
+  // listen for replay
+  ipcRenderer.once('m-event-comm-temp-rise-resistance-reply', (event, arg) => {
+    logger.info(`print result = ${arg}`)
+    console.log(arg)
+    callback(true)
+  })
+  ipcRenderer.send('m-event-comm-temp-rise-resistance', JSON.stringify(data))
 }
