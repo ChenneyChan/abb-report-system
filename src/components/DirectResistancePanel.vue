@@ -77,6 +77,7 @@ import { getLogger } from '@renderer/utils/logger';
 import { useStore } from 'vuex';
 import { MysqlError, OkPacket } from 'mysql';
 import { DCResistanceNew, DCResistanceNewDef, DCResistanceNewFieldsDef } from '@renderer/utils/bean/d-c-resistance-new';
+import { isNumber } from 'element-plus/es/utils/types.mjs';
 
 export default defineComponent({
     name: 'VoltageRatioPanel',
@@ -125,11 +126,35 @@ export default defineComponent({
             if (_vs == null || _vs.length == 0) {
                 recordData.value = null
             } else {
-                recordData.value = _vs
                 _vs.forEach(v => {
                     if (v.Tapping == '1')
                         firstTappingRecord.value = v
                 });
+                _vs.sort((a: DCResistanceNewDef, b: DCResistanceNewDef) => {
+                    if (a.Winding === '高压') {
+                        if (b.Winding !== '高压') {
+                            return -1
+                        }
+                    } else if (a.Winding === '低压一') {
+                        if (b.Winding === '高压') {
+                            return 1
+                        } else if (b.Winding === '低压二') {
+                            return -1
+                        }
+                    } else if (a.Winding === '低压二') {
+                        if (b.Winding != '低压二') {
+                            return 1
+                        }
+                    }
+                    if (isNumber(a.Tapping) && isNumber(b.Tapping)) {
+                        return parseInt(a.Tapping) - parseInt(b.Tapping)
+                    }
+                    if (isNumber(a.Tapping)) {
+                        return -1
+                    }
+                    return 1
+                })
+                recordData.value = _vs
             }
         }
 
