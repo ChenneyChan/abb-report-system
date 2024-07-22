@@ -1,5 +1,5 @@
 <template>
-    <div class="m-data-header">
+    <div class="m-data-header" v-if="false">
         <h2 style="width: 200px; display: inline-block">{{ title }}</h2>
         <div class="m-float-right">
             <el-button-group>
@@ -14,26 +14,69 @@
         </div>
     </div>
 
-    <div ref="formBox" v-for="(voltageCurrent, index) in voltageCurrents">
-        <el-form label-position="right" label-width="200px" :model="voltageCurrent" class="m-font-default"
-            size="default">
-            <el-row :gutter="20">
-                <el-col v-for="(field, index) in beanFieldDef" v-show="((recordType === 1 && field.routine_desc !== 'none' && field.routine_desc !== '空负载类型') ||
-                    (recordType === 2 && field.hv_spc_desc !== 'none' && field.routine_desc !== '空负载类型') ||
-                    (recordType === 3 && field.dlv_desc !== 'none' && field.routine_desc !== '空负载类型'))
-                    " :key="index" :span="12" :lg="8">
-                    <el-form-item
-                        :class="{ 'm-standard-record': field.is_standard, 'm-testing-record': !field.is_standard && !field.key }"
-                        :label="recordType === 1 ? field.routine_desc : recordType === 2 ? field.hv_spc_desc : field.dlv_desc"
-                        style="margin-bottom: 14px">
-                        <el-input v-model="voltageCurrent[field.name]" :disabled="field.key || field.parent_key"
-                            :readonly="!editable" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-        </el-form>
-        <el-divider />
+    <div class="key-field">
+        <el-table :data="voltageCurrents" style="width: 100%" @row-dblclick="voltageCurrentRowDClock">
+            <!-- <el-table-column :prop="field.name" :label="field.routine_desc" width="100" v-show="!field.key"  v-for="(field, index) in tempRiseTestResistanceFieldDef"/> -->
+            <!-- <el-table-column prop="load_type" label="空负载类型" width="120" /> -->
+            <el-table-column prop="tapping_position" label="试验类型" width="100" />
+            <el-table-column prop="temperature" label="试验时温度（℃）" width="100" />
+            <el-table-column label="电压有效值（V）">
+                <el-table-column prop="uab" label="A" width="100" />
+                <el-table-column prop="ubc" label="B" width="100" />
+                <el-table-column prop="uca" label="C" width="100" />
+                <el-table-column prop="uabc" label="平均" width="100" />
+            </el-table-column>
+            <el-table-column label="电压平均值（V）" v-if="testType === '空载'">
+                <el-table-column prop="puab" label="A" width="100" />
+                <el-table-column prop="pubc" label="B" width="100" />
+                <el-table-column prop="puca" label="C" width="100" />
+                <el-table-column prop="puabc" label="平均" width="100" />
+            </el-table-column>
+            <el-table-column label="电流有效值（A）">
+                <el-table-column prop="ia" label="A" width="100" />
+                <el-table-column prop="ib" label="B" width="100" />
+                <el-table-column prop="ic" label="C" width="100" />
+                <el-table-column prop="iabc" label="平均" width="100" />
+            </el-table-column>
+            <el-table-column label="损耗（W）" v-if="testType != '感应'">
+                <el-table-column prop="pa" label="A" width="100" />
+                <el-table-column prop="pb" label="B" width="100" />
+                <el-table-column prop="pc" label="C" width="100" />
+                <el-table-column prop="p" label="总和" width="100" />
+            </el-table-column>
+            <el-table-column prop="fu" label="频率（hz）" width="120" />
+        </el-table>
     </div>
+
+    <el-dialog v-model="dialogShow" title="功率分析仪详细数据" width="60%">
+        <div ref="formBox">
+            <el-form label-position="right" label-width="200px" :model="selectedVoltageCurrent" class="m-font-default"
+                size="default">
+                <el-row :gutter="20">
+                    <el-col v-for="(field, index) in beanFieldDef"
+                        v-show="(field.routine_desc !== 'none' && field.routine_desc !== '空负载类型')" :key="index"
+                        :span="12" :lg="8">
+                        <el-form-item
+                            :class="{ 'm-standard-record': field.is_standard, 'm-testing-record': !field.is_standard && !field.key }"
+                            :label="recordType === 1 ? field.routine_desc : recordType === 2 ? field.hv_spc_desc : field.dlv_desc"
+                            style="margin-bottom: 14px">
+                            <el-input v-model="selectedVoltageCurrent[field.name]"
+                                :disabled="field.key || field.parent_key" />
+                        </el-form-item>
+                    </el-col>
+                </el-row>
+            </el-form>
+            <el-divider />
+        </div>
+        <template #footer>
+            <span class="dialog-footer">
+                <el-button @click="dialogShow = false">取消</el-button>
+                <el-button type="primary" @click="handleUpdate()">提交</el-button>
+            </span>
+        </template>
+    </el-dialog>
+
+
 </template>
 
 <script lang="ts">
@@ -97,6 +140,8 @@ export default defineComponent({
         }
 
         const voltageCurrents = ref<VoltageCurrentDef[]>([])
+        const selectedVoltageCurrent = ref<VoltageCurrentDef>(new VoltageCurrentDef())
+        const dialogShow = ref<boolean>(false)
 
         const updateData = () => {
             VoltageCurrent.getByWorkflowIdAndType(props.workflow_id, props.testType).then((vs) => {
@@ -200,7 +245,36 @@ export default defineComponent({
             updateData()
         })
 
-        return { title, formBox, editable, beanFieldDef, voltageCurrents, submit }
+        const voltageCurrentRowDClock = (row: VoltageCurrentDef) => {
+            selectedVoltageCurrent.value = row
+            dialogShow.value = true
+        }
+
+        const handleUpdate = () => {
+            var item = selectedVoltageCurrent.value
+            if (item.workflow_id && item.workflow_id != '') {
+                VoltageCurrent.updateDb(item, (err) => {
+                    if (err) {
+                        ElMessage.error(`提交失败，失败记录关键字：${item.tapping_position}！`)
+                    } else {
+                        ElMessage.success(`提交成功：${item.tapping_position}！`)
+                    }
+                })
+            } else {
+                item.workflow_id = props.workflow_id
+                VoltageCurrent.insertDb(item, (err) => {
+                    if (err) {
+                        ElMessage.error(`提交失败，失败记录关键字：${item.tapping_position}！`)
+                        item.workflow_id = ''
+                    } else {
+                        ElMessage.success(`提交成功：${item.tapping_position}！`)
+                    }
+                })
+            }
+            dialogShow.value = false
+        }
+
+        return { title, formBox, editable, beanFieldDef, voltageCurrents, selectedVoltageCurrent, dialogShow, voltageCurrentRowDClock, submit, handleUpdate }
     }
 })
 </script>
