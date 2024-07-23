@@ -335,6 +335,9 @@ CREATE TABLE `commonTempRiseTestResistance` (
 
 CREATE TABLE IF NOT EXISTS `tempRiseCoolResistance` (
   `workflow_id` VARCHAR(16) NOT NULL,
+  `testing_status` VARCHAR(8) NOT NULL COMMENT "试验状态",
+  `testing_index` INT NOT NULL COMMENT "试验次数",
+  `cooling_mode` VARCHAR(16) NOT NULL COMMENT "冷却方式",
   `highVoltageResistance1` FLOAT,
   `lowVoltageResistance11` FLOAT,
   `lowVoltageResistance12` FLOAT,
@@ -345,7 +348,7 @@ CREATE TABLE IF NOT EXISTS `tempRiseCoolResistance` (
   `lowVoltageCurrent1` FLOAT,
   `lowVoltageCurrent2` FLOAT,
   `temperature` FLOAT,
-  PRIMARY KEY (`workflow_id`),
+  PRIMARY KEY (`workflow_id`, `testing_status`, `testing_index`, `cooling_mode`),
   FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
   )ENGINE=InnoDB DEFAULT CHARSET=utf8;
 

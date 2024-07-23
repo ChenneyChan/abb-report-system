@@ -19,7 +19,7 @@
             <!-- <el-table-column :prop="field.name" :label="field.routine_desc" width="100" v-show="!field.key"  v-for="(field, index) in tempRiseTestResistanceFieldDef"/> -->
             <!-- <el-table-column prop="load_type" label="空负载类型" width="120" /> -->
             <el-table-column prop="tapping_position" label="试验类型" width="100" />
-            <el-table-column prop="temperature" label="试验时温度（℃）" width="100" />
+            <el-table-column prop="temperature" label="试验时温度（℃）" width="100" v-if="testType === '负载'"/>
             <el-table-column label="电压有效值（V）">
                 <el-table-column prop="uab" label="A" width="100" />
                 <el-table-column prop="ubc" label="B" width="100" />

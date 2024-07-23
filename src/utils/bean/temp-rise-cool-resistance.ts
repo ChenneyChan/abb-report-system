@@ -10,6 +10,9 @@ const loadTableName = 'tempRiseCoolResistance'
  */
 export class TempRiseCoolResistanceDef {
   workflow_id: string
+  testing_status: string
+  testing_index: number
+  cooling_mode: string
   highVoltageResistance1: number = null
   lowVoltageResistance11: number = null
   lowVoltageResistance12: number = null
@@ -28,6 +31,9 @@ export class TempRiseCoolResistanceDef {
 // routine_desc：常规字段名称，hv_spc_desc：高压串并联字段名称，dlv_desc：双低压字段名称
 export const TempRiseCoolResistanceFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'workflow_id', routine_desc: 'none', hv_spc_desc: 'none', dlv_desc: 'none', key: true },
+  { name: 'testing_status', routine_desc: 'none', hv_spc_desc: 'none', dlv_desc: 'none', key: true },
+  { name: 'testing_index', routine_desc: 'none', hv_spc_desc: 'none', dlv_desc: 'none', key: true },
+  { name: 'cooling_mode', routine_desc: 'none', hv_spc_desc: 'none', dlv_desc: 'none', key: true },
   { name: 'highVoltageResistance1', routine_desc: '第一次高压电阻(Ω)', hv_spc_desc: '第一次高压电阻(Ω)', dlv_desc: '第一次高压电阻(Ω)', key: false },
   { name: 'lowVoltageResistance11', routine_desc: '第一次低压电阻1(Ω)', hv_spc_desc: '第一次低压电阻1(Ω)', dlv_desc: '第一次低压电阻1(Ω)', key: false },
   { name: 'lowVoltageResistance12', routine_desc: '第一次低压电阻2(Ω)', hv_spc_desc: '第一次低压电阻2(Ω)', dlv_desc: '第一次低压电阻2(Ω)', key: false },
@@ -84,5 +90,9 @@ export class TempRiseCoolResistance {
 
   static getByWorkflowId(id: string): Promise<TempRiseCoolResistanceDef[]> {
     return this.dbOp.query(`workflow_id = "${id}"`)
+  }
+
+  static getByKey(id: string, testing_index: number, testing_status: string, cooling_mode: string): Promise<TempRiseCoolResistanceDef[]> {
+    return this.dbOp.query(`workflow_id = "${id}" AND testing_index = ${testing_index} AND testing_status = "${testing_status}" AND cooling_mode = "${cooling_mode}"`)
   }
 }

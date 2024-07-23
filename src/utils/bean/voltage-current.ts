@@ -12,24 +12,24 @@ export class VoltageCurrentDef {
   workflow_id: string
   load_type: string
   tapping_position: string
-  temperature: number
-  uab: number
-  ubc: number
-  uca: number
-  uabc: number
-  puab: number
-  pubc: number
-  puca: number
-  puabc: number
-  ia: number
-  ib: number
-  ic: number
-  iabc: number
-  p1: number
-  p2: number
-  p3: number
-  p: number
-  fu: number
+  temperature?: number
+  uab?: number
+  ubc?: number
+  uca?: number
+  uabc?: number
+  puab?: number
+  pubc?: number
+  puca?: number
+  puabc?: number
+  ia?: number
+  ib?: number
+  ic?: number
+  iabc?: number
+  p1?: number
+  p2?: number
+  p3?: number
+  p?: number
+  fu?: number
 }
 
 /**

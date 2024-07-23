@@ -362,6 +362,9 @@ export default defineComponent({
 
             if (tempRiseCoolResistance.value.workflow_id != workflow.value.ID) {
                 tempRiseCoolResistance.value.workflow_id = workflow.value.ID
+                tempRiseCoolResistance.value.testing_index = testingIndexValue.value
+                tempRiseCoolResistance.value.testing_status = testingStatusValue.value
+                tempRiseCoolResistance.value.cooling_mode = coolingModeValue.value
                 TempRiseCoolResistance.insertDb(tempRiseCoolResistance.value, (err: MysqlError | null, result?: OkPacket) => {
                     if (err) {
                         ElMessage.error('温升冷电阻数据插入失败！')
@@ -404,6 +407,7 @@ export default defineComponent({
 
         const testingKeyChange = () => {
             console.log('selection key change')
+            updateCoolResistanceInfo()
             updatePowerRecords()
             updateResistanceRecords()
             updateTempRiseCommonInfo()
@@ -577,9 +581,11 @@ export default defineComponent({
         }
 
         const updateCoolResistanceInfo = async () => {
-            var _ts = await TempRiseCoolResistance.getByWorkflowId(workflow.value.ID)
+            var _ts = await TempRiseCoolResistance.getByKey(workflow.value.ID, testingIndexValue.value, testingStatusValue.value, coolingModeValue.value)
             if (_ts != null && _ts.length != 0) {
                 tempRiseCoolResistance.value = _ts[0]
+            } else {
+                tempRiseCoolResistance.value = new TempRiseCoolResistanceDef()
             }
         }
 
