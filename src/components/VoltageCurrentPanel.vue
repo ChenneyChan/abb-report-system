@@ -19,7 +19,7 @@
             <!-- <el-table-column :prop="field.name" :label="field.routine_desc" width="100" v-show="!field.key"  v-for="(field, index) in tempRiseTestResistanceFieldDef"/> -->
             <!-- <el-table-column prop="load_type" label="空负载类型" width="120" /> -->
             <el-table-column prop="tapping_position" label="试验类型" width="100" />
-            <el-table-column prop="temperature" label="试验时温度（℃）" width="100" v-if="testType === '负载'"/>
+            <el-table-column prop="temperature" label="试验时温度（℃）" width="100" v-if="testType === '负载'" />
             <el-table-column label="电压有效值（V）">
                 <el-table-column prop="uab" label="A" width="100" />
                 <el-table-column prop="ubc" label="B" width="100" />
@@ -81,6 +81,7 @@
 
 <script lang="ts">
 import { ExperimentDataFieldDef } from '@renderer/types';
+import { DCResistanceNew } from '@renderer/utils/bean/d-c-resistance-new';
 import { VoltageCurrent, VoltageCurrentDef, VoltageCurrentFieldsDef } from '@renderer/utils/bean/voltage-current';
 import { getLogger } from '@renderer/utils/logger';
 import { ElMessage } from 'element-plus';
@@ -144,7 +145,7 @@ export default defineComponent({
         const dialogShow = ref<boolean>(false)
 
         const updateData = () => {
-            VoltageCurrent.getByWorkflowIdAndType(props.workflow_id, props.testType).then((vs) => {
+            VoltageCurrent.getByWorkflowIdAndType(props.workflow_id, props.testType).then(async (vs) => {
                 var _vs = vs
                 if (_vs == null) {
                     _vs = []
@@ -210,6 +211,17 @@ export default defineComponent({
                     }
                     _vs = [v1]
                 }
+
+                if (props.testType === '负载') {
+                    var temperature: number = null
+                    var resistances = await DCResistanceNew.getByWorkflowId(props.workflow_id)
+                    if (resistances != null && resistances.length > 0) {
+                        var firstTapping = resistances.filter((v) => v.Tapping === '1')
+                        temperature = (firstTapping != null && firstTapping.length > 0) ? firstTapping[0].Temperature : null
+                    }
+                    _vs.forEach(v => v.temperature = temperature)
+                }
+
                 // voltageCurrents.value = _vs.filter((v)=>v.tapping_position != '')
                 voltageCurrents.value = _vs
             })
