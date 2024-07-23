@@ -629,7 +629,7 @@ export function voltageRatioConvert(items: VoltageRatioNewDef[], workflow: Workf
 
   for (var i = 1; i <= 9; i++) {
     var item = vmaps.get(i) as VoltageRatioNewDef
-    if (!item) {
+    if (!item || item.TappingVoltage == 0) {
       continue
     }
     vr[`fjdy${i}`] = item.TappingVoltage
@@ -650,13 +650,13 @@ export function loadConvert(items: VoltageCurrentDef[], workflow: WorkflowDef): 
   var hvToLv1: VoltageCurrentDef = null
   var hvToLv2: VoltageCurrentDef = null
   if (workflow.WorkflowType === '三绕组') {
-    hvToLv12 = items.find((it) => { it.load_type === '负载' && it.tapping_position === '高-低' })
-    hvToLv1 = items.find((it) => { it.load_type === '负载' && it.tapping_position === '高-低1' })
-    hvToLv2 = items.find((it) => { it.load_type === '负载' && it.tapping_position === '高-低2' })
+    hvToLv12 = items.find((it) => it.load_type === '负载' && it.tapping_position === '高-低')
+    hvToLv1 = items.find((it) => it.load_type === '负载' && it.tapping_position === '高-低1')
+    hvToLv2 = items.find((it) => it.load_type === '负载' && it.tapping_position === '高-低2')
   } else {
-    hvToLv12 = items.find((it) => { it.load_type === '负载' && it.tapping_position === '额定' })
-    hvToLv1 = items.find((it) => { it.load_type === '负载' && it.tapping_position === '最大' })
-    hvToLv2 = items.find((it) => { it.load_type === '负载' && it.tapping_position === '最小' })
+    hvToLv12 = items.find((it) => it.load_type === '负载' && it.tapping_position === '额定')
+    hvToLv1 = items.find((it) => it.load_type === '负载' && it.tapping_position === '最大')
+    hvToLv2 = items.find((it) => it.load_type === '负载' && it.tapping_position === '最小')
   }
 
   var load = new LoadDef()
@@ -729,7 +729,7 @@ export function noLoadConvert(items: VoltageCurrentDef[], workflow: WorkflowDef)
   noload.kpb = it.p2
   noload.kpc = it.p3
   noload.kpabc = it.p
-  return null
+  return noload
 }
 
 export function inductionConvert(items: VoltageCurrentDef[], workflow: WorkflowDef): InductionDef {
@@ -743,7 +743,7 @@ export function inductionConvert(items: VoltageCurrentDef[], workflow: WorkflowD
   induction.workflow_id = workflow.ID
   induction.gydy = it.uabc
   induction.gypl = it.fu
-  return null
+  return induction
 }
 
 export function directResistanceConvert(items: DCResistanceNewDef[], workflow: WorkflowDef): DCResistanceDef {

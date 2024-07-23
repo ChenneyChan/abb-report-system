@@ -41,12 +41,12 @@ export async function printWorkflow(workflow: WorkflowDef, callback: (success: b
   const data = {
     workflow: workflow,
     dcResistance: dcResistance,
-    insulation: insulations && insulations.length > 0 ? insulations[0] : null,
+    insulation: (insulations != null && insulations.length > 0) ? insulations[0] : null,
     induction: induction,
     load: load,
     noLoad: noLoad,
-    partialDischarge: partialDischarges && partialDischarges.length > 0 ? partialDischarges[0] : null,
-    pressure: pressures && pressures.length > 0 ? pressures[0] : null,
+    partialDischarge: (partialDischarges != null && partialDischarges.length > 0) ? partialDischarges[0] : null,
+    pressure: (pressures != null && pressures.length > 0) ? pressures[0] : null,
     voltageRatio: voltageRatio
   } as TestingReports
   assignValueToReports(data)
