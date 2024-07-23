@@ -27,15 +27,12 @@
 
       <el-tabs type="border-card">
         <el-tab-pane label="空载">
-          <!--噪声 -->
           <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" testType="空载" />
         </el-tab-pane>
         <el-tab-pane label="负载">
-          <!--噪声 -->
           <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" testType="负载" />
         </el-tab-pane>
         <el-tab-pane label="感应">
-          <!--噪声 -->
           <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" testType="感应" />
         </el-tab-pane>
         <el-tab-pane label="常规温升">
@@ -61,6 +58,11 @@
           <!--局放 -->
           <record-detail-panel title="局放" :bean-field-def="partialDischargeFieldDef" :bean-data="partialDischarge"
             :record-type="recordType" @onEditDone="onPartialDischargeEditDone"></record-detail-panel>
+        </el-tab-pane>
+        <el-tab-pane label="噪声">
+          <!--噪声 -->
+          <record-detail-panel title="噪声" :bean-field-def="noiseFieldDef" :bean-data="noise" :record-type="recordType"
+            @onEditDone="onNoiseEditDone"></record-detail-panel>
         </el-tab-pane>
       </el-tabs>
     </div>
