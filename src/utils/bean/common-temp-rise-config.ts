@@ -34,6 +34,7 @@ export const CommonTempRiseConfigFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'cooling_mode', routine_desc: '冷却方式', hv_spc_desc: '冷却方式', dlv_desc: '冷却方式', key: false },
   { name: 'testing_index', routine_desc: '试验类型', hv_spc_desc: '试验类型', dlv_desc: '试验类型', key: false },
   { name: 'testing_user', routine_desc: '试验人员', hv_spc_desc: '试验人员', dlv_desc: '试验人员', key: false },
+  { name: 'datetime', routine_desc: '试验时间', hv_spc_desc: '试验时间', dlv_desc: '试验时间', key: false },
   { name: 'remark', routine_desc: '备注', hv_spc_desc: '备注', dlv_desc: '备注', key: false },
 ]
 

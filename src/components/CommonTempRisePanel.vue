@@ -92,6 +92,12 @@
                         <el-input v-model="tempRiseResistanceTester" :disabled="false" :readonly="!editable" />
                     </el-form-item>
                 </el-col>
+                <el-col :span="12" :lg="8">
+                    <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="热电阻测试时间"
+                        style="margin-bottom: 14px">
+                        <el-input v-model="tempRiseResistanceTestDate" :disabled="false" :readonly="!editable" />
+                    </el-form-item>
+                </el-col>
             </el-row>
         </el-form>
         <el-divider />
@@ -386,15 +392,16 @@ export default defineComponent({
                 currentTempRisePowerConfig.remark = tempRisePowerConfigRemark.value
                 CommonTempRiseConfig.updateDb(currentTempRisePowerConfig, (err) => { if (err) { logger.error(err) } })
             }
-            if (currentTempRiseResistanceConfig != null && currentTempRiseResistanceConfig.testing_user != tempRiseResistanceTester.value) {
+            if (currentTempRiseResistanceConfig != null && (currentTempRiseResistanceConfig.testing_user != tempRiseResistanceTester.value || currentTempRiseResistanceConfig.datetime != tempRiseResistanceTestDate.value)) {
                 currentTempRiseResistanceConfig.testing_user = tempRiseResistanceTester.value
+                currentTempRiseResistanceConfig.datetime = tempRiseResistanceTestDate.value
                 CommonTempRiseConfig.updateDb(currentTempRiseResistanceConfig, (err: MysqlError | null) => {
-                    if (err) { ElMessage.error('测试人员更新失败！' + err) }
+                    if (err) { ElMessage.error('测试人员、测试时间更新失败！' + err) }
                 })
-            } else if (currentTempRiseResistanceConfig == null && tempRiseResistanceTester.value != '') {
+            } else if (currentTempRiseResistanceConfig == null && (tempRiseResistanceTester.value != '' || tempRiseResistanceTestDate.value != '')) {
                 ElNotification({
                     title: '告警',
-                    message: '温升热电阻未测量，无法设置试验人员',
+                    message: '温升热电阻未测量，无法设置试验人员或者试验日期',
                     type: 'warning',
                     dangerouslyUseHTMLString: true,
                     position: 'bottom-right'
@@ -514,6 +521,7 @@ export default defineComponent({
         var currentTempRiseResistanceConfig: CommonTempRiseConfigDef = null
         var tempRisePowerConfigRemark = ref<string>('')
         var tempRiseResistanceTester = ref<string>('')
+        var tempRiseResistanceTestDate = ref<string>('')
 
         const updatePowerRecords = async () => {
             var _vs = await CommonTempRiseConfig.getByKey(workflow.value.ID, testingPhaseValue.value, testingStatusValue.value, testingIndexValue.value, coolingModeValue.value, 1)
@@ -543,9 +551,12 @@ export default defineComponent({
                 resistanceData.value = null
                 currentTempRiseResistanceConfig = null
                 tempRiseResistanceTester.value = ''
+                tempRiseResistanceTestDate.value = ''
             } else {
                 currentTempRiseResistanceConfig = _vs[0]
+                currentTempRiseResistanceConfig.datetime = dateTimeFormat(currentTempRiseResistanceConfig.datetime).split(' ')[0]
                 tempRiseResistanceTester.value = currentTempRiseResistanceConfig.testing_user
+                tempRiseResistanceTestDate.value = currentTempRiseResistanceConfig.datetime
                 CommonTempRiseTestResistance.getById(_vs[0].ID).then((v) => {
                     resistanceDataSource = v
                     // if (v.filter((item: CommonTempRiseTestResistanceDef) => { return item.VoltageType != 0 }).length > 0) {
@@ -814,7 +825,7 @@ export default defineComponent({
             testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions, isSanRaoZu, resistanceTitle,
             coolingModeValue, coolingModeOptions, powerRecordRowDialogVisible, selectedTempRisePowerRecord, tempRiseTestRecordFieldDef, tempRisePowerConfigRemark,
             resistanceRecordRowDialogVisible, selectedTempRiseResistanceRecord, resistanceData, tempRiseTestResistanceFieldDef, printing, fieldWidth, tempTestMode,
-            tempRiseResistanceTester,
+            tempRiseResistanceTester, tempRiseResistanceTestDate,
             exportRangeSelectDialogVisible, tempRiseResistanceStartTime, tempRiseResistanceTimeRanges, handleStartExport, handleExportResistanceData,
             submit, testingKeyChange, timestampformatter, tempRiseRecordRowDClock, handleUpdateTempRiseRecord, handleUpdateTempRiseResistance,
             tempRiseResistanceRowDClock, handleExportData, voltageTypeFormatter
