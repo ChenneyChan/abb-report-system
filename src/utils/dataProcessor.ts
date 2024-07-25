@@ -336,7 +336,8 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    */
   processIgnoreError(() => {
     const value = (load.fpj1 + parseFloat(load.fpr) * (K * K - 1)) / K
-    load.fpj2 = value
+    if (!isNaN(value))
+      load.fpj2 = value
   })
 
   /**
@@ -350,10 +351,12 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
       return
     }
     let value = (load.fpj1_1 + parseFloat(load.fpr1) * (K * K - 1)) / K
-    load.fpj2_1 = value
+    if (!isNaN(value))
+      load.fpj2_1 = value
 
     value = (load.fpj1_2 + parseFloat(load.fpr2) * (K * K - 1)) / K
-    load.fpj2_2 = value
+    if (!isNaN(value))
+      load.fpj2_2 = value
   })
 
   /**
@@ -362,7 +365,8 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    */
   processIgnoreError(() => {
     const value = (load.fpj2 / getNumber(load.fsbz) - 1) * 100
-    load.fsyd = value
+    if (!isNaN(value))
+      load.fsyd = value
   })
 
   /**
@@ -381,7 +385,8 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
     value2 = value2 * value2 * (K * K - 1)
 
     const value = Math.sqrt(value1 * value1 + value2)
-    load.fuk = value
+    if (!isNaN(value))
+      load.fuk = value
   })
 
   /**
@@ -419,7 +424,8 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
     const value4 = K * K - 1
 
     const value = Math.sqrt(Math.pow(value1 * value2, 2) + value3 * value3 * value4)
-    load.fuk_1 = value
+    if (!isNaN(value))
+      load.fuk_1 = value
   })
 
   /**
@@ -447,7 +453,8 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
     const value4 = K * K - 1
 
     const value = Math.sqrt(Math.pow(value1 * value2, 2) + value3 * value3 * value4)
-    load.fuk_2 = value
+    if (!isNaN(value))
+      load.fuk_2 = value
   })
 
   /**
@@ -456,7 +463,8 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
    */
   processIgnoreError(() => {
     const value = (load.fuk / getNumber(load.zkbz) - 1) * 100
-    load.dyyd = value
+    if (!isNaN(value))
+      load.dyyd = value
   })
 
   /**
@@ -468,7 +476,8 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
       return
     }
     const value = ((load.fuk_1) / getNumber(load.zkbz) - 1) * 100
-    load.dyyd_1 = value
+    if (!isNaN(value))
+      load.dyyd_1 = value
   })
 
   /**
@@ -480,7 +489,8 @@ function assignLoad(load: LoadDef, dcResistance: DCResistanceDef, workflow: Work
       return
     }
     const value = ((load.fuk_2) / getNumber(load.zkbz1) - 1) * 100
-    load.dyyd_2 = value
+    if (!isNaN(value))
+      load.dyyd_2 = value
   })
 }
 function assignNoLoad(noLoad: NoLoadDef, workflow: WorkflowDef) {
@@ -495,7 +505,8 @@ function assignNoLoad(noLoad: NoLoadDef, workflow: WorkflowDef) {
    */
   processIgnoreError(() => {
     const kpj = (workflow.RatedVoltageLv / noLoad.kuabc) * noLoad.kpabc
-    noLoad.kpj = Math.round(kpj)
+    if (!isNaN(kpj))
+      noLoad.kpj = Math.round(kpj)
   })
 
   /**
@@ -504,7 +515,8 @@ function assignNoLoad(noLoad: NoLoadDef, workflow: WorkflowDef) {
    */
   processIgnoreError(() => {
     const ksyd = (noLoad.kpj / getNumber(noLoad.ksbz) - 1) * 100
-    noLoad.ksyd = ksyd
+    if (!isNaN(ksyd))
+      noLoad.ksyd = ksyd
   })
 
   /**
@@ -513,7 +525,8 @@ function assignNoLoad(noLoad: NoLoadDef, workflow: WorkflowDef) {
    */
   processIgnoreError(() => {
     const kio = (noLoad.kiabc / workflow.RatedCurrentLv) * 100
-    noLoad.kio = kio
+    if (!isNaN(kio))
+      noLoad.kio = kio
   })
 
   /**
@@ -522,7 +535,8 @@ function assignNoLoad(noLoad: NoLoadDef, workflow: WorkflowDef) {
    */
   processIgnoreError(() => {
     const dlyd = (noLoad.kio / getNumber(noLoad.iobz) - 1) * 100
-    noLoad.dlyd = dlyd
+    if (!isNaN(dlyd))
+      noLoad.dlyd = dlyd
   })
 }
 function assignInsulation(insulation: InsulationDef, dcResistance: DCResistanceDef, _workflow: WorkflowDef) {

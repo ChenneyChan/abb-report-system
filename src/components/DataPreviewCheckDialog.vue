@@ -165,14 +165,14 @@ export default defineComponent({
         if (reports.dcResistance != null) {
           const value = reports.dcResistance
           let viewData = previewData.value[Index.idHVNoBalanceRate]
-          viewData.fieldValue = value.bbhch + '%'
+          viewData.fieldValue = value.bbhch ? floatFormat(value.bbhch, 2) + '%' : ''
           processIgnoreError(() => {
             const v = value.bbhch
             viewData.conclusion = v <= 2
           })
 
           viewData = previewData.value[Index.idLVNoBalanceRate]
-          viewData.fieldValue = value.bbhcl1 + '%'
+          viewData.fieldValue = value.bbhcl1 ? floatFormat(value.bbhcl1, 2) + '%' : ''
           processIgnoreError(() => {
             const v = value.bbhcl1
             viewData.conclusion = v <= 4
@@ -191,28 +191,28 @@ export default defineComponent({
         if (reports.dcResistance != null) {
           const value = reports.dcResistance
           let viewData = previewData.value[Index.idLVLineNoBalanceRate1]
-          viewData.fieldValue = value.bbhcl + '%'
+          viewData.fieldValue = value.bbhcl ? floatFormat(value.bbhcl, 2) + '%' : ''
           processIgnoreError(() => {
             const v = value.bbhcl
             viewData.conclusion = v <= 2
           })
 
           viewData = previewData.value[Index.idLVNoBalanceRate1]
-          viewData.fieldValue = value.bbhcl1 + '%'
+          viewData.fieldValue = value.bbhcl1 ? floatFormat(value.bbhcl1, 2) + '%' : ''
           processIgnoreError(() => {
             const v = value.bbhcl1
             viewData.conclusion = v <= 4
           })
 
           viewData = previewData.value[Index.idLVLineNoBalanceRate2]
-          viewData.fieldValue = value.bbhcl_2 + '%'
+          viewData.fieldValue = value.bbhcl_2 ? floatFormat(value.bbhcl_2, 2) + '%' : ''
           processIgnoreError(() => {
             const v = value.bbhcl_2
             viewData.conclusion = v <= 2
           })
 
           viewData = previewData.value[Index.idLVNoBalanceRate2]
-          viewData.fieldValue = value.bbhcl1_2 + '%'
+          viewData.fieldValue = value.bbhcl1_2 ? floatFormat(value.bbhcl1_2, 2) + '%' : ''
           processIgnoreError(() => {
             const v = value.bbhcl1_2
             viewData.conclusion = v <= 4
@@ -306,8 +306,8 @@ export default defineComponent({
           const value = reports.noLoad
           // 空载损耗
           viewData = previewData.value[Index.idNoLoadLoss]
-          viewData.fieldValue = value.kpj
-          viewData.deviation = value.ksyd
+          viewData.fieldValue = value.kpj ? floatFormat(value.kpj, 2) : ''
+          viewData.deviation = value.ksyd ? floatFormat(value.ksyd, 2) : ''
           viewData.standardValue = value.ksbz
           const ksbz = value.ksbz
           // KSYD判断合格依据：KSBZ有<或者<=号的，KSYD大于+0%不合格；
@@ -327,9 +327,9 @@ export default defineComponent({
 
           // 空载电流
           viewData = previewData.value[Index.idNoLoadCurrent]
-          viewData.fieldValue = value.kio
+          viewData.fieldValue = value.kio ? floatFormat(value.kio, 2) : ''
           viewData.standardValue = value.iobz
-          viewData.deviation = value.dlyd
+          viewData.deviation = value.dlyd ? floatFormat(value.dlyd, 2) : ''
           const iobz = value.iobz
           // IOBZ没有值不判断合格不合格；
           // IOBZ只有数值的标准+30%，DLYD大于不合格；IOBZ有<或者<=的，DLYD大于+0%不合格
@@ -355,9 +355,9 @@ export default defineComponent({
       try {
         if (reports.load != null) {
           const value = reports.load
-          viewData.fieldValue = value.fpj2
+          viewData.fieldValue = value.fpj2 ? floatFormat(value.fpj2, 2) : ''
           viewData.standardValue = value.fsbz
-          viewData.deviation = value.fsyd
+          viewData.deviation = value.fsyd ? floatFormat(value.fsyd, 2) : ''
           const fsbz = value.fsbz
           // FSYD判断合格依据：FSBZ有<或者<=号的，FSYD大于+0%不合格；
           // FSBZ只有数值的标准+15%，FSYD大于不合格;如果FSBZ没有值不计算不判断合格不合格
@@ -384,8 +384,8 @@ export default defineComponent({
         if (reports.load != null) {
           const value = reports.load
           viewData.standardValue = value.zkbz
-          viewData.fieldValue = value.fuk
-          viewData.deviation = value.dyyd
+          viewData.fieldValue = value.fuk ? floatFormat(value.fuk, 2) : ''
+          viewData.deviation = value.dyyd ? floatFormat(value.dyyd, 2) : ''
           const zkbz = value.zkbz
           // 负载试验阻抗电压余度——ZKBZ为空不进行判断，ZKBZ数值小于10时则DYYD在±10%范围内判断合格，
           // ZKBZ数值大于10时则DYYD在±7.5%范围内判断合格，ZKBZ数值有小于号时则DYYD在＜0%范围内判断合格，
@@ -434,10 +434,10 @@ export default defineComponent({
           const valueNoLoad = reports.noLoad
           const valueLoad = reports.load
           const totalLoss = (valueNoLoad.kpj) + (valueLoad.fpj2)
-          viewData.fieldValue = totalLoss
+          viewData.fieldValue = !isNaN(totalLoss) ? floatFormat(totalLoss, 2) : ''
           // ((KPJ+FPJ2)/ZSH-1)*100
           const deviation = (((valueNoLoad.kpj) + (valueLoad.fpj2)) / getNumber(zsh) - 1) * 100
-          viewData.deviation = floatFormat(deviation, 2)
+          viewData.deviation = !isNaN(deviation) ? floatFormat(deviation, 2) : ''
           // 判断合格依据：ZSH有<或者<=号的，偏差大于+0%不合格；
           // ZSH只有数值的标准+10%，偏差大于不合格;如果ZSH没有值不计算不判断合格不合格
           if (zsh == null || zsh.length == 0) {
