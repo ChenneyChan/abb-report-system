@@ -17,6 +17,7 @@ export class PressureDef {
   nyjl1: string //  高压_低压1、低压2及地试验结论
   nyjl2: string //  低压1_高压、低压2及地试验结论
   nyjl3: string //  低压2_高压、低压1及地试验结论
+  nylh_combine: string // 组合
 }
 
 /**

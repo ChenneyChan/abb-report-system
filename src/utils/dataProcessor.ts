@@ -43,6 +43,7 @@ function calculatePressure(workflow: WorkflowDef): PressureDef {
   pressure.nyhl = standard.hv
   pressure.nylh = standard.lv
   pressure.nylh2 = standard.lv2
+  pressure.nylh_combine = pressure.nylh + ' / ' + pressure.nylh2
   pressure.workflow_id = workflow.ID
   return pressure
 }
