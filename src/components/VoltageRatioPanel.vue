@@ -128,11 +128,15 @@ export default defineComponent({
             if (_vs == null || _vs.length == 0) {
                 recordData.value = null
             } else {
-                recordData.value = _vs
                 _vs.forEach(v => {
                     if (v.TappingPosition == 1)
                         firstTappingRecord.value = v
+                    if ((v.ErrorAB == null || v.ErrorAB == 0) && (v.ErrorBC == null || v.ErrorBC == 0) && (v.ErrorCA == null || v.ErrorCA == 0)) {
+                        v.CalRatio = null
+                        v.TappingVoltage = null
+                    }
                 });
+                recordData.value = _vs
             }
         }
 

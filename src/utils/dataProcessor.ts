@@ -767,6 +767,10 @@ export function directResistanceConvert(items: DCResistanceNewDef[], workflow: W
 
   var vmaps = new Map()
   items.forEach((item) => {
+    item.Tapping = item.Tapping.replaceAll('电压', '电阻')
+    if (item.Tapping === '额定分接') {
+      item.Tapping = '额定分接相电阻'
+    }
     if (item.Winding === '高压') {
       vmaps.set(item.Tapping, item)
     }
@@ -786,7 +790,7 @@ export function directResistanceConvert(items: DCResistanceNewDef[], workflow: W
     }
   }
   //高压额定
-  var item = vmaps.get('额定分接') as DCResistanceNewDef
+  var item = vmaps.get('额定分接相电阻') as DCResistanceNewDef
   if (item) {
     dc.rao = item.AB
     dc.rbo = item.BC
@@ -794,7 +798,7 @@ export function directResistanceConvert(items: DCResistanceNewDef[], workflow: W
   }
 
   // 低压一 线电压
-  var item = items.find((it) => { return it.Winding === '低压一' && it.Tapping === '线电压' })
+  var item = items.find((it) => { return it.Winding === '低压一' && it.Tapping === '线电阻' })
   if (item) {
     dc.rab = item.AB
     dc.rbc = item.BC
@@ -802,7 +806,7 @@ export function directResistanceConvert(items: DCResistanceNewDef[], workflow: W
   }
 
   // 低压一 相电压
-  var item = items.find((it) => { return it.Winding === '低压一' && it.Tapping === '相电压' })
+  var item = items.find((it) => { return it.Winding === '低压一' && it.Tapping === '相电阻' })
   if (item) {
     dc.rao_dup = item.AB
     dc.rbo_dup = item.BC
@@ -810,7 +814,7 @@ export function directResistanceConvert(items: DCResistanceNewDef[], workflow: W
   }
 
   // 低压二 线电压
-  var item = items.find((it) => { return it.Winding === '低压二' && it.Tapping === '线电压' })
+  var item = items.find((it) => { return it.Winding === '低压二' && it.Tapping === '线电阻' })
   if (item) {
     dc.rab2_dup = item.AB
     dc.rbc2_dup = item.BC
@@ -818,7 +822,7 @@ export function directResistanceConvert(items: DCResistanceNewDef[], workflow: W
   }
 
   // 低压二 相电压
-  var item = items.find((it) => { return it.Winding === '低压二' && it.Tapping === '相电压' })
+  var item = items.find((it) => { return it.Winding === '低压二' && it.Tapping === '相电阻' })
   if (item) {
     dc.rao2_dup = item.AB
     dc.rbo2_dup = item.BC

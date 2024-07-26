@@ -13,11 +13,11 @@ export class VoltageRatioNewDef {
   TappingPosition: number
   TappingVoltage: number
   CalRatio: number
-  ErrorAB: number
-  ErrorBC: number
-  ErrorCA: number
-  ConnectionGroup1: string
-  ConnectionGroup2: string
+  ErrorAB?: number
+  ErrorBC?: number
+  ErrorCA?: number
+  ConnectionGroup1?: string
+  ConnectionGroup2?: string
 }
 
 /**
