@@ -657,6 +657,15 @@ export function voltageRatioConvert(items: VoltageRatioNewDef[], workflow: Workf
       vr.ljz2 = item.ConnectionGroup2
     }
   }
+
+  var item = vmaps.get(21) as VoltageRatioNewDef
+  if (item != null) {
+    vr.fjdy1_2 = item.TappingVoltage
+    vr.bz1_2 = item.CalRatio
+    vr.wca1_2 = item.ErrorAB
+    vr.wcb1_2 = item.ErrorBC
+    vr.wcc1_2 = item.ErrorCA
+  }
   return vr
 }
 
