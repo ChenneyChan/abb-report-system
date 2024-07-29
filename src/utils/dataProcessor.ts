@@ -697,7 +697,7 @@ export function loadConvert(items: VoltageCurrentDef[], workflow: WorkflowDef): 
     load.fp1 = hvToLv12.p1 //  高压对低压1、2负载试验a相损耗
     load.fp2 = hvToLv12.p2 //  高压对低压1、2负载试验b相损耗
     load.fp3 = hvToLv12.p3 //  高压对低压1、2负载试验c相损耗
-    load.fp = hvToLv12.p //  高压对低压1、2负载试验总损耗
+    load.fp = Math.abs(hvToLv12.p) //  高压对低压1、2负载试验总损耗
   }
 
   if (hvToLv1) {
@@ -712,7 +712,7 @@ export function loadConvert(items: VoltageCurrentDef[], workflow: WorkflowDef): 
     load.fp1_1 = hvToLv1.p1 //  高压对低压1负载试验a相损耗
     load.fp2_1 = hvToLv1.p2 //  高压对低压1负载试验b相损耗
     load.fp3_1 = hvToLv1.p3 //  高压对低压1负载试验c相损耗
-    load.fp_1 = hvToLv1.p //  高压对低压1负载试验总损耗
+    load.fp_1 = Math.abs(hvToLv1.p) //  高压对低压1负载试验总损耗
   }
 
   if (hvToLv2) {
@@ -727,7 +727,7 @@ export function loadConvert(items: VoltageCurrentDef[], workflow: WorkflowDef): 
     load.fp1_2 = hvToLv2.p1 //  高压对低压1负载试验a相损耗
     load.fp2_2 = hvToLv2.p2 //  高压对低压1负载试验b相损耗
     load.fp3_2 = hvToLv2.p3 //  高压对低压1负载试验c相损耗
-    load.fp_2 = hvToLv2.p //  高压对低压1负载试验总损耗
+    load.fp_2 = Math.abs(hvToLv2.p) //  高压对低压1负载试验总损耗
   }
   return load
 }
@@ -752,7 +752,7 @@ export function noLoadConvert(items: VoltageCurrentDef[], workflow: WorkflowDef)
   noload.kpa = it.p1
   noload.kpb = it.p2
   noload.kpc = it.p3
-  noload.kpabc = it.p
+  noload.kpabc = Math.abs(it.p)
   return noload
 }
 

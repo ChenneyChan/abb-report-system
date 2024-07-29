@@ -601,13 +601,14 @@ export default defineComponent({
         }
 
         const updateTempRiseCommonInfo = async () => {
-            var _ts = await TempRiseCommonInfo.getByKey(workflow.value.ID, testingIndexValue.value, coolingModeValue.value)
+            var _ts = await TempRiseCommonInfo.getByKey(workflow.value.ID, testingPhaseValue.value, testingIndexValue.value, coolingModeValue.value)
             if (_ts != null && _ts.length != 0) {
                 currentTempRiseCommonInfo.value = _ts[0]
                 isTempRiseCommonInfoFromDB = true
             } else {
                 currentTempRiseCommonInfo.value = new TempRiseCommonInfoDef()
                 currentTempRiseCommonInfo.value.workflow_id = workflow.value.ID
+                currentTempRiseCommonInfo.value.TestingPhase = testingPhaseValue.value
                 currentTempRiseCommonInfo.value.TestIndex = testingIndexValue.value
                 currentTempRiseCommonInfo.value.CoolingMode = coolingModeValue.value
                 isTempRiseCommonInfoFromDB = false

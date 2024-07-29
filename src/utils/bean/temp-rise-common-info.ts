@@ -28,6 +28,7 @@ const tableName = 'tempRiseCommonInfo'
  */
 export class TempRiseCommonInfoDef {
   workflow_id: string
+  TestingPhase: string
   TestIndex: number
   CoolingMode: string
   TempRiseTestingVoltage: number // 试验电压
@@ -43,6 +44,7 @@ export class TempRiseCommonInfoDef {
 // routine_desc：常规字段名称，hv_spc_desc：高压串并联字段名称，dlv_desc：三绕组字段名称
 export const TempRiseCommonInfoFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'workflow_id', routine_desc: '工作令编号', hv_spc_desc: '工作令编号', dlv_desc: '工作令编号', key: true },
+  { name: 'TestingPhase', routine_desc: '试验阶段', hv_spc_desc: '试验阶段', dlv_desc: '试验阶段', key: true },
   { name: 'TestIndex', routine_desc: '试验次数', hv_spc_desc: '试验次数', dlv_desc: '试验次数', key: true },
   { name: 'CoolingMode', routine_desc: '冷却方式', hv_spc_desc: '冷却方式', dlv_desc: '冷却方式', key: true },
   { name: 'TempRiseTestingVoltage', routine_desc: '试验电压', hv_spc_desc: '试验电压', dlv_desc: '试验电压', key: false },
@@ -98,7 +100,7 @@ export class TempRiseCommonInfo {
     return this.dbOp.query(`workflow_id = "${id}"`)
   }
 
-  static getByKey(workflow_id: string, testing_index: number, cooling_mode: string): Promise<TempRiseCommonInfoDef[]> {
-    return this.dbOp.query(`workflow_id = "${workflow_id}" AND TestIndex = ${testing_index} AND CoolingMode = "${cooling_mode}"`)
+  static getByKey(workflow_id: string, testing_phase: string, testing_index: number, cooling_mode: string): Promise<TempRiseCommonInfoDef[]> {
+    return this.dbOp.query(`workflow_id = "${workflow_id}" AND TestingPhase = "${testing_phase}" AND TestIndex = ${testing_index} AND CoolingMode = "${cooling_mode}"`)
   }
 }
