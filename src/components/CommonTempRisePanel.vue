@@ -788,11 +788,20 @@ export default defineComponent({
             if (powerConfig != null && powerConfig.datetime != null) {
                 powerConfig.datetime = dateTimeFormat(powerConfig.datetime)
             }
+            var sanraozuNoEqualLowPowerCommonInfo: TempRiseCommonInfo = null
+            if (workflow.value.WorkflowType === '三绕组' && workflow.value.RatedPower1 != workflow.value.RatedPower2) {
+                var vs = await TempRiseCommonInfo.getByKey(workflow.value.ID, '负载（小容量）', testingIndexValue.value, coolingModeValue.value)
+                if (vs != null && vs.length > 0) {
+                    sanraozuNoEqualLowPowerCommonInfo = vs[0]
+                }
+            }
+
             const data = {
                 workflow: workflow.value,
                 currentTempRiseResistanceConfig: currentTempRiseResistanceConfig,
                 currentTempRisePowerConfig: powerConfig,
                 currentTempRiseCommonInfo: currentTempRiseCommonInfo.value,
+                sanraozuNoEqualLowPowerCommonInfo: sanraozuNoEqualLowPowerCommonInfo,
                 tempRiseResistanceTestConfigs: configs,
                 tempRiseResistanceTestRecords: testValues,
                 coolResistance: tempRiseCoolResistance.value,

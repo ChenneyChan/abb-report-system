@@ -767,6 +767,7 @@ export function inductionConvert(items: VoltageCurrentDef[], workflow: WorkflowD
   induction.workflow_id = workflow.ID
   induction.gydy = it.uabc
   induction.gypl = it.fu
+  induction.gysj = it.induction_time + ''
   return induction
 }
 

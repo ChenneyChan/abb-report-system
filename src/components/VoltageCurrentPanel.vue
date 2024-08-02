@@ -45,6 +45,7 @@
                 <el-table-column prop="p" label="总和" width="100" />
             </el-table-column>
             <el-table-column prop="fu" label="频率（hz）" width="120" />
+            <el-table-column prop="induction_time" label="试验时间（秒）" width="120" v-if="testType == '感应'" />
         </el-table>
     </div>
 
@@ -54,8 +55,8 @@
                 size="default">
                 <el-row :gutter="20">
                     <el-col v-for="(field, index) in beanFieldDef"
-                        v-show="(field.routine_desc !== 'none' && field.routine_desc !== '空负载类型')" :key="index"
-                        :span="12" :lg="8">
+                        v-show="(field.routine_desc !== 'none' && field.routine_desc !== '空负载类型') && (testType == '感应' || (testType != '感应' && field.routine_desc !== '感应时间(秒)'))"
+                        :key="index" :span="12" :lg="8">
                         <el-form-item
                             :class="{ 'm-standard-record': field.is_standard, 'm-testing-record': !field.is_standard && !field.key }"
                             :label="recordType === 1 ? field.routine_desc : recordType === 2 ? field.hv_spc_desc : field.dlv_desc"

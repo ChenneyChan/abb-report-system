@@ -30,6 +30,7 @@ export class VoltageCurrentDef {
   p3?: number
   p?: number
   fu?: number
+  induction_time?: number
 }
 
 /**
@@ -58,6 +59,7 @@ export const VoltageCurrentFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'pc', routine_desc: 'C相损耗(P)', hv_spc_desc: 'C相损耗(P)', dlv_desc: 'C相损耗(P)', key: false },
   { name: 'p', routine_desc: '三相总损耗(P)', hv_spc_desc: '三相总损耗(P)', dlv_desc: '三相总损耗(P)', key: false },
   { name: 'fu', routine_desc: '频率(Hz)', hv_spc_desc: '频率(Hz)', dlv_desc: '频率(Hz)', key: false },
+  { name: 'induction_time', routine_desc: '感应时间(秒)', hv_spc_desc: '感应时间(秒)', dlv_desc: '感应时间(秒)', key: false },
 ]
 
 /**

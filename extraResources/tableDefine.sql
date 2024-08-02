@@ -224,6 +224,7 @@ CREATE TABLE IF NOT EXISTS `voltageCurrentRecord` (
   `pc` FLOAT,
   `p` FLOAT,
   `fu` FLOAT,
+  `induction_time` FLOAT,
   PRIMARY KEY (`workflow_id`, `tapping_position`, `load_type`),
   FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
   )ENGINE=InnoDB DEFAULT CHARSET=utf8;

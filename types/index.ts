@@ -80,6 +80,7 @@ export interface CommTempRiseReport {
   workflow: WorkflowDef
   currentTempRisePowerConfig: CommonTempRiseConfigDef
   currentTempRiseCommonInfo: TempRiseCommonInfoDef
+  sanraozuNoEqualLowPowerCommonInfo: TempRiseCommonInfoDef
   currentTempRiseResistanceConfig: CommonTempRiseConfigDef
   tempRiseResistanceTestConfigs: CommonTempRiseConfigDef[]
   tempRiseResistanceTestRecords: CommonTempRiseTestRecordDef[]
