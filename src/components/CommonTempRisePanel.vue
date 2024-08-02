@@ -147,7 +147,9 @@
     <el-tabs type="border-card">
         <el-tab-pane label="温升电流电压数据">
             <div class="key-field">
-                <el-table :data="recordData" style="width: 100%" @row-dblclick="tempRiseRecordRowDClock">
+                <el-table :data="recordData" style="width: 100%" @row-dblclick="tempRiseRecordRowDClock"
+                    @selection-change="handleVolvateCurrentInfoSelectionChange">
+                    <el-table-column type="selection" width="55" />
                     <el-table-column prop="Timestamp" label="时间戳" width="100" :formatter="timestampformatter" />
                     <el-table-column label="电压数据（V）" v-if="tempTestMode === 'COMMON'">
                         <el-table-column prop="ua" label="A相" :width="fieldWidth" />
@@ -211,6 +213,10 @@
                         v-if="tempTestMode === 'AFWF'" />
                 </el-table>
             </div>
+            <el-divider />
+            <el-button type="warning" icon="Delete" @click="handleDeleteSelectionVolvateCurrentInfo()">
+                删除所选数据
+            </el-button>
         </el-tab-pane>
 
         <el-tab-pane :label="resistanceTitle">
@@ -303,7 +309,7 @@
 
 <script lang="ts">
 import { ExperimentDataFieldDef, WorkflowDef } from '@renderer/types';
-import { computed, defineComponent, nextTick, onBeforeMount, onMounted, ref } from 'vue'
+import { computed, defineComponent, h, nextTick, onBeforeMount, onMounted, ref } from 'vue'
 import { CommonTempRiseConfigFieldsDef, CommonTempRiseConfig, CommonTempRiseConfigDef } from '@renderer/utils/bean/common-temp-rise-config';
 import { CommonTempRiseTestRecord, CommonTempRiseTestRecordDef, CommonTempRiseTestRecordFieldsDef } from '@renderer/utils/bean/common-temp-rise-record';
 import { ElMessage, ElMessageBox, ElNotification, TableColumnCtx } from 'element-plus';
@@ -830,6 +836,42 @@ export default defineComponent({
             exportCommTempRiseResisitance(data, () => { printing.value = false })
         }
 
+        var selectItems = [] as CommonTempRiseTestRecordDef[]
+
+        const handleDeleteSelectionVolvateCurrentInfo = () => {
+            ElMessageBox({
+                title: '提示',
+                message: h(
+                    'span',
+                    { class: 'm-font-default' },
+                    `此操作将永久删除已选的${selectItems.length}条记录, 是否继续?`
+                ),
+                confirmButtonText: '确认',
+                cancelButtonText: '取消',
+                dangerouslyUseHTMLString: true,
+                type: 'warning'
+            })
+                .then(() => {
+                    let promises = []
+                    selectItems.forEach((item: CommonTempRiseTestRecordDef) => {
+                        let p = CommonTempRiseTestRecord.dbOp.remove(`id = "${item.ID}" AND timestamp = "${item.Timestamp}"`)
+                        promises.push(p)
+                    })
+
+                    Promise.all(promises).then(() => {
+                        ElMessage.success('删除成功！')
+                        updatePowerRecords()
+                    })
+                })
+                .catch(() => {
+                    ElMessage.info('已取消删除')
+                })
+        }
+
+        const handleVolvateCurrentInfoSelectionChange = (val: CommonTempRiseTestRecordDef[]) => {
+            selectItems = val
+        }
+
         return {
             title, formBox, editable, beanFieldDef, recordData, workflow, tempRiseCoolResistancebeanFieldDef, tempRiseCoolResistance, currentTempRiseCommonInfo,
             testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions, isSanRaoZu, resistanceTitle,
@@ -838,7 +880,7 @@ export default defineComponent({
             tempRiseResistanceTester, tempRiseResistanceTestDate,
             exportRangeSelectDialogVisible, tempRiseResistanceStartTime, tempRiseResistanceTimeRanges, handleStartExport, handleExportResistanceData,
             submit, testingKeyChange, timestampformatter, tempRiseRecordRowDClock, handleUpdateTempRiseRecord, handleUpdateTempRiseResistance,
-            tempRiseResistanceRowDClock, handleExportData, voltageTypeFormatter
+            tempRiseResistanceRowDClock, handleExportData, voltageTypeFormatter, handleDeleteSelectionVolvateCurrentInfo, handleVolvateCurrentInfoSelectionChange
         }
     }
 })

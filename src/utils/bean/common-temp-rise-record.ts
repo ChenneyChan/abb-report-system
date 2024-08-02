@@ -9,7 +9,7 @@ const tableName = 'commonTempRiseTestRecord'
  * 数据结构定义
  */
 export class CommonTempRiseTestRecordDef {
-  id: string
+  ID: string
   Timestamp: string
   ua: number
   ub: number
