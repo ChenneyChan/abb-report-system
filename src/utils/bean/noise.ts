@@ -72,161 +72,161 @@ export const NoiseFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'an_af', routine_desc: 'AN AF', hv_spc_desc: 'AN AF', dlv_desc: 'AN AF' },
   { name: 'ip', routine_desc: '产品状态', hv_spc_desc: '产品状态', dlv_desc: '产品状态' },
   { name: 'distance', routine_desc: '测量距离(m)', hv_spc_desc: '测量距离(m)', dlv_desc: '测量距离(m)' },
-  { name: 'zsd1', routine_desc: '实测噪声值点1', hv_spc_desc: '实测噪声值点1', dlv_desc: '实测噪声值点1' },
+  { name: 'zsd1', routine_desc: '实测噪声值点1(dB)', hv_spc_desc: '实测噪声值点1(dB)', dlv_desc: '实测噪声值点1(dB)' },
   {
     name: 'qbjzsd1',
-    routine_desc: '测量前背景噪声值点1',
-    hv_spc_desc: '测量前背景噪声值点1',
-    dlv_desc: '测量前背景噪声值点1'
+    routine_desc: '测量前背景噪声值点1(dB)',
+    hv_spc_desc: '测量前背景噪声值点1(dB)',
+    dlv_desc: '测量前背景噪声值点1(dB)'
   },
   {
     name: 'hbjzsd1',
-    routine_desc: '测量后背景噪声值点1',
-    hv_spc_desc: '测量后背景噪声值点1',
-    dlv_desc: '测量后背景噪声值点1'
+    routine_desc: '测量后背景噪声值点1(dB)',
+    hv_spc_desc: '测量后背景噪声值点1(dB)',
+    dlv_desc: '测量后背景噪声值点1(dB)'
   },
-  { name: 'zsd2', routine_desc: '实测噪声值点2', hv_spc_desc: '实测噪声值点2', dlv_desc: '实测噪声值点2' },
+  { name: 'zsd2', routine_desc: '实测噪声值点2(dB)', hv_spc_desc: '实测噪声值点2(dB)', dlv_desc: '实测噪声值点2(dB)' },
   {
     name: 'qbjzsd2',
-    routine_desc: '测量前背景噪声值点2',
-    hv_spc_desc: '测量前背景噪声值点2',
-    dlv_desc: '测量前背景噪声值点2'
+    routine_desc: '测量前背景噪声值点2(dB)',
+    hv_spc_desc: '测量前背景噪声值点2(dB)',
+    dlv_desc: '测量前背景噪声值点2(dB)'
   },
   {
     name: 'hbjzsd2',
-    routine_desc: '测量后背景噪声值点2',
-    hv_spc_desc: '测量后背景噪声值点2',
-    dlv_desc: '测量后背景噪声值点2'
+    routine_desc: '测量后背景噪声值点2(dB)',
+    hv_spc_desc: '测量后背景噪声值点2(dB)',
+    dlv_desc: '测量后背景噪声值点2(dB)'
   },
-  { name: 'zsd3', routine_desc: '实测噪声值点3', hv_spc_desc: '实测噪声值点3', dlv_desc: '实测噪声值点3' },
+  { name: 'zsd3', routine_desc: '实测噪声值点3(dB)', hv_spc_desc: '实测噪声值点3(dB)', dlv_desc: '实测噪声值点3(dB)' },
   {
     name: 'qbjzsd3',
-    routine_desc: '测量前背景噪声值点3',
-    hv_spc_desc: '测量前背景噪声值点3',
-    dlv_desc: '测量前背景噪声值点3'
+    routine_desc: '测量前背景噪声值点3(dB)',
+    hv_spc_desc: '测量前背景噪声值点3(dB)',
+    dlv_desc: '测量前背景噪声值点3(dB)'
   },
   {
     name: 'hbjzsd3',
-    routine_desc: '测量后背景噪声值点3',
-    hv_spc_desc: '测量后背景噪声值点3',
-    dlv_desc: '测量后背景噪声值点3'
+    routine_desc: '测量后背景噪声值点3(dB)',
+    hv_spc_desc: '测量后背景噪声值点3(dB)',
+    dlv_desc: '测量后背景噪声值点3(dB)'
   },
-  { name: 'zsd4', routine_desc: '实测噪声值点4', hv_spc_desc: '实测噪声值点4', dlv_desc: '实测噪声值点4' },
+  { name: 'zsd4', routine_desc: '实测噪声值点4(dB)', hv_spc_desc: '实测噪声值点4(dB)', dlv_desc: '实测噪声值点4(dB)' },
   {
     name: 'qbjzsd4',
-    routine_desc: '测量前背景噪声值点4',
-    hv_spc_desc: '测量前背景噪声值点4',
-    dlv_desc: '测量前背景噪声值点4'
+    routine_desc: '测量前背景噪声值点4(dB)',
+    hv_spc_desc: '测量前背景噪声值点4(dB)',
+    dlv_desc: '测量前背景噪声值点4(dB)'
   },
   {
     name: 'hbjzsd4',
-    routine_desc: '测量后背景噪声值点4',
-    hv_spc_desc: '测量后背景噪声值点4',
-    dlv_desc: '测量后背景噪声值点4'
+    routine_desc: '测量后背景噪声值点4(dB)',
+    hv_spc_desc: '测量后背景噪声值点4(dB)',
+    dlv_desc: '测量后背景噪声值点4(dB)'
   },
-  { name: 'zsd5', routine_desc: '实测噪声值点5', hv_spc_desc: '实测噪声值点5', dlv_desc: '实测噪声值点5' },
+  { name: 'zsd5', routine_desc: '实测噪声值点5(dB)', hv_spc_desc: '实测噪声值点5(dB)', dlv_desc: '实测噪声值点5(dB)' },
   {
     name: 'qbjzsd5',
-    routine_desc: '测量前背景噪声值点5',
-    hv_spc_desc: '测量前背景噪声值点5',
-    dlv_desc: '测量前背景噪声值点5'
+    routine_desc: '测量前背景噪声值点5(dB)',
+    hv_spc_desc: '测量前背景噪声值点5(dB)',
+    dlv_desc: '测量前背景噪声值点5(dB)'
   },
   {
     name: 'hbjzsd5',
-    routine_desc: '测量后背景噪声值点5',
-    hv_spc_desc: '测量后背景噪声值点5',
-    dlv_desc: '测量后背景噪声值点5'
+    routine_desc: '测量后背景噪声值点5(dB)',
+    hv_spc_desc: '测量后背景噪声值点5(dB)',
+    dlv_desc: '测量后背景噪声值点5(dB)'
   },
-  { name: 'zsd6', routine_desc: '实测噪声值点6', hv_spc_desc: '实测噪声值点6', dlv_desc: '实测噪声值点6' },
+  { name: 'zsd6', routine_desc: '实测噪声值点6(dB)', hv_spc_desc: '实测噪声值点6(dB)', dlv_desc: '实测噪声值点6(dB)' },
   {
     name: 'qbjzsd6',
-    routine_desc: '测量前背景噪声值点6',
-    hv_spc_desc: '测量前背景噪声值点6',
-    dlv_desc: '测量前背景噪声值点6'
+    routine_desc: '测量前背景噪声值点6(dB)',
+    hv_spc_desc: '测量前背景噪声值点6(dB)',
+    dlv_desc: '测量前背景噪声值点6(dB)'
   },
   {
     name: 'hbjzsd6',
-    routine_desc: '测量后背景噪声值点6',
-    hv_spc_desc: '测量后背景噪声值点6',
-    dlv_desc: '测量后背景噪声值点6'
+    routine_desc: '测量后背景噪声值点6(dB)',
+    hv_spc_desc: '测量后背景噪声值点6(dB)',
+    dlv_desc: '测量后背景噪声值点6(dB)'
   },
-  { name: 'zsd7', routine_desc: '实测噪声值点7', hv_spc_desc: '实测噪声值点7', dlv_desc: '实测噪声值点7' },
+  { name: 'zsd7', routine_desc: '实测噪声值点7(dB)', hv_spc_desc: '实测噪声值点7(dB)', dlv_desc: '实测噪声值点7(dB)' },
   {
     name: 'qbjzsd7',
-    routine_desc: '测量前背景噪声值点7',
-    hv_spc_desc: '测量前背景噪声值点7',
-    dlv_desc: '测量前背景噪声值点7'
+    routine_desc: '测量前背景噪声值点7(dB)',
+    hv_spc_desc: '测量前背景噪声值点7(dB)',
+    dlv_desc: '测量前背景噪声值点7(dB)'
   },
   {
     name: 'hbjzsd7',
-    routine_desc: '测量后背景噪声值点7',
-    hv_spc_desc: '测量后背景噪声值点7',
-    dlv_desc: '测量后背景噪声值点7'
+    routine_desc: '测量后背景噪声值点7(dB)',
+    hv_spc_desc: '测量后背景噪声值点7(dB)',
+    dlv_desc: '测量后背景噪声值点7(dB)'
   },
-  { name: 'zsd8', routine_desc: '实测噪声值点8', hv_spc_desc: '实测噪声值点8', dlv_desc: '实测噪声值点8' },
+  { name: 'zsd8', routine_desc: '实测噪声值点8(dB)', hv_spc_desc: '实测噪声值点8(dB)', dlv_desc: '实测噪声值点8(dB)' },
   {
     name: 'qbjzsd8',
-    routine_desc: '测量前背景噪声值点8',
-    hv_spc_desc: '测量前背景噪声值点8',
-    dlv_desc: '测量前背景噪声值点8'
+    routine_desc: '测量前背景噪声值点8(dB)',
+    hv_spc_desc: '测量前背景噪声值点8(dB)',
+    dlv_desc: '测量前背景噪声值点8(dB)'
   },
   {
     name: 'hbjzsd8',
-    routine_desc: '测量后背景噪声值点8',
-    hv_spc_desc: '测量后背景噪声值点8',
-    dlv_desc: '测量后背景噪声值点8'
+    routine_desc: '测量后背景噪声值点8(dB)',
+    hv_spc_desc: '测量后背景噪声值点8(dB)',
+    dlv_desc: '测量后背景噪声值点8(dB)'
   },
-  { name: 'zsd9', routine_desc: '实测噪声值点9', hv_spc_desc: '实测噪声值点9', dlv_desc: '实测噪声值点9' },
+  { name: 'zsd9', routine_desc: '实测噪声值点9(dB)', hv_spc_desc: '实测噪声值点9(dB)', dlv_desc: '实测噪声值点9(dB)' },
   {
     name: 'qbjzsd9',
-    routine_desc: '测量前背景噪声值点9',
-    hv_spc_desc: '测量前背景噪声值点9',
-    dlv_desc: '测量前背景噪声值点9'
+    routine_desc: '测量前背景噪声值点9(dB)',
+    hv_spc_desc: '测量前背景噪声值点9(dB)',
+    dlv_desc: '测量前背景噪声值点9(dB)'
   },
   {
     name: 'hbjzsd9',
-    routine_desc: '测量后背景噪声值点9',
-    hv_spc_desc: '测量后背景噪声值点9',
-    dlv_desc: '测量后背景噪声值点9'
+    routine_desc: '测量后背景噪声值点9(dB)',
+    hv_spc_desc: '测量后背景噪声值点9(dB)',
+    dlv_desc: '测量后背景噪声值点9(dB)'
   },
-  { name: 'zsd10', routine_desc: '实测噪声值点10', hv_spc_desc: '实测噪声值点10', dlv_desc: '实测噪声值点10' },
+  { name: 'zsd10', routine_desc: '实测噪声值点10(dB)', hv_spc_desc: '实测噪声值点10(dB)', dlv_desc: '实测噪声值点10(dB)' },
   {
     name: 'qbjzsd10',
-    routine_desc: '测量前背景噪声值点10',
-    hv_spc_desc: '测量前背景噪声值点10',
-    dlv_desc: '测量前背景噪声值点10'
+    routine_desc: '测量前背景噪声值点10(dB)',
+    hv_spc_desc: '测量前背景噪声值点10(dB)',
+    dlv_desc: '测量前背景噪声值点10(dB)'
   },
   {
     name: 'hbjzsd10',
-    routine_desc: '测量后背景噪声值点10',
-    hv_spc_desc: '测量后背景噪声值点10',
-    dlv_desc: '测量后背景噪声值点10'
+    routine_desc: '测量后背景噪声值点10(dB)',
+    hv_spc_desc: '测量后背景噪声值点10(dB)',
+    dlv_desc: '测量后背景噪声值点10(dB)'
   },
-  { name: 'zsd11', routine_desc: '实测噪声值点11', hv_spc_desc: '实测噪声值点11', dlv_desc: '实测噪声值点11' },
+  { name: 'zsd11', routine_desc: '实测噪声值点11(dB)', hv_spc_desc: '实测噪声值点11(dB)', dlv_desc: '实测噪声值点11(dB)' },
   {
     name: 'qbjzsd11',
-    routine_desc: '测量前背景噪声值点11',
-    hv_spc_desc: '测量前背景噪声值点11',
-    dlv_desc: '测量前背景噪声值点11'
+    routine_desc: '测量前背景噪声值点11(dB)',
+    hv_spc_desc: '测量前背景噪声值点11(dB)',
+    dlv_desc: '测量前背景噪声值点11(dB)'
   },
   {
     name: 'hbjzsd11',
-    routine_desc: '测量后背景噪声值点11',
-    hv_spc_desc: '测量后背景噪声值点11',
-    dlv_desc: '测量后背景噪声值点11'
+    routine_desc: '测量后背景噪声值点11(dB)',
+    hv_spc_desc: '测量后背景噪声值点11(dB)',
+    dlv_desc: '测量后背景噪声值点11(dB)'
   },
-  { name: 'zsd12', routine_desc: '实测噪声值点12', hv_spc_desc: '实测噪声值点12', dlv_desc: '实测噪声值点12' },
+  { name: 'zsd12', routine_desc: '实测噪声值点12(dB)', hv_spc_desc: '实测噪声值点12(dB)', dlv_desc: '实测噪声值点12(dB)' },
   {
     name: 'qbjzsd12',
-    routine_desc: '测量前背景噪声值点12',
-    hv_spc_desc: '测量前背景噪声值点12',
-    dlv_desc: '测量前背景噪声值点12'
+    routine_desc: '测量前背景噪声值点12(dB)',
+    hv_spc_desc: '测量前背景噪声值点12(dB)',
+    dlv_desc: '测量前背景噪声值点12(dB)'
   },
   {
     name: 'hbjzsd12',
-    routine_desc: '测量后背景噪声值点12',
-    hv_spc_desc: '测量后背景噪声值点12',
-    dlv_desc: '测量后背景噪声值点12'
+    routine_desc: '测量后背景噪声值点12(dB)',
+    hv_spc_desc: '测量后背景噪声值点12(dB)',
+    dlv_desc: '测量后背景噪声值点12(dB)'
   }
 ]
 
