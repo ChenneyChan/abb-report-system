@@ -145,23 +145,23 @@
     </div> -->
 
     <el-tabs type="border-card">
-        <el-tab-pane label="温升电流电压数据">
+        <el-tab-pane label="温升过程数据">
             <div class="key-field">
                 <el-table :data="recordData" style="width: 100%" @row-dblclick="tempRiseRecordRowDClock"
                     @selection-change="handleVolvateCurrentInfoSelectionChange">
                     <el-table-column type="selection" width="55" />
                     <el-table-column prop="Timestamp" label="时间戳" width="100" :formatter="timestampformatter" />
-                    <el-table-column label="电压数据（V）" v-if="tempTestMode === 'COMMON'">
-                        <el-table-column prop="ua" label="A相" :width="fieldWidth" />
-                        <el-table-column prop="ub" label="B相" :width="fieldWidth" />
-                        <el-table-column prop="uc" label="C相" :width="fieldWidth" />
-                        <el-table-column prop="u3" label="平均" :width="fieldWidth" />
+                    <el-table-column label="电压（V）" v-if="tempTestMode === 'COMMON'">
+                        <el-table-column prop="ua" label="Uab" :width="fieldWidth" />
+                        <el-table-column prop="ub" label="Ubc" :width="fieldWidth" />
+                        <el-table-column prop="uc" label="Uca" :width="fieldWidth" />
+                        <el-table-column prop="u3" label="U平均" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column label="电流数据（A）" v-if="tempTestMode === 'COMMON'">
-                        <el-table-column prop="ia" label="A相" :width="fieldWidth" />
-                        <el-table-column prop="ib" label="B相" :width="fieldWidth" />
-                        <el-table-column prop="ic" label="C相" :width="fieldWidth" />
-                        <el-table-column prop="i3" label="平均" :width="fieldWidth" />
+                    <el-table-column label="电流（A）" v-if="tempTestMode === 'COMMON'">
+                        <el-table-column prop="ia" label="Ia" :width="fieldWidth" />
+                        <el-table-column prop="ib" label="Ib" :width="fieldWidth" />
+                        <el-table-column prop="ic" label="Ic" :width="fieldWidth" />
+                        <el-table-column prop="i3" label="I平均" :width="fieldWidth" />
                     </el-table-column>
                     <el-table-column prop="u3" label="平均电压（V）" :width="fieldWidth"
                         v-if="tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR'" />

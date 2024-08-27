@@ -28,18 +28,18 @@ export const PressureFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'workflow_id', routine_desc: '工作令编号', hv_spc_desc: '工作令编号', dlv_desc: '工作令编号', key: true },
   {
     name: 'nyhl',
-    routine_desc: '耐压试验高压_低压及地',
-    hv_spc_desc: '耐压试验高压_低压及地',
-    dlv_desc: '耐压试验高压_低压1、低压2及地'
+    routine_desc: '耐压试验高压_低压及地(kV)',
+    hv_spc_desc: '耐压试验高压_低压及地(kV)',
+    dlv_desc: '耐压试验高压_低压1、低压2及地(kV)'
   },
   {
     name: 'nylh',
-    routine_desc: '耐压试验低压_高压及地',
-    hv_spc_desc: '耐压试验低压_高压及地',
-    dlv_desc: '耐压试验低压1_高压、低压2及地'
+    routine_desc: '耐压试验低压_高压及地(kV)',
+    hv_spc_desc: '耐压试验低压_高压及地(kV)',
+    dlv_desc: '耐压试验低压1_高压、低压2及地(kV)'
   },
-  { name: 'nylh2', routine_desc: 'none', hv_spc_desc: 'none', dlv_desc: '耐压试验低压2_高压、低压1及地' },
-  { name: 'nysj', routine_desc: '外施耐压试验时间', hv_spc_desc: '外施耐压试验时间', dlv_desc: '外施耐压试验时间' },
+  { name: 'nylh2', routine_desc: 'none', hv_spc_desc: 'none', dlv_desc: '耐压试验低压2_高压、低压1及地(kV)' },
+  { name: 'nysj', routine_desc: '试验持续时间(s)', hv_spc_desc: '试验持续时间(s)', dlv_desc: '试验持续时间(s)' },
   {
     name: 'nyjl1',
     routine_desc: '高压_低压及地试验结论',

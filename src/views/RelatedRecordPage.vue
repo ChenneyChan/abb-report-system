@@ -26,38 +26,38 @@
       </div>
 
       <el-tabs type="border-card">
-        <el-tab-pane label="空载">
-          <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" testType="空载" />
-        </el-tab-pane>
-        <el-tab-pane label="负载">
-          <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" testType="负载" />
-        </el-tab-pane>
-        <el-tab-pane label="感应">
-          <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" testType="感应" />
-        </el-tab-pane>
-        <el-tab-pane label="常规温升">
-          <common-temp-rise-panel :workflow_id="workflow_id" :record-type="recordType" />
-        </el-tab-pane>
-        <el-tab-pane label="电压比">
-          <voltage-ratio-panel :workflow_id="workflow_id" :record-type="recordType" />
-        </el-tab-pane>
-        <el-tab-pane label="直流电阻">
+        <el-tab-pane label="线圈直流电阻">
           <direct-resistance-panel :workflow_id="workflow_id" :record-type="recordType" />
         </el-tab-pane>
-        <el-tab-pane label="绝缘">
-          <!--绝缘 -->
-          <record-detail-panel title="绝缘" :bean-field-def="insulationFieldDef" :bean-data="insulation"
-            :record-type="recordType" @onEditDone="onInsulationEditDone"></record-detail-panel>
+        <el-tab-pane label="电压比及联结组别">
+          <voltage-ratio-panel :workflow_id="workflow_id" :record-type="recordType" />
         </el-tab-pane>
         <el-tab-pane label="外施耐压">
           <!--外施耐压 -->
           <record-detail-panel title="外施耐压" :bean-field-def="pressureFieldDef" :bean-data="pressure"
             :record-type="recordType" @onEditDone="onPressureEditDone"></record-detail-panel>
         </el-tab-pane>
-        <el-tab-pane label="局放">
+        <el-tab-pane label="空载损耗及空载电流">
+          <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" testType="空载" />
+        </el-tab-pane>
+        <el-tab-pane label="负载损耗及阻抗电压">
+          <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" testType="负载" />
+        </el-tab-pane>
+        <el-tab-pane label="感应耐压试验">
+          <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" testType="感应" />
+        </el-tab-pane>
+        <el-tab-pane label="局部放电">
           <!--局放 -->
           <record-detail-panel title="局放" :bean-field-def="partialDischargeFieldDef" :bean-data="partialDischarge"
             :record-type="recordType" @onEditDone="onPartialDischargeEditDone"></record-detail-panel>
+        </el-tab-pane>
+        <el-tab-pane label="温升">
+          <common-temp-rise-panel :workflow_id="workflow_id" :record-type="recordType" />
+        </el-tab-pane>
+        <el-tab-pane label="绝缘电阻">
+          <!--绝缘 -->
+          <record-detail-panel title="绝缘" :bean-field-def="insulationFieldDef" :bean-data="insulation"
+            :record-type="recordType" @onEditDone="onInsulationEditDone"></record-detail-panel>
         </el-tab-pane>
         <el-tab-pane label="噪声">
           <!--噪声 -->

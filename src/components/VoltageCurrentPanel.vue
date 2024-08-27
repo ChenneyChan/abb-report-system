@@ -18,34 +18,34 @@
         <el-table :data="voltageCurrents" style="width: 100%" @row-dblclick="voltageCurrentRowDClock">
             <!-- <el-table-column :prop="field.name" :label="field.routine_desc" width="100" v-show="!field.key"  v-for="(field, index) in tempRiseTestResistanceFieldDef"/> -->
             <!-- <el-table-column prop="load_type" label="空负载类型" width="120" /> -->
-            <el-table-column prop="tapping_position" label="试验类型" width="100" />
+            <el-table-column prop="tapping_position" label="试验位置" width="100" />
             <el-table-column prop="temperature" label="试验时温度（℃）" width="100" v-if="testType === '负载'" />
-            <el-table-column label="电压有效值（V）">
-                <el-table-column prop="uab" label="A" width="100" />
-                <el-table-column prop="ubc" label="B" width="100" />
-                <el-table-column prop="uca" label="C" width="100" />
-                <el-table-column prop="uabc" label="平均" width="100" />
+            <el-table-column label="测量电压有效值（V）">
+                <el-table-column prop="uab" label="Uab" width="100" />
+                <el-table-column prop="ubc" label="Ubc" width="100" />
+                <el-table-column prop="uca" label="Uca" width="100" />
+                <el-table-column prop="uabc" label="U平均" width="100" />
             </el-table-column>
-            <el-table-column label="电压平均值（V）" v-if="testType === '空载'">
-                <el-table-column prop="puab" label="A" width="100" />
-                <el-table-column prop="pubc" label="B" width="100" />
-                <el-table-column prop="puca" label="C" width="100" />
-                <el-table-column prop="puabc" label="平均" width="100" />
+            <el-table-column label="测量电压平均值（V）" v-if="testType === '空载'">
+                <el-table-column prop="puab" label="Uab" width="100" />
+                <el-table-column prop="pubc" label="Ubc" width="100" />
+                <el-table-column prop="puca" label="Uca" width="100" />
+                <el-table-column prop="puabc" label="U平均" width="100" />
             </el-table-column>
-            <el-table-column label="电流有效值（A）">
-                <el-table-column prop="ia" label="A" width="100" />
-                <el-table-column prop="ib" label="B" width="100" />
-                <el-table-column prop="ic" label="C" width="100" />
-                <el-table-column prop="iabc" label="平均" width="100" />
+            <el-table-column label="施加电流有效值（A）">
+                <el-table-column prop="ia" label="Ia" width="100" />
+                <el-table-column prop="ib" label="Ib" width="100" />
+                <el-table-column prop="ic" label="Ic" width="100" />
+                <el-table-column prop="iabc" label="I平均" width="100" />
             </el-table-column>
             <el-table-column label="损耗（W）" v-if="testType != '感应'">
-                <el-table-column prop="pa" label="A" width="100" />
-                <el-table-column prop="pb" label="B" width="100" />
-                <el-table-column prop="pc" label="C" width="100" />
-                <el-table-column prop="p" label="总和" width="100" />
+                <el-table-column prop="pa" label="P1" width="100" />
+                <el-table-column prop="pb" label="P2" width="100" />
+                <el-table-column prop="pc" label="P3" width="100" />
+                <el-table-column prop="p" label="P总" width="100" />
             </el-table-column>
-            <el-table-column prop="fu" label="频率（hz）" width="120" />
-            <el-table-column prop="induction_time" label="试验时间（秒）" width="120" v-if="testType == '感应'" />
+            <el-table-column prop="fu" label="频率（Hz）" width="120" />
+            <el-table-column prop="induction_time" label="试验持续时间（秒）" width="160" v-if="testType == '感应'" />
         </el-table>
     </div>
 

@@ -18,13 +18,13 @@
             size="default">
             <el-row :gutter="20">
                 <el-col :span="12" :lg="8">
-                    <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="温度"
+                    <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="环境温度(℃)"
                         style="margin-bottom: 14px">
                         <el-input v-model="firstTappingRecord.Temperature" :disabled="false" :readonly="!editable" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12" :lg="8">
-                    <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="高压最大不平衡差"
+                    <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="高压侧最大不平衡率(%)"
                         style="margin-bottom: 14px">
                         <el-input v-model="firstTappingRecord.MaxError" :disabled="false" :readonly="!editable" />
                     </el-form-item>
@@ -38,9 +38,9 @@
         <el-table :data="recordData" style="width: 100%" @row-dblclick="rowRecordRowDClock" border>
             <el-table-column prop="Winding" label="绕组" width="140" />
             <el-table-column prop="Tapping" label="分接" width="140" />
-            <el-table-column prop="AB" label="AB电阻（Ω）" width="140" />
-            <el-table-column prop="BC" label="BC电阻（Ω）" width="140" />
-            <el-table-column prop="CA" label="CA电阻（Ω）" width="140" />
+            <el-table-column prop="AB" label="RAB（Ω）" width="140" />
+            <el-table-column prop="BC" label="RBC（Ω）" width="140" />
+            <el-table-column prop="CA" label="RCA（Ω）" width="140" />
         </el-table>
     </div>
     <el-dialog v-model="dialogVisible" title="分接数据明细" width="1000px">

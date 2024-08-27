@@ -63,15 +63,15 @@ export class NoiseDef {
 // routine_desc：常规字段名称，hv_spc_desc：高压串并联字段名称，dlv_desc：双低压字段名称
 export const NoiseFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'workflow_id', routine_desc: '工作令编号', hv_spc_desc: '工作令编号', dlv_desc: '工作令编号', key: true },
-  { name: 'zsdy', routine_desc: '噪声试验施加电压', hv_spc_desc: '噪声试验施加电压', dlv_desc: '噪声试验施加电压' },
-  { name: 'zsbz', routine_desc: '标准噪声值', hv_spc_desc: '标准噪声值', dlv_desc: '标准噪声值', is_standard: true },
+  { name: 'zsdy', routine_desc: '试验电压(V)', hv_spc_desc: '试验电压(V)', dlv_desc: '试验电压(V)' },
+  { name: 'zsbz', routine_desc: '噪声标准值(dB)', hv_spc_desc: '噪声标准值(dB)', dlv_desc: '噪声标准值(dB)', is_standard: true },
   { name: 'zsxz', routine_desc: '环境修正值', hv_spc_desc: '环境修正值', dlv_desc: '环境修正值' },
-  { name: 'length', routine_desc: '长度', hv_spc_desc: '长度', dlv_desc: '长度' },
-  { name: 'width', routine_desc: '宽度', hv_spc_desc: '宽度', dlv_desc: '宽度' },
-  { name: 'height', routine_desc: '高度', hv_spc_desc: '高度', dlv_desc: '高度' },
+  { name: 'length', routine_desc: '长(m)', hv_spc_desc: '长(m)', dlv_desc: '长(m)' },
+  { name: 'width', routine_desc: '宽(m)', hv_spc_desc: '宽(m)', dlv_desc: '宽(m)' },
+  { name: 'height', routine_desc: '高(m)', hv_spc_desc: '高(m)', dlv_desc: '高(m)' },
   { name: 'an_af', routine_desc: 'AN AF', hv_spc_desc: 'AN AF', dlv_desc: 'AN AF' },
   { name: 'ip', routine_desc: '产品状态', hv_spc_desc: '产品状态', dlv_desc: '产品状态' },
-  { name: 'distance', routine_desc: '测量距离', hv_spc_desc: '测量距离', dlv_desc: '测量距离' },
+  { name: 'distance', routine_desc: '测量距离(m)', hv_spc_desc: '测量距离(m)', dlv_desc: '测量距离(m)' },
   { name: 'zsd1', routine_desc: '实测噪声值点1', hv_spc_desc: '实测噪声值点1', dlv_desc: '实测噪声值点1' },
   {
     name: 'qbjzsd1',

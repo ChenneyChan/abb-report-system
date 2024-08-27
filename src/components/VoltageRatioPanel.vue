@@ -41,9 +41,9 @@
             <el-table-column prop="TappingPosition" label="分接" width="120" />
             <el-table-column prop="TappingVoltage" label="分接电压（v）" width="140" />
             <el-table-column prop="CalRatio" label="计算比值" width="120" />
-            <el-table-column prop="ErrorAB" label="AB误差（%）" width="120" />
-            <el-table-column prop="ErrorBC" label="BC误差（%）" width="120" />
-            <el-table-column prop="ErrorCA" label="CA误差（%）" width="120" />
+            <el-table-column prop="ErrorAB" label="AB/ab偏差（%）" width="140" />
+            <el-table-column prop="ErrorBC" label="BC/bc偏差（%）" width="140" />
+            <el-table-column prop="ErrorCA" label="CA/ca偏差（%）" width="140" />
         </el-table>
     </div>
     <el-dialog v-model="dialogVisible" title="分接数据明细" width="1000px">

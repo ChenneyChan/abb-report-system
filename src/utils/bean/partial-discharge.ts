@@ -31,29 +31,29 @@ export const PartialDischargeFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'workflow_id', routine_desc: '工作令编号', hv_spc_desc: '工作令编号', dlv_desc: '工作令编号', key: true },
   {
     name: 'jfdy18',
-    routine_desc: '1.8倍额定电压',
-    hv_spc_desc: '1.8倍额定电压',
-    dlv_desc: '1.8倍额定电压',
+    routine_desc: '1.8UN(V)',
+    hv_spc_desc: '1.8UN(V)',
+    dlv_desc: '1.8UN(V)',
     is_standard: true,
     db_ignore: true
   },
-  { name: 't18', routine_desc: '时间', hv_spc_desc: '时间', dlv_desc: '时间', db_ignore: true },
-  { name: 'pca18', routine_desc: 'a相局放量', hv_spc_desc: 'a相局放量', dlv_desc: 'a相局放量' },
-  { name: 'pcb18', routine_desc: 'b相局放量', hv_spc_desc: 'b相局放量', dlv_desc: 'b相局放量' },
-  { name: 'pcc18', routine_desc: 'c相局放量', hv_spc_desc: 'c相局放量', dlv_desc: 'c相局放量' },
+  { name: 't18', routine_desc: '试验持续时间(s)', hv_spc_desc: '试验持续时间(s)', dlv_desc: '试验持续时间(s)', db_ignore: true },
+  { name: 'pca18', routine_desc: 'A相局放值(pC)', hv_spc_desc: 'A相局放值(pC)', dlv_desc: 'A相局放值(pC)' },
+  { name: 'pcb18', routine_desc: 'B相局放值(pC)', hv_spc_desc: 'B相局放值(pC)', dlv_desc: 'B相局放值(pC)' },
+  { name: 'pcc18', routine_desc: 'C相局放值(pC)', hv_spc_desc: 'C相局放值(pC)', dlv_desc: 'C相局放值(pC)' },
   {
     name: 'jfdy13',
-    routine_desc: '1.3倍额定电压',
-    hv_spc_desc: '1.3倍额定电压',
-    dlv_desc: '1.3倍额定电压',
+    routine_desc: '1.3UN(V)',
+    hv_spc_desc: '1.3UN(V)',
+    dlv_desc: '1.3UN(V)',
     is_standard: true,
     db_ignore: true
   },
-  { name: 't13', routine_desc: '时间', hv_spc_desc: '时间', dlv_desc: '时间', db_ignore: true },
-  { name: 'pca13', routine_desc: 'a相局放量', hv_spc_desc: 'a相局放量', dlv_desc: 'a相局放量' },
-  { name: 'pcb13', routine_desc: 'b相局放量', hv_spc_desc: 'b相局放量', dlv_desc: 'b相局放量' },
-  { name: 'pcc13', routine_desc: 'c相局放量', hv_spc_desc: 'c相局放量', dlv_desc: 'c相局放量' },
-  { name: 'jfbz', routine_desc: '局放标准值', hv_spc_desc: '局放标准值', dlv_desc: '局放标准值', is_standard: true, db_ignore: true }
+  { name: 't13', routine_desc: '试验持续时间(s)', hv_spc_desc: '试验持续时间(s)', dlv_desc: '试验持续时间(s)', db_ignore: true },
+  { name: 'pca13', routine_desc: 'A相局放值(pC)', hv_spc_desc: 'A相局放值(pC)', dlv_desc: 'A相局放值(pC)' },
+  { name: 'pcb13', routine_desc: 'B相局放值(pC)', hv_spc_desc: 'B相局放值(pC)', dlv_desc: 'B相局放值(pC)' },
+  { name: 'pcc13', routine_desc: 'C相局放值(pC)', hv_spc_desc: 'C相局放值(pC)', dlv_desc: 'C相局放值(pC)' },
+  { name: 'jfbz', routine_desc: '局放标准值(pC)', hv_spc_desc: '局放标准值(pC)', dlv_desc: '局放标准值(pC)', is_standard: true, db_ignore: true }
 ]
 
 /**

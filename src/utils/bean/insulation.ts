@@ -33,37 +33,37 @@ export const InsulationFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'workflow_id', routine_desc: '工作令编号', hv_spc_desc: '工作令编号', dlv_desc: '工作令编号', key: true },
   {
     name: 'jywd',
-    routine_desc: '绝缘试验时环境温度',
-    hv_spc_desc: '绝缘试验时环境温度',
-    dlv_desc: '绝缘试验时环境温度'
+    routine_desc: '环境温度(℃）',
+    hv_spc_desc: '环境温度(℃）',
+    dlv_desc: '环境温度(℃）'
   },
   {
     name: 'jysd',
-    routine_desc: '绝缘试验时环境湿度',
-    hv_spc_desc: '绝缘试验时环境湿度',
-    dlv_desc: '绝缘试验时环境湿度'
+    routine_desc: '环境湿度(%)',
+    hv_spc_desc: '环境湿度(%)',
+    dlv_desc: '环境湿度(%)'
   },
-  { name: 'jysydy', routine_desc: '绝缘试验电压', hv_spc_desc: '绝缘试验电压', dlv_desc: '绝缘试验电压' },
+  { name: 'jysydy', routine_desc: '试验电压(kV）', hv_spc_desc: '试验电压(kV）', dlv_desc: '试验电压(kV）' },
   {
     name: 'jyhl',
-    routine_desc: '高压_低压及地绝缘电阻',
-    hv_spc_desc: '高压_低压及地绝缘电阻',
-    dlv_desc: '高压_低压1、低压2及地绝缘电阻'
+    routine_desc: '高压_低压及地绝缘电阻(MΩ)',
+    hv_spc_desc: '高压_低压及地绝缘电阻(MΩ)',
+    dlv_desc: '高压_低压1、低压2及地绝缘电阻(MΩ)'
   },
   {
     name: 'jylh',
-    routine_desc: '低压_高压及地绝缘电阻',
-    hv_spc_desc: '低压_高压及地绝缘电阻',
-    dlv_desc: '低压1_高压、低压2及地绝缘电阻'
+    routine_desc: '低压_高压及地绝缘电阻(MΩ)',
+    hv_spc_desc: '低压_高压及地绝缘电阻(MΩ)',
+    dlv_desc: '低压1_高压、低压2及地绝缘电阻(MΩ)'
   },
   {
     name: 'jylh2',
-    routine_desc: '高压_低压绝缘电阻',
-    hv_spc_desc: '高压_低压绝缘电阻',
-    dlv_desc: '低压2_高压、低压1及地绝缘电阻'
+    routine_desc: '高压_低压绝缘电阻(MΩ)',
+    hv_spc_desc: '高压_低压绝缘电阻(MΩ)',
+    dlv_desc: '低压2_高压、低压1及地绝缘电阻(MΩ)'
   },
-  { name: 'jytx', routine_desc: '铁芯_地绝缘电阻', hv_spc_desc: '铁芯_地绝缘电阻', dlv_desc: '铁芯_地绝缘电阻' },
-  { name: 'jyxq', routine_desc: 'none', hv_spc_desc: 'none', dlv_desc: '绕组对地绝缘电阻' },
+  { name: 'jytx', routine_desc: '铁芯_地绝缘电阻(MΩ)', hv_spc_desc: '铁芯_地绝缘电阻(MΩ)', dlv_desc: '铁芯_地绝缘电阻(MΩ)' },
+  { name: 'jyxq', routine_desc: 'none', hv_spc_desc: 'none', dlv_desc: '绕组对地绝缘电阻(MΩ)' },
   {
     name: 'jyjl1',
     routine_desc: '高压_低压及地试验结论',
