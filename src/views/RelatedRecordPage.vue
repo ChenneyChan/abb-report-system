@@ -51,13 +51,13 @@
           <record-detail-panel title="局放" :bean-field-def="partialDischargeFieldDef" :bean-data="partialDischarge"
             :record-type="recordType" @onEditDone="onPartialDischargeEditDone"></record-detail-panel>
         </el-tab-pane>
-        <el-tab-pane label="温升">
-          <common-temp-rise-panel :workflow_id="workflow_id" :record-type="recordType" />
-        </el-tab-pane>
         <el-tab-pane label="绝缘电阻">
           <!--绝缘 -->
           <record-detail-panel title="绝缘" :bean-field-def="insulationFieldDef" :bean-data="insulation"
             :record-type="recordType" @onEditDone="onInsulationEditDone"></record-detail-panel>
+        </el-tab-pane>
+        <el-tab-pane label="温升">
+          <common-temp-rise-panel :workflow_id="workflow_id" :record-type="recordType" />
         </el-tab-pane>
         <el-tab-pane label="噪声">
           <!--噪声 -->
