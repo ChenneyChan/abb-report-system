@@ -28,3 +28,4 @@ release
 extraResources/templates
 extraResources/workflow-printer
 extraResources/siyuan_report
+*.sql
