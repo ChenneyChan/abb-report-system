@@ -1,16 +1,10 @@
 <template>
-    <div class="m-data-header" v-if="false">
+    <div class="m-data-header" v-if="true">
         <h2 style="width: 200px; display: inline-block">{{ title }}</h2>
         <div class="m-float-right">
-            <el-button-group>
-                <el-button v-if="!editable" type="warning" icon="Edit" @click="editable = !editable">
-                    打开编辑
-                </el-button>
-                <el-button v-if="editable" type="success" icon="More" @click="editable = !editable">
-                    编辑中
-                </el-button>
-                <el-button type="primary" icon="DocumentChecked" @click="submit">提交更新</el-button>
-            </el-button-group>
+            <el-button type="success" icon="Refresh" @click="refresh">
+                刷新数据
+            </el-button>
         </div>
     </div>
 
@@ -287,7 +281,11 @@ export default defineComponent({
             dialogShow.value = false
         }
 
-        return { title, formBox, editable, beanFieldDef, voltageCurrents, selectedVoltageCurrent, dialogShow, voltageCurrentRowDClock, submit, handleUpdate }
+        const refresh = () => {
+            updateData()
+        }
+
+        return { title, formBox, editable, beanFieldDef, voltageCurrents, selectedVoltageCurrent, dialogShow, voltageCurrentRowDClock, submit, handleUpdate, refresh }
     }
 })
 </script>

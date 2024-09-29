@@ -35,7 +35,8 @@
         <el-tab-pane label="外施耐压">
           <!--外施耐压 -->
           <record-detail-panel title="外施耐压" :bean-field-def="pressureFieldDef" :bean-data="pressure"
-            :record-type="recordType" @onEditDone="onPressureEditDone"></record-detail-panel>
+            :record-type="recordType" @onEditDone="onPressureEditDone"
+            @onRefresh="onPressureRefresh"></record-detail-panel>
         </el-tab-pane>
         <el-tab-pane label="空载损耗及空载电流">
           <voltage-current-panel :workflow_id="workflow_id" :record-type="recordType" testType="空载" />
@@ -49,12 +50,14 @@
         <el-tab-pane label="局部放电">
           <!--局放 -->
           <record-detail-panel title="局放" :bean-field-def="partialDischargeFieldDef" :bean-data="partialDischarge"
-            :record-type="recordType" @onEditDone="onPartialDischargeEditDone"></record-detail-panel>
+            :record-type="recordType" @onEditDone="onPartialDischargeEditDone"
+            @onRefresh="onPartialDischargeResfresh"></record-detail-panel>
         </el-tab-pane>
         <el-tab-pane label="绝缘电阻">
           <!--绝缘 -->
           <record-detail-panel title="绝缘" :bean-field-def="insulationFieldDef" :bean-data="insulation"
-            :record-type="recordType" @onEditDone="onInsulationEditDone"></record-detail-panel>
+            :record-type="recordType" @onEditDone="onInsulationEditDone"
+            @onRefresh="onInsulationRefresh"></record-detail-panel>
         </el-tab-pane>
         <el-tab-pane label="温升">
           <common-temp-rise-panel :workflow_id="workflow_id" :record-type="recordType" />
@@ -62,7 +65,7 @@
         <el-tab-pane label="噪声">
           <!--噪声 -->
           <record-detail-panel title="噪声" :bean-field-def="noiseFieldDef" :bean-data="noise" :record-type="recordType"
-            @onEditDone="onNoiseEditDone"></record-detail-panel>
+            @onEditDone="onNoiseEditDone" @onRefresh="onNoiseRefresh"></record-detail-panel>
         </el-tab-pane>
       </el-tabs>
     </div>
@@ -154,41 +157,7 @@ export default defineComponent({
       assignValueToReports(testingReports)
     }
 
-    onMounted(async () => {
-      workflow = store.getters.workflowForRecords as WorkflowDef
-      // console.log(`workflow: ${workflow}`)
-
-      recordTypeStr.value = workflow.WorkflowType
-      workflow_id.value = workflow.ID
-
-      // 局放 partialDischarge
-      try {
-        const partialDischarges = await PartialDischarge.getByWorkflowId(workflow.ID)
-        if (partialDischarges.length != 1) {
-          state.partialDischarge = new PartialDischargeDef()
-          state.partialDischarge.workflow_id = workflow.ID
-        } else state.partialDischarge = partialDischarges[0]
-      } catch (e) {
-        logger.error('partialDischarge ', e)
-        state.partialDischarge = new PartialDischargeDef()
-        state.partialDischarge.workflow_id = workflow.ID
-      }
-      state.partialDischargeFieldDef = PartialDischargeFieldsDef
-
-      // 噪声 noise
-      try {
-        const noises = await Noise.getByWorkflowId(workflow.ID)
-        if (noises.length != 1) {
-          state.noise = new NoiseDef()
-          state.noise.workflow_id = workflow.ID
-        } else state.noise = noises[0]
-      } catch (e) {
-        logger.error('noise ', e)
-        state.noise = new NoiseDef()
-        state.noise.workflow_id = workflow.ID
-      }
-      state.noiseFieldDef = NoiseFieldsDef
-
+    const updatePressure = async () => {
       // 耐压 pressure
       try {
         const pressures = await Pressure.getByWorkflowId(workflow.ID)
@@ -202,8 +171,24 @@ export default defineComponent({
         state.pressure.workflow_id = workflow.ID
       }
       state.pressureFieldDef = PressureFieldsDef
+    }
 
-      // 绝缘 insulation
+    const updatePartialDischarge = async () => {
+      try {
+        const partialDischarges = await PartialDischarge.getByWorkflowId(workflow.ID)
+        if (partialDischarges.length != 1) {
+          state.partialDischarge = new PartialDischargeDef()
+          state.partialDischarge.workflow_id = workflow.ID
+        } else state.partialDischarge = partialDischarges[0]
+      } catch (e) {
+        logger.error('partialDischarge ', e)
+        state.partialDischarge = new PartialDischargeDef()
+        state.partialDischarge.workflow_id = workflow.ID
+      }
+      state.partialDischargeFieldDef = PartialDischargeFieldsDef
+    }
+
+    const updateInsulation = async () => {
       try {
         const insulations = await Insulation.getByWorkflowId(workflow.ID)
         if (insulations.length != 1) {
@@ -216,6 +201,41 @@ export default defineComponent({
         state.insulation.workflow_id = workflow.ID
       }
       state.insulationFieldDef = InsulationFieldsDef
+    }
+
+    const updateNoise = async () => {
+      try {
+        const noises = await Noise.getByWorkflowId(workflow.ID)
+        if (noises.length != 1) {
+          state.noise = new NoiseDef()
+          state.noise.workflow_id = workflow.ID
+        } else state.noise = noises[0]
+      } catch (e) {
+        logger.error('noise ', e)
+        state.noise = new NoiseDef()
+        state.noise.workflow_id = workflow.ID
+      }
+      state.noiseFieldDef = NoiseFieldsDef
+    }
+
+    onMounted(async () => {
+      workflow = store.getters.workflowForRecords as WorkflowDef
+      // console.log(`workflow: ${workflow}`)
+
+      recordTypeStr.value = workflow.WorkflowType
+      workflow_id.value = workflow.ID
+
+      // 局放 partialDischarge
+      updatePartialDischarge()
+
+      // 噪声 noise
+      updateNoise()
+
+      // 耐压 pressure
+      updatePressure()
+
+      // 绝缘 insulation
+      updateInsulation()
 
       preProcess()
     })
@@ -253,6 +273,11 @@ export default defineComponent({
       }
     }
 
+    const onInsulationRefresh = async () => {
+      updateInsulation()
+      preProcess()
+    }
+
     const onPressureEditDone = async (value) => {
       state.pressure = value
       let update = true
@@ -269,6 +294,11 @@ export default defineComponent({
       } else {
         Pressure.insertDb(state.pressure, insertCallback)
       }
+    }
+
+    const onPressureRefresh = async () => {
+      updatePressure()
+      preProcess()
     }
 
     const onNoiseEditDone = async (value) => {
@@ -289,6 +319,11 @@ export default defineComponent({
       }
     }
 
+    const onNoiseRefresh = async () => {
+      updateNoise()
+      preProcess()
+    }
+
     const onPartialDischargeEditDone = async (value) => {
       state.partialDischarge = value
       let update = true
@@ -305,6 +340,11 @@ export default defineComponent({
       } else {
         PartialDischarge.insertDb(state.partialDischarge, insertCallback)
       }
+    }
+
+    const onPartialDischargeResfresh = async () => {
+      updatePartialDischarge()
+      preProcess()
     }
 
     const recordType = computed(() => {
@@ -402,9 +442,13 @@ export default defineComponent({
       genReport,
       genSound,
       onInsulationEditDone,
+      onInsulationRefresh,
       onPressureEditDone,
+      onPressureRefresh,
       onNoiseEditDone,
+      onNoiseRefresh,
       onPartialDischargeEditDone,
+      onPartialDischargeResfresh,
       title
     }
   }

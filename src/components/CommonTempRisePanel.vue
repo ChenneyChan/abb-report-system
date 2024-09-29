@@ -3,6 +3,9 @@
         <h2 style="width: 200px; display: inline-block">{{ title }}</h2>
         <div class="m-float-right">
             <el-button-group>
+                <el-button type="success" icon="Refresh" @click="refresh">
+                    刷新数据
+                </el-button>
                 <el-button v-if="!editable" type="warning" icon="Edit" @click="editable = !editable">
                     打开编辑
                 </el-button>
@@ -872,6 +875,13 @@ export default defineComponent({
             selectItems = val
         }
 
+        const refresh = () => {
+            updateCoolResistanceInfo()
+            updatePowerRecords()
+            updateResistanceRecords()
+            updateTempRiseCommonInfo()
+        }
+
         return {
             title, formBox, editable, beanFieldDef, recordData, workflow, tempRiseCoolResistancebeanFieldDef, tempRiseCoolResistance, currentTempRiseCommonInfo,
             testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions, isSanRaoZu, resistanceTitle,
@@ -879,7 +889,7 @@ export default defineComponent({
             resistanceRecordRowDialogVisible, selectedTempRiseResistanceRecord, resistanceData, tempRiseTestResistanceFieldDef, printing, fieldWidth, tempTestMode,
             tempRiseResistanceTester, tempRiseResistanceTestDate,
             exportRangeSelectDialogVisible, tempRiseResistanceStartTime, tempRiseResistanceTimeRanges, handleStartExport, handleExportResistanceData,
-            submit, testingKeyChange, timestampformatter, tempRiseRecordRowDClock, handleUpdateTempRiseRecord, handleUpdateTempRiseResistance,
+            submit, testingKeyChange, timestampformatter, tempRiseRecordRowDClock, handleUpdateTempRiseRecord, handleUpdateTempRiseResistance, refresh,
             tempRiseResistanceRowDClock, handleExportData, voltageTypeFormatter, handleDeleteSelectionVolvateCurrentInfo, handleVolvateCurrentInfoSelectionChange
         }
     }

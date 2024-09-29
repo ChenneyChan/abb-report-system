@@ -3,6 +3,9 @@
         <h2 style="width: 200px; display: inline-block">{{ title }}</h2>
         <div class="m-float-right">
             <el-button-group>
+                <el-button type="success" icon="Refresh" @click="refresh">
+                    刷新数据
+                </el-button>
                 <el-button v-if="!editable" type="warning" icon="Edit" @click="editable = !editable">
                     打开编辑
                 </el-button>
@@ -184,9 +187,13 @@ export default defineComponent({
             })
         }
 
+        const refresh = () => {
+            updateRecords()
+        }
+
         return {
             title, formBox, editable, beanFieldDef, recordData, dialogVisible, selectedRecord, firstTappingRecord,
-            submit, rowRecordRowDClock, handleUpdateRecord
+            submit, rowRecordRowDClock, handleUpdateRecord, refresh
         }
     }
 })
