@@ -200,22 +200,4 @@ export default defineComponent({
 </script>
 
 <style lang="scss">
-.form-item-font {
-    width: 100%;
-    font-weight: 700;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    margin-left: 10px;
-
-    &:hover {
-        overflow: auto;
-        text-overflow: clip;
-        white-space: break-spaces;
-    }
-}
-
-.m-data-header {
-    height: 80px;
-}
 </style>
