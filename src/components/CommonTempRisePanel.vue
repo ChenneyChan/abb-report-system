@@ -313,7 +313,7 @@
 <script lang="ts">
 import { ExperimentDataFieldDef, WorkflowDef } from '@renderer/types';
 import { computed, defineComponent, h, nextTick, onBeforeMount, onMounted, ref } from 'vue'
-import { CommonTempRiseConfigFieldsDef, CommonTempRiseConfig, CommonTempRiseConfigDef } from '@renderer/utils/bean/common-temp-rise-config';
+import { CommonTempRiseConfigFieldsDef, CommonTempRiseConfig, CommonTempRiseConfigDef, TempRiseTestingIndex } from '@renderer/utils/bean/common-temp-rise-config';
 import { CommonTempRiseTestRecord, CommonTempRiseTestRecordDef, CommonTempRiseTestRecordFieldsDef } from '@renderer/utils/bean/common-temp-rise-record';
 import { ElMessage, ElMessageBox, ElNotification, TableColumnCtx } from 'element-plus';
 import { getLogger } from '@renderer/utils/logger';
@@ -489,7 +489,7 @@ export default defineComponent({
             { value: 'AFWF' },
         ])
 
-        const testingIndexValue = ref(1)
+        const testingIndexValue = ref<number | null>(null)
         const testingIndexOptions = ref([
             { value: 1, label: 1 },
             { value: 2, label: 2 },
@@ -531,6 +531,20 @@ export default defineComponent({
         var tempRisePowerConfigRemark = ref<string>('')
         var tempRiseResistanceTester = ref<string>('')
         var tempRiseResistanceTestDate = ref<string>('')
+
+        const updateTestingIndexs = async () => {
+            logger.info(`updateTestingIndexs`)
+            testingIndexOptions.value = []
+            const testing_indexs = await CommonTempRiseConfig.getTestingIndexsByWorkflowId(workflow.value.ID)
+            if (testing_indexs == null || testing_indexs.length == 0) {
+                return
+            }
+            testing_indexs.forEach((v: TempRiseTestingIndex) => {
+                testingIndexOptions.value.push({ value: v.testing_index, label: v.testing_index })
+            })
+            testingIndexValue.value = testing_indexs[0].testing_index
+            logger.info(`testing_index count = ${testing_indexs.length}, selected testing_index = ${testingIndexValue.value}`)
+        }
 
         const updatePowerRecords = async () => {
             var _vs = await CommonTempRiseConfig.getByKey(workflow.value.ID, testingPhaseValue.value, testingStatusValue.value, testingIndexValue.value, coolingModeValue.value, 1)
@@ -624,7 +638,7 @@ export default defineComponent({
             }
         }
 
-        onBeforeMount(() => {
+        onBeforeMount(async () => {
             workflow.value = store.getters.workflowForRecords as WorkflowDef
             console.log('CommonTempRisePanel workflow_id = ' + workflow.value.ID)
             if (workflow.value != null) {
@@ -643,10 +657,11 @@ export default defineComponent({
                     },]
                 }
             }
-            updateCoolResistanceInfo()
-            updatePowerRecords()
-            updateResistanceRecords()
-            updateTempRiseCommonInfo()
+            await updateTestingIndexs()
+            await updateCoolResistanceInfo()
+            await updatePowerRecords()
+            await updateResistanceRecords()
+            await updateTempRiseCommonInfo()
         })
 
         onMounted(() => {
@@ -875,11 +890,12 @@ export default defineComponent({
             selectItems = val
         }
 
-        const refresh = () => {
-            updateCoolResistanceInfo()
-            updatePowerRecords()
-            updateResistanceRecords()
-            updateTempRiseCommonInfo()
+        const refresh = async () => {
+            await updateTestingIndexs()
+            await updateCoolResistanceInfo()
+            await updatePowerRecords()
+            await updateResistanceRecords()
+            await updateTempRiseCommonInfo()
         }
 
         return {
@@ -896,5 +912,4 @@ export default defineComponent({
 })
 </script>
 
-<style lang="scss">
-</style>
+<style lang="scss"></style>

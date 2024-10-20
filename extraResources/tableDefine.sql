@@ -385,7 +385,7 @@ CREATE TABLE IF NOT EXISTS `DCResistanceInfo` (
 
 CREATE TABLE IF NOT EXISTS `tempRiseCommonInfo` (
   `workflow_id` VARCHAR(16) NOT NULL,
-  `TestPhase` VARCHAR(8) NOT NULL,
+  `TestingPhase` VARCHAR(8) NOT NULL,
   `TestIndex` INT NOT NULL,
   `CoolingMode` VARCHAR(16) NOT NULL,
   `TempRiseTestingVoltage` FLOAT COMMENT '温升试验电压',
@@ -393,6 +393,6 @@ CREATE TABLE IF NOT EXISTS `tempRiseCommonInfo` (
   `TempRiseHVCorrectionFactor` FLOAT COMMENT '高压温升校正系数',
   `TempRiseLVCorrectionFactor` FLOAT COMMENT '低压温升校正系数',
   `TempRiseRelativeTo` VARCHAR(16) COMMENT '温升相对于',
-  PRIMARY KEY (`workflow_id`, `TestPhase`, `TestIndex`, `CoolingMode`),
+  PRIMARY KEY (`workflow_id`, `TestingPhase`, `TestIndex`, `CoolingMode`),
   FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
 )ENGINE=InnoDB DEFAULT CHARSET=utf8;

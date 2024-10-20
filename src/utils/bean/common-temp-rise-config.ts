@@ -88,4 +88,13 @@ export class CommonTempRiseConfig {
     return this.dbOp.query(`workflow_id = "${workflow_id}" AND testing_phase = "${testing_phase}" AND testing_status = "${testing_status}" ` +
       `AND testing_index = ${testing_index} AND cooling_mode = "${cooling_mode}" AND testing_mode = ${testing_mode}`)
   }
+
+  static getTestingIndexsByWorkflowId(id: string): Promise<TempRiseTestingIndex[]> {
+    const sql = `select DISTINCT testing_index from ${tableName} where workflow_id = "${id}" ORDER BY testing_index ASC;`
+    return CommonBeanDbOp.queryBySql(sql)
+  }
+}
+
+export class TempRiseTestingIndex {
+  testing_index: number
 }
