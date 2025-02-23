@@ -28,7 +28,13 @@
             :class="{ 'm-standard-record': field.is_standard, 'm-testing-record': !field.is_standard && !field.key }"
             :label="recordType === 1 ? field.routine_desc : recordType === 2 ? field.hv_spc_desc : field.dlv_desc"
             style="margin-bottom: 14px">
-            <el-input v-model="formData[field.name]" :disabled="field.key || field.parent_key" :readonly="!editable" />
+            <el-input v-model="formData[field.name]" :disabled="field.key || field.parent_key" :readonly="!editable"
+              v-if="field.is_selector != true" />
+            <el-select v-model="formData[field.name]" :disabled="field.key || field.parent_key" :readonly="!editable"
+              v-if="field.is_selector == true">
+              <el-option v-for="item in field.select_options" :key="item.value" :label="item.label"
+                :value="item.value" />
+            </el-select>
           </el-form-item>
         </el-col>
       </el-row>
@@ -92,5 +98,4 @@ export default defineComponent({
 })
 </script>
 
-<style lang="scss">
-</style>
+<style lang="scss"></style>

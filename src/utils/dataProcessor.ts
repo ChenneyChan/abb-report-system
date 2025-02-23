@@ -579,14 +579,16 @@ function assignInduction(induction: InductionDef, _workflow: WorkflowDef) {
   }
   induction.gyjl = 'PASS'
 }
-function assignPressure(pressure: PressureDef, workflow: WorkflowDef) {
+function assignPressure(pressure: PressureDef, workflow: WorkflowDef, isDataPreview: boolean) {
   if (pressure == null || workflow == null) {
     return
   }
   const standard = calculatePressureStandard(workflow.InsulationLevel)
-  pressure.nyjl1 = parseFloat(pressure.nyhl) >= parseFloat(standard.hv) ? 'PASS' : 'FAIL'
-  pressure.nyjl2 = parseFloat(pressure.nylh) >= parseFloat(standard.lv) ? 'PASS' : 'FAIL'
-  pressure.nyjl3 = parseFloat(pressure.nylh2) >= parseFloat(standard.lv2) ? 'PASS' : 'FAIL'
+  if (isDataPreview) {
+    pressure.nyjl1 = parseFloat(pressure.nyhl) >= parseFloat(standard.hv) ? 'PASS' : 'FAIL'
+    pressure.nyjl2 = parseFloat(pressure.nylh) >= parseFloat(standard.lv) ? 'PASS' : 'FAIL'
+    pressure.nyjl3 = parseFloat(pressure.nylh2) >= parseFloat(standard.lv2) ? 'PASS' : 'FAIL'
+  }
   pressure.nysj = '60'
 }
 function assignPartialDischarge(partialDischarge: PartialDischargeDef, workflow: WorkflowDef) {
@@ -622,14 +624,14 @@ function assignNoise(noise: NoiseDef, workflow: WorkflowDef) {
  * 做一些计算
  * @param report
  */
-export function assignValueToReports(report: TestingReports) {
+export function assignValueToReports(report: TestingReports, isDataPreview: boolean = true) {
   processIgnoreError(() => assignDCResistance(report.dcResistance, report.workflow))
   processIgnoreError(() => assignVoltageRatio(report.voltageRatio, report.workflow))
   processIgnoreError(() => assignLoad(report.load, report.dcResistance, report.workflow))
   processIgnoreError(() => assignNoLoad(report.noLoad, report.workflow))
   processIgnoreError(() => assignInsulation(report.insulation, report.dcResistance, report.workflow))
   processIgnoreError(() => assignInduction(report.induction, report.workflow))
-  processIgnoreError(() => assignPressure(report.pressure, report.workflow))
+  processIgnoreError(() => assignPressure(report.pressure, report.workflow, isDataPreview))
   processIgnoreError(() => assignPartialDischarge(report.partialDischarge, report.workflow))
   processIgnoreError(() => assignNoise(report.noise, report.workflow))
 }

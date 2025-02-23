@@ -154,7 +154,7 @@ export default defineComponent({
       testingReports.noise = state.noise
       testingReports.workflow = workflow
 
-      assignValueToReports(testingReports)
+      assignValueToReports(testingReports, false)
     }
 
     const updatePressure = async () => {

@@ -44,15 +44,26 @@ export const PressureFieldsDef: ExperimentDataFieldDef[] = [
     name: 'nyjl1',
     routine_desc: '高压_低压及地试验结论',
     hv_spc_desc: '高压_低压及地试验结论',
-    dlv_desc: '高压_低压1、低压2及地试验结论'
+    dlv_desc: '高压_低压1、低压2及地试验结论',
+    is_selector: true,
+    select_options: [{ label: '合格', value: 'PASS' }, { label: '不合格', value: 'FAIL' }]
   },
   {
     name: 'nyjl2',
     routine_desc: '低压_高压及地试验结论',
     hv_spc_desc: '低压_高压及地试验结论',
-    dlv_desc: '低压1_高压、低压2及地试验结论'
+    dlv_desc: '低压1_高压、低压2及地试验结论',
+    is_selector: true,
+    select_options: [{ label: '合格', value: 'PASS' }, { label: '不合格', value: 'FAIL' }]
   },
-  { name: 'nyjl3', routine_desc: 'none', hv_spc_desc: 'none', dlv_desc: '低压2_高压、低压1及地试验结论' }
+  {
+    name: 'nyjl3',
+    routine_desc: 'none',
+    hv_spc_desc: 'none',
+    dlv_desc: '低压2_高压、低压1及地试验结论',
+    is_selector: true,
+    select_options: [{ label: '合格', value: 'PASS' }, { label: '不合格', value: 'FAIL' }]
+  }
 ]
 
 /**

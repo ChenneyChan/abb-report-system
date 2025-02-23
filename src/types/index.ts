@@ -97,6 +97,11 @@ export class WorkflowDef {
   TempRiseRelativeTo = '' // 相对于
 }
 
+export class SelectOptions {
+  label: string
+  value: string
+}
+
 export class ExperimentDataFieldDef implements BeanFieldDef {
   name!: string // 字段名
   routine_desc!: string // 双绕组、水冷实验字段描述
@@ -107,6 +112,8 @@ export class ExperimentDataFieldDef implements BeanFieldDef {
   is_standard?: boolean // 是否标准值
   is_testing_value?: boolean // 是否测量值
   db_ignore?: boolean // 是否在数据库里忽略
+  is_selector?: boolean // 是否为选项参数
+  select_options?: SelectOptions[] // 选项
 }
 
 export const isValidKey = (x: object, k: string): k is keyof typeof x => {

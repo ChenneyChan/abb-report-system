@@ -49,7 +49,7 @@ export async function printWorkflow(workflow: WorkflowDef, callback: (success: b
     pressure: (pressures != null && pressures.length > 0) ? pressures[0] : null,
     voltageRatio: voltageRatio
   } as TestingReports
-  assignValueToReports(data)
+  assignValueToReports(data, false)
   ipcRenderer.send('m-event-print-workflow', JSON.stringify(data))
 }
 
