@@ -535,10 +535,33 @@ export default defineComponent({
         const updateTestingIndexs = async () => {
             logger.info(`updateTestingIndexs`)
             testingIndexOptions.value = []
-            const testing_indexs = await CommonTempRiseConfig.getTestingIndexsByWorkflowId(workflow.value.ID)
+            let testing_indexs = await CommonTempRiseConfig.getTestingIndexsByWorkflowId(workflow.value.ID)
             if (testing_indexs == null || testing_indexs.length == 0) {
                 return
             }
+
+            // 获取冷电阻的test_index
+            let tempRiseCoolTestIndexs: TempRiseTestingIndex[] = []
+            tempRiseCoolResistances.forEach(v => { tempRiseCoolTestIndexs.push({ testing_index: v.testing_index }) })
+
+            // 合并数组
+            const combined = [...testing_indexs, ...tempRiseCoolResistances];
+
+            // 使用 Set 进行去重（保留先出现的元素）
+            const seen = new Set<number>();
+            const unique: TempRiseTestingIndex[] = [];
+            for (const item of combined) {
+                if (!seen.has(item.testing_index)) {
+                    seen.add(item.testing_index);
+                    unique.push(item);
+                }
+            }
+
+            // 按 testing_index 升序排序
+            unique.sort((a, b) => a.testing_index - b.testing_index);
+
+            testing_indexs = unique;
+
             testing_indexs.forEach((v: TempRiseTestingIndex) => {
                 testingIndexOptions.value.push({ value: v.testing_index, label: v.testing_index })
             })
@@ -638,6 +661,18 @@ export default defineComponent({
             }
         }
 
+        let tempRiseCoolResistances: TempRiseCoolResistanceDef[] = [] //该workflow的所有冷电阻数据
+
+        // 获取全量的冷电阻数据
+        const getCoolResistanceInfoByWorkflow = async () => {
+            var _ts = await TempRiseCoolResistance.getByWorkflowId(workflow.value.ID)
+            if (_ts != null && _ts.length != 0) {
+                tempRiseCoolResistances = _ts
+            } else {
+                tempRiseCoolResistances = []
+            }
+        }
+
         onBeforeMount(async () => {
             workflow.value = store.getters.workflowForRecords as WorkflowDef
             console.log('CommonTempRisePanel workflow_id = ' + workflow.value.ID)
@@ -657,6 +692,7 @@ export default defineComponent({
                     },]
                 }
             }
+            await getCoolResistanceInfoByWorkflow()
             await updateTestingIndexs()
             await updateCoolResistanceInfo()
             await updatePowerRecords()
@@ -891,6 +927,7 @@ export default defineComponent({
         }
 
         const refresh = async () => {
+            await getCoolResistanceInfoByWorkflow()
             await updateTestingIndexs()
             await updateCoolResistanceInfo()
             await updatePowerRecords()
