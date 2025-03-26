@@ -25,6 +25,8 @@ release
 *.sln
 *.sw?
 
+extraResources-i
+
 extraResources/templates
 extraResources/workflow-printer
 extraResources/siyuan_report
