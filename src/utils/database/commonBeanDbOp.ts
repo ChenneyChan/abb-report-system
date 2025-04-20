@@ -203,8 +203,7 @@ class CommonBeanDbOp<T> {
       getConnectionAsync()
         .then((connection: PoolConnection) => {
           connection.query(
-            `DELETE FROM ${this.tableName} WHERE ${
-              keyValue == null ? conditionKey : '' + conditionKey + ' = ' + keyValue
+            `DELETE FROM ${this.tableName} WHERE ${keyValue == null ? conditionKey : '' + conditionKey + ' = ' + keyValue
             }`,
             (error: MysqlError | null, result: OkPacket) => {
               connection.release()
@@ -238,6 +237,30 @@ class CommonBeanDbOp<T> {
   public insert(beanItem, beanFieldDef: BeanFieldDef[]): Promise<OkPacket> {
     const beanFieldDefFiltered = beanFieldDef.filter((v) => v.db_ignore == null || !v.db_ignore)
     return this.updateInsert(beanItem, beanFieldDefFiltered, true)
+  }
+
+  public async withTransaction<R>(callback: (transaction: PoolConnection) => Promise<R>): Promise<R> {
+    const connection = await getConnectionAsync();
+    try {
+      await new Promise((resolve, reject) => {
+        connection.beginTransaction(err => err ? reject(err) : resolve(null));
+      });
+      
+      const result = await callback(connection);
+      
+      await new Promise((resolve, reject) => {
+        connection.commit(err => err ? reject(err) : resolve(null));
+      });
+      
+      return result;
+    } catch (error) {
+      await new Promise((resolve) => {
+        connection.rollback(() => resolve(null));
+      });
+      throw error;
+    } finally {
+      connection.release();
+    }
   }
 }
 
