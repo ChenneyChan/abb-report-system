@@ -1,85 +1,88 @@
-# Customer Meeting Brief - DTRS Integration
+﻿# Customer Meeting Brief - DTRS Data View Alignment
 
-Date: 2026-03-08  
+Date: 2026-03-10  
 Prepared by: Sute  
-Version: v1.0 (Pre-Meeting)
+Version: v2.0 (Scope-Confirmed)
 
 ## 1) Meeting Objective
 
-在一次会议内完成以下事项确认并形成可签字的结论：
+本次会议目标是冻结数据库侧交付口径，不再讨论第三系统建设：
 
-1. 明确 DTRS 集成模式（Pull / Push / Hybrid）
-2. 明确是否采用第三系统（Integration Gateway）
-3. 冻结首期数据范围、接口口径与验收标准
-4. 明确双方职责边界（Sute / HE / DTRS 团队）
+1. 冻结 DTRS 字段清单与字段别名映射（`SELECT ... AS ...`）。
+2. 冻结大 View 行粒度与多记录取值规则。
+3. 冻结格式规则（时间、空值、精度、单位）。
+4. 冻结验收样本与联调计划。
 
-## 2) Background (Current Situation)
+## 2) Confirmed Scope Baseline
 
-1. Sute 现有两套系统：采集测试系统（WPF）与数据管理报表系统（Electron）。
-2. HE 已规划 DMZ、数据库与 DTRS 集成基础条件。
-3. 当前建议采用受控数据接口，避免直接开放完整业务库。
+根据最新邮件与留言，本轮范围已确认：
 
-## 3) Decisions Needed Today
+1. 由 Sute 提供一个包含所需信息的大 View。
+2. 按 DTRS 要求使用字段别名输出。
+3. 主要是“把数据库对应数据给到 DTRS”，不涉及第三系统开发。
 
-1. 集成模式最终拍板：`DTRS 轮询拉取` 或 `Sute 主动推送`
-2. 架构拍板：`是否建设 Integration Gateway`
-3. 首期模块清单：workflow、温升、电阻、变比、功率等纳入范围
-4. 数据发布规则：何时可被 DTRS 消费（完成/审核后）
-5. 增量机制：`updated_at + data_version + status`（或替代方案）
-6. 验收指标：成功率、时延、对账一致率、补偿时限
+## 3) In Scope / Out of Scope
 
-## 4) Recommended Direction (Sute Proposal)
+### In Scope
 
-推荐：建设 DMZ 常驻的 `Integration Gateway`（轻量第三系统）
+1. 字段映射确认（源字段 -> DTRS 字段）。
+2. 大 View SQL 交付。
+3. 只读权限配置建议与授权脚本。
+4. 联调支持与测试记录。
 
-原因：
+### Out of Scope
 
-1. 统一处理幂等、重试、补偿、审计
-2. 解耦业务系统与 DTRS，降低后续变更风险
-3. 提升安全可控性（权限、白名单、审计）
+1. Integration Gateway / Outbox / 消息机制。
+2. 采集端或管理端应用开发。
+3. OT->IT 终端迁移与 DMZ 基础设施实施。
+4. DTRS 侧程序逻辑开发。
 
-备选：不做第三系统，由 DTRS 轮询受控视图（仅适合预算/周期受限场景）。
+## 4) Data Coverage Snapshot (from Excel)
 
-## 5) Commercial Snapshot (Draft)
+1. 涉及表：10 张（`Tran_Input`、`Tran_WBS`、`Tran_Induced`、`Tran_Separate`、`Tran_Iron`、`Tran_Load`、`Tran_Ratio`、`Tran_Resi`、`Tran_Temp1`、`Tran_Temp2`）。
+2. 表-字段对：194。
+3. 唯一字段名：153。
+4. 关键风险：重复字段名较多，必须做清晰别名映射。
 
-1. 方案 A（含第三系统）：约 `90 人天`，未税建议总额 `¥544,500`（含 10% 风险预备金）
-2. 方案 B（无第三系统）：约 `58 人天`，未税建议总额 `¥366,850`（含 15% 风险预备金）
+## 5) Decisions Needed in This Meeting
 
-说明：以上为草案，最终以冻结范围和接口契约为准。
+1. 行粒度：每个 `Tran_ID` 一行，还是允许多明细行。
+2. 多条记录处理：取最新 / 全量展开 / 聚合。
+3. 字段命名：是否 100% 按 DTRS 字段名。
+4. 时间/空值/精度/单位口径。
+5. 验收样本清单与通过标准。
 
-## 6) Proposed Agenda (60-90 mins)
+## 6) Proposed Agenda (45-60 mins)
 
-1. 10 min - 目标与现状对齐
-2. 20 min - 架构与集成模式决策（含第三系统）
-3. 20 min - 数据范围与接口口径确认
-4. 15 min - 责任边界、验收标准、里程碑
-5. 10 min - 风险与未决项归档，确认会后动作
+1. 10 min - 范围与边界复核（In/Out Scope）
+2. 20 min - 字段映射逐项确认（含 `AS` 命名）
+3. 15 min - 粒度与取值规则确认
+4. 10 min - 联调、验收、里程碑确认
 
-## 7) Inputs Required from HE / DTRS Team
+## 7) Commercial Snapshot (Current Draft)
 
-1. DTRS 接口方式与技术限制（API/DB）
-2. 字段字典与目标数据模型（v1）
-3. 网络与安全约束（端口、TLS、白名单、账号策略）
-4. UAT 环境与时间窗口
-5. 上线审批流程与回滚要求
+1. 单价：`¥5,500 / 人天`
+2. 工作量：`8-10 人天`
+3. 建议报价：`¥55,000`（未税）
+4. 风险预备金（10%）：`¥5,500`
+5. 建议总额（未税）：`¥60,500`
+6. 周期：`1.5-2 周`
 
-## 8) Expected Outputs (Meeting Deliverables)
+## 8) Expected Outputs
 
-1. 决策记录（架构与模式）  
-2. 接口契约 v1.0（字段、单位、时区、空值、状态）  
-3. RACI 责任矩阵（Sute/HE/DTRS）  
-4. 验收标准清单与里程碑计划  
-5. 商务边界与 CR（变更单）触发规则  
+1. 冻结版字段映射表（v1.0）。
+2. 冻结版大 View 规则（关联键、粒度、取值口径）。
+3. 联调与验收计划（时间窗口、责任人）。
+4. CR 触发规则（避免范围漂移）。
 
-## 9) Key Risks If Not Confirmed
+## 9) Risk Reminder
 
-1. 范围漂移导致报价失真与周期失控
-2. DTRS 口径不一致导致返工
-3. 安全审批未前置导致上线延期
+1. 字段口径未冻结会直接导致返工。
+2. 多明细规则未冻结会影响 SQL 设计方向。
+3. 若会议后新增“应用改造/网关”需求，应走 CR。
 
-## 10) Next Action Owner Matrix
+## 10) Action Owner Matrix
 
-1. Sute：提供接口映射草案、改造清单、实施计划（T+2 工作日）
-2. HE IT/OT：确认 DMZ 与账号权限策略（T+5 工作日）
-3. DTRS 团队：提供目标字段与接入规范（T+5 工作日）
-
+1. Sute：会后 2 个工作日内提交 SQL 初版与映射表。
+2. DTRS 团队：确认字段命名与样本核对结果。
+3. HE：协调只读账号、联调窗口与验收签字流程。
