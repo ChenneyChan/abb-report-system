@@ -218,11 +218,22 @@
                         <el-table-column prop="OutletAirTemperature2" label="2" :width="fieldWidth" />
                         <el-table-column prop="OutletAirTemperature3" label="3" :width="fieldWidth" />
                         <el-table-column prop="OutletAirTemperature4" label="4" :width="fieldWidth" />
+                        <el-table-column prop="OutletAirTemperature5" label="5" :width="fieldWidth"
+                            v-if="currentTempRiseCommonInfo.CoolingEquipment === 1" />
+                        <el-table-column prop="OutletAirTemperature6" label="6" :width="fieldWidth"
+                            v-if="currentTempRiseCommonInfo.CoolingEquipment === 1" />
+                        <el-table-column prop="OutletAirTemperature7" label="7" :width="fieldWidth"
+                            v-if="currentTempRiseCommonInfo.CoolingEquipment === 1" />
+                        <el-table-column prop="OutletAirTemperature8" label="8" :width="fieldWidth"
+                            v-if="currentTempRiseCommonInfo.CoolingEquipment === 1" />
                     </el-table-column>
-                    <el-table-column label="外循环内部环境温度（℃）" v-if="tempTestMode === 'AFWF'">
+                    <el-table-column label="外循环内部环境温度（℃）"
+                        v-if="tempTestMode === 'AFWF' && currentTempRiseCommonInfo.CoolingEquipment === 0">
                         <el-table-column prop="AmbientTemperature1" label="1" :width="fieldWidth" />
                         <el-table-column prop="AmbientTemperature2" label="2" :width="fieldWidth" />
                     </el-table-column>
+                    <el-table-column prop="AmbientTemperature1" label="外循环内部环境温度（℃）" :width="fieldWidth"
+                        v-else-if="tempTestMode === 'AFWF' && currentTempRiseCommonInfo.CoolingEquipment === 1" />
                     <el-table-column prop="WaterFlowRate" label="冷却液流量（m3/h）" :width="fieldWidth"
                         v-if="tempTestMode === 'AFWF'" />
                 </el-table>
