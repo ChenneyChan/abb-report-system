@@ -20,6 +20,7 @@ export class CommonTempRiseTestRecordDef {
   ic: number
   i3: number
   p3: number
+  fu: number
   AmbientATemperature: number
   AmbientBTemperature: number
   AmbientCTemperature: number
@@ -46,6 +47,10 @@ export class CommonTempRiseTestRecordDef {
   OutletAirTemperature2: number
   OutletAirTemperature3: number
   OutletAirTemperature4: number
+  OutletAirTemperature5: number
+  OutletAirTemperature6: number
+  OutletAirTemperature7: number
+  OutletAirTemperature8: number
   WaterFlowRate: number
   workflow_id: string
 }
@@ -67,6 +72,7 @@ export const CommonTempRiseTestRecordFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'ic', routine_desc: '电流C', hv_spc_desc: '电流C', dlv_desc: '电流C', key: false },
   { name: 'i3', routine_desc: '电流平均', hv_spc_desc: '电流平均', dlv_desc: '电压流均', key: false },
   { name: 'p3', routine_desc: '总损耗', hv_spc_desc: '总损耗', dlv_desc: '总损耗', key: false },
+  { name: 'fu', routine_desc: '频率', hv_spc_desc: '频率', dlv_desc: '频率', key: false },
 
   { name: 'WindingATemperature', routine_desc: '绕组温度A', hv_spc_desc: '绕组温度A', dlv_desc: '绕组温度A', key: false },
   { name: 'WindingBTemperature', routine_desc: '绕组温度B', hv_spc_desc: '绕组温度B', dlv_desc: '绕组温度B', key: false },
@@ -95,6 +101,10 @@ export const CommonTempRiseTestRecordFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'OutletAirTemperature2', routine_desc: '外循环出风口温度2', hv_spc_desc: '外循环出风口温度2', dlv_desc: '外循环出风口温度2', key: false },
   { name: 'OutletAirTemperature3', routine_desc: '外循环出风口温度3', hv_spc_desc: '外循环出风口温度3', dlv_desc: '外循环出风口温度3', key: false },
   { name: 'OutletAirTemperature4', routine_desc: '外循环出风口温度4', hv_spc_desc: '外循环出风口温度4', dlv_desc: '外循环出风口温度4', key: false },
+  { name: 'OutletAirTemperature5', routine_desc: '外循环出风口温度5', hv_spc_desc: '外循环出风口温度5', dlv_desc: '外循环出风口温度5', key: false },
+  { name: 'OutletAirTemperature6', routine_desc: '外循环出风口温度6', hv_spc_desc: '外循环出风口温度6', dlv_desc: '外循环出风口温度6', key: false },
+  { name: 'OutletAirTemperature7', routine_desc: '外循环出风口温度7', hv_spc_desc: '外循环出风口温度7', dlv_desc: '外循环出风口温度7', key: false },
+  { name: 'OutletAirTemperature8', routine_desc: '外循环出风口温度8', hv_spc_desc: '外循环出风口温度8', dlv_desc: '外循环出风口温度8', key: false },
   { name: 'WaterFlowRate', routine_desc: '冷却液流量', hv_spc_desc: '冷却液流量', dlv_desc: '冷却液流量', key: false },
   { name: 'workflow_id', routine_desc: 'none', hv_spc_desc: 'none', dlv_desc: 'none', key: false },
 ]

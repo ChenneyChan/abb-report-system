@@ -171,6 +171,7 @@
                     <el-table-column prop="i3" label="平均电流（A）" :width="fieldWidth"
                         v-if="tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR'" />
                     <el-table-column prop="p3" label="总损耗（W）" :width="fieldWidth" />
+                    <el-table-column prop="fu" label="频率（Hz）" :width="fieldWidth" />
                     <el-table-column label="绕组温度（℃）">
                         <el-table-column prop="WindingATemperature" label="A" :width="fieldWidth" />
                         <el-table-column prop="WindingBTemperature" label="B" :width="fieldWidth" />
@@ -536,8 +537,8 @@ export default defineComponent({
             logger.info(`updateTestingIndexs`)
             testingIndexOptions.value = []
             let testing_indexs = await CommonTempRiseConfig.getTestingIndexsByWorkflowId(workflow.value.ID)
-            if (testing_indexs == null || testing_indexs.length == 0) {
-                return
+            if (testing_indexs == null) {
+                testing_indexs = []
             }
 
             // 获取冷电阻的test_index
@@ -561,6 +562,12 @@ export default defineComponent({
             unique.sort((a, b) => a.testing_index - b.testing_index);
 
             testing_indexs = unique;
+
+            if (testing_indexs.length === 0) {
+                testingIndexValue.value = null
+                logger.info(`testing_index count = 0, no data`)
+                return
+            }
 
             testing_indexs.forEach((v: TempRiseTestingIndex) => {
                 testingIndexOptions.value.push({ value: v.testing_index, label: v.testing_index })
