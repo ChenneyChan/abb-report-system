@@ -36,6 +36,7 @@ export class TempRiseCommonInfoDef {
   TempRiseHVCorrectionFactor: number // 高压校正系数
   TempRiseLVCorrectionFactor: number // 低压校正系数
   TempRiseRelativeTo: string // 相对于
+  CoolingEquipment: number // 水冷设备，0-80kw 1-200kw
 }
 
 /**
@@ -52,6 +53,7 @@ export const TempRiseCommonInfoFieldsDef: ExperimentDataFieldDef[] = [
   { name: 'TempRiseHVCorrectionFactor', routine_desc: '高压校正系数', hv_spc_desc: '高压校正系数', dlv_desc: '高压校正系数', key: false },
   { name: 'TempRiseLVCorrectionFactor', routine_desc: '低压校正系数', hv_spc_desc: '低压校正系数', dlv_desc: '低压校正系数', key: false },
   { name: 'TempRiseRelativeTo', routine_desc: '相对于', hv_spc_desc: '相对于', dlv_desc: '相对于', key: false },
+  { name: 'CoolingEquipment', routine_desc: '水冷设备', hv_spc_desc: '水冷设备', dlv_desc: '水冷设备', key: false },
 ]
 
 /**

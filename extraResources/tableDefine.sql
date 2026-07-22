@@ -398,6 +398,7 @@ CREATE TABLE IF NOT EXISTS `tempRiseCommonInfo` (
   `TempRiseHVCorrectionFactor` FLOAT COMMENT '高压温升校正系数',
   `TempRiseLVCorrectionFactor` FLOAT COMMENT '低压温升校正系数',
   `TempRiseRelativeTo` VARCHAR(16) COMMENT '温升相对于',
+  `CoolingEquipment` INT NOT NULL DEFAULT 0 COMMENT '水冷设备，0-80kw 1-200kw',
   PRIMARY KEY (`workflow_id`, `TestingPhase`, `TestIndex`, `CoolingMode`),
   FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
 )ENGINE=InnoDB DEFAULT CHARSET=utf8;

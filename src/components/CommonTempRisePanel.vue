@@ -101,6 +101,16 @@
                         <el-input v-model="tempRiseResistanceTestDate" :disabled="false" :readonly="!editable" />
                     </el-form-item>
                 </el-col>
+                <el-col v-if="coolingModeValue === 'AFWF'" :span="12" :lg="8">
+                    <el-form-item :class="{ 'm-standard-record': false, 'm-testing-record': true }" label="水冷设备"
+                        style="margin-bottom: 14px">
+                        <el-select v-model="currentTempRiseCommonInfo.CoolingEquipment" :disabled="!editable"
+                            placeholder="请选择水冷设备" style="width: 100%">
+                            <el-option :value="0" label="80kW水冷" />
+                            <el-option :value="1" label="200kW水冷" />
+                        </el-select>
+                    </el-form-item>
+                </el-col>
             </el-row>
         </el-form>
         <el-divider />
@@ -664,6 +674,7 @@ export default defineComponent({
                 currentTempRiseCommonInfo.value.TestingPhase = testingPhaseValue.value
                 currentTempRiseCommonInfo.value.TestIndex = testingIndexValue.value
                 currentTempRiseCommonInfo.value.CoolingMode = coolingModeValue.value
+                currentTempRiseCommonInfo.value.CoolingEquipment = 0
                 isTempRiseCommonInfoFromDB = false
             }
         }
