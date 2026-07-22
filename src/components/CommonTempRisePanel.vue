@@ -182,19 +182,27 @@
                         v-if="tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR'" />
                     <el-table-column prop="p3" label="总损耗（W）" :width="fieldWidth" />
                     <el-table-column prop="fu" label="频率（Hz）" :width="fieldWidth" />
-                    <el-table-column label="绕组温度（℃）">
+                    <el-table-column label="温度通道（℃）" v-if="isNewDb">
+                        <el-table-column
+                            v-for="ch in channelDefs"
+                            :key="ch.roleKey"
+                            :prop="ch.roleKey"
+                            :label="ch.title || ch.roleName || ch.roleKey"
+                            :width="fieldWidth" />
+                    </el-table-column>
+                    <el-table-column label="绕组温度（℃）" v-if="!isNewDb">
                         <el-table-column prop="WindingATemperature" label="A" :width="fieldWidth" />
                         <el-table-column prop="WindingBTemperature" label="B" :width="fieldWidth" />
                         <el-table-column prop="WindingCTemperature" label="C" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column prop="CoreTemperature" label="铁心温度（℃）" :width="fieldWidth" />
-                    <el-table-column label="环境温度（℃）" v-if="tempTestMode === 'COMMON'">
+                    <el-table-column prop="CoreTemperature" label="铁心温度（℃）" :width="fieldWidth" v-if="!isNewDb" />
+                    <el-table-column label="环境温度（℃）" v-if="tempTestMode === 'COMMON' && !isNewDb">
                         <el-table-column prop="AmbientATemperature" label="A" :width="fieldWidth" />
                         <el-table-column prop="AmbientBTemperature" label="B" :width="fieldWidth" />
                         <el-table-column prop="AmbientCTemperature" label="C" :width="fieldWidth" />
                         <el-table-column prop="AmbientDTemperature" label="D" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column label="罩壳出风口温度（℃）" v-if="tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR'">
+                    <el-table-column label="罩壳出风口温度（℃）" v-if="(tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR') && !isNewDb">
                         <el-table-column prop="Outlet1" label="1" :width="fieldWidth" />
                         <el-table-column prop="Outlet2" label="2" :width="fieldWidth" />
                         <el-table-column prop="Outlet3" label="3" :width="fieldWidth" />
@@ -202,13 +210,13 @@
                         <el-table-column prop="Outlet5" label="5" :width="fieldWidth" />
                         <el-table-column prop="Outlet6" label="6" :width="fieldWidth" />
                     </el-table-column>
-                    <el-table-column label="罩壳进风口温度（℃）" v-if="tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR'">
+                    <el-table-column label="罩壳进风口温度（℃）" v-if="(tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR') && !isNewDb">
                         <el-table-column prop="Inlet1" label="1" :width="fieldWidth" />
                         <el-table-column prop="Inlet2" label="2" :width="fieldWidth" />
                         <el-table-column prop="Inlet3" label="3" :width="fieldWidth" />
                     </el-table-column>
                     <el-table-column prop="TopTemperature" label="罩壳顶部温度（℃）" :width="fieldWidth"
-                        v-if="tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR'" />
+                        v-if="(tempTestMode === 'AFWF' || tempTestMode === 'AF_AIR') && !isNewDb" />
                     <el-table-column label="冷却液进出口温度（℃）" v-if="tempTestMode === 'AFWF'">
                         <el-table-column prop="OutletWaterTemperature" label="出水" :width="fieldWidth" />
                         <el-table-column prop="InletWaterTemperature" label="回水" :width="fieldWidth" />
@@ -270,7 +278,7 @@
         <el-form label-position="right" label-width="120px" :model="selectedTempRisePowerRecord" class="m-font-default"
             size="default">
             <el-row :gutter="20">
-                <el-col v-for="(field, index) in tempRiseTestRecordFieldDef" v-show="(recordType === 1 && field.routine_desc !== 'none') ||
+                <el-col v-for="(field, index) in currentRecordFieldDef" v-show="(recordType === 1 && field.routine_desc !== 'none') ||
                     (recordType === 2 && field.hv_spc_desc !== 'none') ||
                     (recordType === 3 && field.dlv_desc !== 'none')
                     " :key="index" :span="12" :lg="8">
@@ -337,6 +345,8 @@ import { ExperimentDataFieldDef, WorkflowDef } from '@renderer/types';
 import { computed, defineComponent, h, nextTick, onBeforeMount, onMounted, ref } from 'vue'
 import { CommonTempRiseConfigFieldsDef, CommonTempRiseConfig, CommonTempRiseConfigDef, TempRiseTestingIndex } from '@renderer/utils/bean/common-temp-rise-config';
 import { CommonTempRiseTestRecord, CommonTempRiseTestRecordDef, CommonTempRiseTestRecordFieldsDef } from '@renderer/utils/bean/common-temp-rise-record';
+import { TempRiseTestRecord, TempRiseTestRecordDef } from '@renderer/utils/bean/temp-rise-test-record';
+import { TempRiseChannelDefinition, ChannelDef } from '@renderer/utils/bean/temp-rise-channel-definition';
 import { ElMessage, ElMessageBox, ElNotification, TableColumnCtx } from 'element-plus';
 import { getLogger } from '@renderer/utils/logger';
 import { useStore } from 'vuex';
@@ -476,8 +486,10 @@ export default defineComponent({
             return coolingModeValue.value === 'AFWF' ? 68 : 100
         })
 
-        const recordData = ref<CommonTempRiseTestRecordDef[]>([])
-        const resistanceData = ref<CommonTempRiseTestResistanceDef[]>([])
+        const recordData = ref<any[]>([])
+       const resistanceData = ref<CommonTempRiseTestResistanceDef[]>([])
+        const isNewDb = ref(false)
+        const channelDefs = ref<ChannelDef[]>([])
         var resistanceDataSource = null as (CommonTempRiseTestResistanceDef[] | null)
 
         const testingPhaseValue = ref('空载')
@@ -597,16 +609,71 @@ export default defineComponent({
             logger.info(`testing_index count = ${testing_indexs.length}, selected testing_index = ${testingIndexValue.value}`)
         }
 
-        const updatePowerRecords = async () => {
-            var _vs = await CommonTempRiseConfig.getByKey(workflow.value.ID, testingPhaseValue.value, testingStatusValue.value, testingIndexValue.value, coolingModeValue.value, 1)
+       const updatePowerRecords = async () => {
+           var _vs = await CommonTempRiseConfig.getByKey(workflow.value.ID, testingPhaseValue.value, testingStatusValue.value, testingIndexValue.value, coolingModeValue.value, 1)
             if (_vs == null || _vs.length == 0) {
                 recordData.value = null
                 currentTempRisePowerConfig = null
                 tempRisePowerConfigRemark.value = ''
+                isNewDb.value = false
+                channelDefs.value = []
             } else {
                 currentTempRisePowerConfig = _vs[0]
                 tempRisePowerConfigRemark.value = currentTempRisePowerConfig.remark
-                CommonTempRiseTestRecord.getById(_vs[0].ID).then((v) => {
+                await updatePowerRecordsNew(_vs[0].ID)
+            }
+        }
+        // 将新表记录归一化为表格可显示的行：固定列映射到老模板使用的 prop 名，动态温度通道从 temperatures JSON 展开
+        const normalizeNewRecord = (raw: TempRiseTestRecordDef): any => {
+            let temps: Record<string, number> = {}
+            try {
+                const parsed = JSON.parse(raw.temperatures)
+                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                    temps = parsed
+                }
+            } catch (e) {
+                // temperatures 解析失败按空通道处理
+            }
+            const row: any = {
+                ID: String(raw.id),
+                Timestamp: raw.timestamp,
+                ua: raw.ua,
+                ub: raw.ub,
+                uc: raw.uc,
+                u3: raw.u3,
+                ia: raw.ia,
+                ib: raw.ib,
+                ic: raw.ic,
+                i3: raw.i3,
+                p3: raw.p3,
+                fu: raw.fu,
+                OutletWaterTemperature: raw.outlet_water_temp,
+                InletWaterTemperature: raw.inlet_water_temp,
+                AmbientTemperature1: raw.ambient_temp_1,
+                AmbientTemperature2: raw.ambient_temp_2,
+                OutletAirTemperature1: raw.outlet_air_temp_1,
+                OutletAirTemperature2: raw.outlet_air_temp_2,
+                OutletAirTemperature3: raw.outlet_air_temp_3,
+                OutletAirTemperature4: raw.outlet_air_temp_4,
+                OutletAirTemperature5: raw.outlet_air_temp_5,
+                OutletAirTemperature6: raw.outlet_air_temp_6,
+                OutletAirTemperature7: raw.outlet_air_temp_7,
+                OutletAirTemperature8: raw.outlet_air_temp_8,
+                WaterFlowRate: raw.water_flow_rate,
+                _raw: raw,
+                _isNewDb: true,
+            }
+            Object.assign(row, temps)
+            return row
+        }
+
+        const updatePowerRecordsNew = async (configId: string) => {
+            // 检测该批次温升过程数据在新表(tempRiseTestRecord)还是老表(commonTempRiseTestRecord)
+            const hasNew = await TempRiseTestRecord.hasDataForTestInfoId(configId)
+            isNewDb.value = hasNew
+            if (!hasNew) {
+                channelDefs.value = []
+                CommonTempRiseTestRecord.getById(configId).then((v) => {
                     recordData.value = v
                     for (var item of recordData.value) {
                         if (item == null) {
@@ -615,6 +682,22 @@ export default defineComponent({
                         item.Timestamp = dateTimeFormat(item.Timestamp)
                     }
                 })
+                return
+            }
+            channelDefs.value = await TempRiseChannelDefinition.getChannelDefs(workflow.value.ID, coolingModeValue.value)
+            const rawRecords = await TempRiseTestRecord.getByTestInfoId(configId)
+            const rows = (rawRecords ?? []).slice()
+            rows.sort((a, b) => {
+                const ta = new Date(a.timestamp).getTime()
+                const tb = new Date(b.timestamp).getTime()
+                return ta - tb
+            })
+            recordData.value = rows.map((raw) => normalizeNewRecord(raw))
+            for (var item of recordData.value) {
+                if (item == null) {
+                    continue
+                }
+                item.Timestamp = dateTimeFormat(item.Timestamp)
             }
         }
 
@@ -742,10 +825,55 @@ export default defineComponent({
             })
         })
 
-        const selectedTempRisePowerRecord = ref<CommonTempRiseTestRecordDef>(new CommonTempRiseTestRecordDef())
-        const selectedTempRiseResistanceRecord = ref<CommonTempRiseTestResistanceDef>(new CommonTempRiseTestResistanceDef())
+        const selectedTempRisePowerRecord = ref<any>(new CommonTempRiseTestRecordDef())
+       const selectedTempRiseResistanceRecord = ref<CommonTempRiseTestResistanceDef>(new CommonTempRiseTestResistanceDef())
+        // 新表记录编辑弹窗使用的字段定义：固定列 + 动态温度通道
+        const newDbRecordFieldDefs = computed<ExperimentDataFieldDef[]>(() => {
+            const fixed: ExperimentDataFieldDef[] = [
+                { name: 'Timestamp', routine_desc: '时间戳', hv_spc_desc: '时间戳', dlv_desc: '时间戳', key: true },
+                { name: 'ua', routine_desc: '电压A', hv_spc_desc: '电压A', dlv_desc: '电压A', key: false },
+                { name: 'ub', routine_desc: '电压B', hv_spc_desc: '电压B', dlv_desc: '电压B', key: false },
+                { name: 'uc', routine_desc: '电压C', hv_spc_desc: '电压C', dlv_desc: '电压C', key: false },
+                { name: 'u3', routine_desc: '电压平均', hv_spc_desc: '电压平均', dlv_desc: '电压平均', key: false },
+                { name: 'ia', routine_desc: '电流A', hv_spc_desc: '电流A', dlv_desc: '电流A', key: false },
+                { name: 'ib', routine_desc: '电流B', hv_spc_desc: '电流B', dlv_desc: '电流B', key: false },
+                { name: 'ic', routine_desc: '电流C', hv_spc_desc: '电流C', dlv_desc: '电流C', key: false },
+                { name: 'i3', routine_desc: '电流平均', hv_spc_desc: '电流平均', dlv_desc: '电流平均', key: false },
+                { name: 'p3', routine_desc: '总损耗', hv_spc_desc: '总损耗', dlv_desc: '总损耗', key: false },
+                { name: 'fu', routine_desc: '频率', hv_spc_desc: '频率', dlv_desc: '频率', key: false },
+                { name: 'OutletWaterTemperature', routine_desc: '出水口温度', hv_spc_desc: '出水口温度', dlv_desc: '出水口温度', key: false },
+                { name: 'InletWaterTemperature', routine_desc: '进水口温度', hv_spc_desc: '进水口温度', dlv_desc: '进水口温度', key: false },
+                { name: 'AmbientTemperature1', routine_desc: '外循环环境温度1', hv_spc_desc: '外循环环境温度1', dlv_desc: '外循环环境温度1', key: false },
+                { name: 'AmbientTemperature2', routine_desc: '外循环环境温度2', hv_spc_desc: '外循环环境温度2', dlv_desc: '外循环环境温度2', key: false },
+                { name: 'OutletAirTemperature1', routine_desc: '外循环出风口温度1', hv_spc_desc: '外循环出风口温度1', dlv_desc: '外循环出风口温度1', key: false },
+                { name: 'OutletAirTemperature2', routine_desc: '外循环出风口温度2', hv_spc_desc: '外循环出风口温度2', dlv_desc: '外循环出风口温度2', key: false },
+                { name: 'OutletAirTemperature3', routine_desc: '外循环出风口温度3', hv_spc_desc: '外循环出风口温度3', dlv_desc: '外循环出风口温度3', key: false },
+                { name: 'OutletAirTemperature4', routine_desc: '外循环出风口温度4', hv_spc_desc: '外循环出风口温度4', dlv_desc: '外循环出风口温度4', key: false },
+                { name: 'OutletAirTemperature5', routine_desc: '外循环出风口温度5', hv_spc_desc: '外循环出风口温度5', dlv_desc: '外循环出风口温度5', key: false },
+                { name: 'OutletAirTemperature6', routine_desc: '外循环出风口温度6', hv_spc_desc: '外循环出风口温度6', dlv_desc: '外循环出风口温度6', key: false },
+                { name: 'OutletAirTemperature7', routine_desc: '外循环出风口温度7', hv_spc_desc: '外循环出风口温度7', dlv_desc: '外循环出风口温度7', key: false },
+                { name: 'OutletAirTemperature8', routine_desc: '外循环出风口温度8', hv_spc_desc: '外循环出风口温度8', dlv_desc: '外循环出风口温度8', key: false },
+                { name: 'WaterFlowRate', routine_desc: '冷却液流量', hv_spc_desc: '冷却液流量', dlv_desc: '冷却液流量', key: false },
+            ]
+            const dynamic: ExperimentDataFieldDef[] = channelDefs.value.map((c) => ({
+                name: c.roleKey,
+                routine_desc: c.title || c.roleName || c.roleKey,
+                hv_spc_desc: c.title || c.roleName || c.roleKey,
+                dlv_desc: c.title || c.roleName || c.roleKey,
+                key: false,
+            }))
+            return [...fixed, ...dynamic]
+        })
 
-        const tempRiseRecordRowDClock = (row: CommonTempRiseTestRecordDef) => {
+        const currentRecordFieldDef = computed<ExperimentDataFieldDef[]>(() => {
+            const sel = selectedTempRisePowerRecord.value as any
+            if (sel && sel._isNewDb) {
+                return newDbRecordFieldDefs.value
+            }
+            return tempRiseTestRecordFieldDef.value
+        })
+
+        const tempRiseRecordRowDClock = (row: any) => {
             logger.info(row)
             selectedTempRisePowerRecord.value = row
             powerRecordRowDialogVisible.value = true
@@ -758,10 +886,51 @@ export default defineComponent({
         }
 
         const handleUpdateTempRiseRecord = () => {
-            if (selectedTempRisePowerRecord.value == null) {
+            const row = selectedTempRisePowerRecord.value as any
+            if (row == null) {
                 return
             }
-            CommonTempRiseTestRecord.updateDb(selectedTempRisePowerRecord.value, (err: MysqlError | null, result?: OkPacket) => {
+            if (row._isNewDb) {
+                // 新表：回写固定列并重新序列化 temperatures JSON
+                const raw = { ...row._raw } as TempRiseTestRecordDef
+                raw.ua = row.ua
+                raw.ub = row.ub
+                raw.uc = row.uc
+                raw.u3 = row.u3
+                raw.ia = row.ia
+                raw.ib = row.ib
+                raw.ic = row.ic
+                raw.i3 = row.i3
+                raw.p3 = row.p3
+                raw.fu = row.fu
+                raw.outlet_water_temp = row.OutletWaterTemperature
+                raw.inlet_water_temp = row.InletWaterTemperature
+                raw.ambient_temp_1 = row.AmbientTemperature1
+                raw.ambient_temp_2 = row.AmbientTemperature2
+                raw.outlet_air_temp_1 = row.OutletAirTemperature1
+                raw.outlet_air_temp_2 = row.OutletAirTemperature2
+                raw.outlet_air_temp_3 = row.OutletAirTemperature3
+                raw.outlet_air_temp_4 = row.OutletAirTemperature4
+                raw.outlet_air_temp_5 = row.OutletAirTemperature5
+                raw.outlet_air_temp_6 = row.OutletAirTemperature6
+                raw.outlet_air_temp_7 = row.OutletAirTemperature7
+                raw.outlet_air_temp_8 = row.OutletAirTemperature8
+                raw.water_flow_rate = row.WaterFlowRate
+                const temps: Record<string, number> = {}
+                channelDefs.value.forEach((c) => { temps[c.roleKey] = row[c.roleKey] })
+                raw.temperatures = JSON.stringify(temps)
+                TempRiseTestRecord.updateDb(raw, (err: MysqlError | null, result?: OkPacket) => {
+                    if (err) {
+                        ElMessageBox.alert("数据刷新失败，请检查后重试" + err)
+                    } else {
+                        ElMessage.success({ message: '数据刷新成功' })
+                        powerRecordRowDialogVisible.value = false
+                        updatePowerRecords()
+                    }
+                })
+                return
+            }
+            CommonTempRiseTestRecord.updateDb(row, (err: MysqlError | null, result?: OkPacket) => {
                 if (err) {
                     ElMessageBox.alert("数据刷新失败，请检查后重试");
                 } else {
@@ -919,7 +1088,7 @@ export default defineComponent({
             exportCommTempRiseResisitance(data, () => { printing.value = false })
         }
 
-        var selectItems = [] as CommonTempRiseTestRecordDef[]
+        var selectItems = [] as any[]
 
         const handleDeleteSelectionVolvateCurrentInfo = () => {
             ElMessageBox({
@@ -936,10 +1105,15 @@ export default defineComponent({
             })
                 .then(() => {
                     let promises = []
-                    selectItems.forEach((item: CommonTempRiseTestRecordDef) => {
-                        let p = CommonTempRiseTestRecord.dbOp.remove(`id = "${item.ID}" AND timestamp = "${item.Timestamp}"`)
-                        promises.push(p)
-                    })
+                   selectItems.forEach((item: any) => {
+                       let p
+                       if (item._isNewDb) {
+                           p = TempRiseTestRecord.removeById(item._raw.id)
+                       } else {
+                           p = CommonTempRiseTestRecord.dbOp.remove(`id = "${item.ID}" AND timestamp = "${item.Timestamp}"`)
+                       }
+                       promises.push(p)
+                  })
 
                     Promise.all(promises).then(() => {
                         ElMessage.success('删除成功！')
@@ -951,7 +1125,7 @@ export default defineComponent({
                 })
         }
 
-        const handleVolvateCurrentInfoSelectionChange = (val: CommonTempRiseTestRecordDef[]) => {
+        const handleVolvateCurrentInfoSelectionChange = (val: any[]) => {
             selectItems = val
         }
 
@@ -967,8 +1141,9 @@ export default defineComponent({
         return {
             title, formBox, editable, beanFieldDef, recordData, workflow, tempRiseCoolResistancebeanFieldDef, tempRiseCoolResistance, currentTempRiseCommonInfo,
             testingPhaseValue, testingPhaseOptions, testingStatusValue, testingStatusOptions, testingIndexValue, testingIndexOptions, isSanRaoZu, resistanceTitle,
-            coolingModeValue, coolingModeOptions, powerRecordRowDialogVisible, selectedTempRisePowerRecord, tempRiseTestRecordFieldDef, tempRisePowerConfigRemark,
-            resistanceRecordRowDialogVisible, selectedTempRiseResistanceRecord, resistanceData, tempRiseTestResistanceFieldDef, printing, fieldWidth, tempTestMode,
+           coolingModeValue, coolingModeOptions, powerRecordRowDialogVisible, selectedTempRisePowerRecord, tempRiseTestRecordFieldDef, tempRisePowerConfigRemark,
+            isNewDb, channelDefs, currentRecordFieldDef,
+           resistanceRecordRowDialogVisible, selectedTempRiseResistanceRecord, resistanceData, tempRiseTestResistanceFieldDef, printing, fieldWidth, tempTestMode,
             tempRiseResistanceTester, tempRiseResistanceTestDate,
             exportRangeSelectDialogVisible, tempRiseResistanceStartTime, tempRiseResistanceTimeRanges, handleStartExport, handleExportResistanceData,
             submit, testingKeyChange, timestampformatter, tempRiseRecordRowDClock, handleUpdateTempRiseRecord, handleUpdateTempRiseResistance, refresh,
