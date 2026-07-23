@@ -671,9 +671,11 @@ export default defineComponent({
             // 检测该批次温升过程数据在新表(tempRiseTestRecord)还是老表(commonTempRiseTestRecord)
             const hasNew = await TempRiseTestRecord.hasDataForTestInfoId(configId)
             isNewDb.value = hasNew
+            logger.info(`[display] configId=${configId} cooling_mode=${coolingModeValue.value} phase=${testingPhaseValue.value} status=${testingStatusValue.value} index=${testingIndexValue.value} isNewDb=${hasNew}`)
             if (!hasNew) {
                 channelDefs.value = []
                 CommonTempRiseTestRecord.getById(configId).then((v) => {
+                    logger.info(`[display] 走老库 commonTempRiseTestRecord, 记录数=${v != null ? v.length : 0}`)
                     recordData.value = v
                     for (var item of recordData.value) {
                         if (item == null) {
@@ -685,7 +687,9 @@ export default defineComponent({
                 return
             }
             channelDefs.value = await TempRiseChannelDefinition.getChannelDefs(workflow.value.ID, coolingModeValue.value)
+            logger.info(`[display] 走新库 tempRiseTestRecord, 通道数=${channelDefs.value.length} 标题=${channelDefs.value.map((c) => c.title || c.roleKey).join('/')}`)
             const rawRecords = await TempRiseTestRecord.getByTestInfoId(configId)
+            logger.info(`[display] 新库记录数=${rawRecords != null ? rawRecords.length : 0}`)
             const rows = (rawRecords ?? []).slice()
             rows.sort((a, b) => {
                 const ta = new Date(a.timestamp).getTime()
@@ -1080,6 +1084,19 @@ export default defineComponent({
                     sanraozuNoEqualLowPowerCommonInfo = vs[0]
                 }
             }
+
+            // 导出数据来源判定日志：老库 commonTempRiseTestRecord vs 新库 tempRiseTestRecord
+            const _oldCount = testValues != null ? testValues.length : 0
+            logger.info(`[export] workflow=${workflow.value.ID} cooling_mode=${coolingModeValue.value} phase=${testingPhaseValue.value} status=${testingStatusValue.value} index=${testingIndexValue.value}`)
+            logger.info(`[export] 老库记录(commonTempRiseTestRecord) count=${_oldCount}`)
+            logger.info(`[export] 新库记录(tempRiseTestRecord) count=${testValuesNew.length}`)
+            if (testValuesNew.length > 0) {
+                logger.info(`[export] 新库通道定义: ${channelDefsByMode.map((m) => `${m.cooling_mode}(${m.defs.length}ch)`).join(', ')}`)
+                const _firstNew = testValuesNew[0]
+                logger.info(`[export] 新库首条 test_info_id=${_firstNew.test_info_id} timestamp=${_firstNew.timestamp} temperatures=${_firstNew.temperatures}`)
+            }
+            const _exportSource = testValuesNew.length > 0 ? (_oldCount > 0 ? 'NEW+OLD混合' : 'NEW新库') : (_oldCount > 0 ? 'OLD老库' : '空')
+            logger.info(`[export] 导出数据来源判定 => ${_exportSource}`)
 
             const data = {
                 workflow: workflow.value,
