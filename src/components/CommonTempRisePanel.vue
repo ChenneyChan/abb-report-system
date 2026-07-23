@@ -667,6 +667,99 @@ export default defineComponent({
             return row
         }
 
+        // 新库通道名称 → 老表固定列的映射别名（小写归一化匹配，匹配 title/roleName/roleKey 任一）
+        const legacyTempFieldAliases: { field: keyof CommonTempRiseTestRecordDef; aliases: string[] }[] = [
+            { field: 'WindingATemperature', aliases: ['线圈A', '绕组A', 'windinga', '线圈a', '绕组a'] },
+            { field: 'WindingBTemperature', aliases: ['线圈B', '绕组B', 'windingb', '线圈b', '绕组b'] },
+            { field: 'WindingCTemperature', aliases: ['线圈C', '绕组C', 'windingc', '线圈c', '绕组c'] },
+            { field: 'CoreTemperature', aliases: ['铁心', '铁芯', 'core'] },
+            { field: 'AmbientATemperature', aliases: ['环境温度1', '环境A', 'enva', '环境1', '环境a'] },
+            { field: 'AmbientBTemperature', aliases: ['环境温度2', '环境B', 'envb', '环境2', '环境b'] },
+            { field: 'AmbientCTemperature', aliases: ['环境温度3', '环境C', 'envc', '环境3', '环境c'] },
+            { field: 'AmbientDTemperature', aliases: ['环境温度4', '环境D', 'envd', '环境4', '环境d'] },
+            { field: 'Outlet1', aliases: ['出风口温度1', 'outlet1', '出风1', '罩壳出风口温度1'] },
+            { field: 'Outlet2', aliases: ['出风口温度2', 'outlet2', '出风2', '罩壳出风口温度2'] },
+            { field: 'Outlet3', aliases: ['出风口温度3', 'outlet3', '出风3', '罩壳出风口温度3'] },
+            { field: 'Outlet4', aliases: ['出风口温度4', 'outlet4', '出风4', '罩壳出风口温度4'] },
+            { field: 'Outlet5', aliases: ['出风口温度5', 'outlet5', '出风5', '罩壳出风口温度5'] },
+            { field: 'Outlet6', aliases: ['出风口温度6', 'outlet6', '出风6', '罩壳出风口温度6'] },
+            { field: 'Inlet1', aliases: ['进风口温度1', 'inlet1', '进风1', '罩壳进风口温度1'] },
+            { field: 'Inlet2', aliases: ['进风口温度2', 'inlet2', '进风2', '罩壳进风口温度2'] },
+            { field: 'Inlet3', aliases: ['进风口温度3', 'inlet3', '进风3', '罩壳进风口温度3'] },
+            { field: 'TopTemperature', aliases: ['壳内顶部温度', '顶部温度', 'toptemperature', 'top', '壳顶温度'] },
+        ]
+
+        // 将新库记录按通道名称映射为老表 CommonTempRiseTestRecordDef，供当前只支持老结构的打印端消费。
+        // 用户约定 线圈A/B/C、铁心、环境温度1..4 这 8 个通道一定存在；罩壳出/进风口、顶部若存在也一并映射。
+        const convertNewToLegacy = (raw: TempRiseTestRecordDef, defs: ChannelDef[]): CommonTempRiseTestRecordDef => {
+            let temps: Record<string, number> = {}
+            try {
+                const parsed = JSON.parse(raw.temperatures)
+                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                    temps = parsed
+                }
+            } catch (e) {
+                // temperatures 解析失败按空通道处理
+            }
+            const norm = (s: any) => String(s ?? '').trim().toLowerCase()
+            // 名称(归一化) -> roleKey 索引
+            const nameToKey = new Map<string, string>()
+            for (const d of defs) {
+                if (!d.roleKey) {
+                    continue
+                }
+                for (const name of [d.title, d.roleName, d.roleKey]) {
+                    const n = norm(name)
+                    if (n && !nameToKey.has(n)) {
+                        nameToKey.set(n, d.roleKey)
+                    }
+                }
+            }
+            const legacy = new CommonTempRiseTestRecordDef()
+            legacy.ID = String(raw.test_info_id ?? raw.id)
+            legacy.Timestamp = raw.timestamp
+            legacy.workflow_id = raw.workflow_id
+            // 电气固定列新老列名一致
+            legacy.ua = raw.ua
+            legacy.ub = raw.ub
+            legacy.uc = raw.uc
+            legacy.u3 = raw.u3
+            legacy.ia = raw.ia
+            legacy.ib = raw.ib
+            legacy.ic = raw.ic
+            legacy.i3 = raw.i3
+            legacy.p3 = raw.p3
+            legacy.fu = raw.fu
+            // 水冷固定列 snake_case -> PascalCase
+            legacy.OutletWaterTemperature = raw.outlet_water_temp
+            legacy.InletWaterTemperature = raw.inlet_water_temp
+            legacy.AmbientTemperature1 = raw.ambient_temp_1
+            legacy.AmbientTemperature2 = raw.ambient_temp_2
+            legacy.OutletAirTemperature1 = raw.outlet_air_temp_1
+            legacy.OutletAirTemperature2 = raw.outlet_air_temp_2
+            legacy.OutletAirTemperature3 = raw.outlet_air_temp_3
+            legacy.OutletAirTemperature4 = raw.outlet_air_temp_4
+            legacy.OutletAirTemperature5 = raw.outlet_air_temp_5
+            legacy.OutletAirTemperature6 = raw.outlet_air_temp_6
+            legacy.OutletAirTemperature7 = raw.outlet_air_temp_7
+            legacy.OutletAirTemperature8 = raw.outlet_air_temp_8
+            legacy.WaterFlowRate = raw.water_flow_rate
+            // 动态温度通道按名称匹配映射到老表固定列
+            const legacyAny: any = legacy
+            for (const target of legacyTempFieldAliases) {
+                let value: number = null
+                for (const alias of target.aliases) {
+                    const key = nameToKey.get(norm(alias))
+                    if (key != null && temps[key] != null) {
+                        value = temps[key]
+                        break
+                    }
+                }
+                legacyAny[target.field] = value
+            }
+            return legacy
+        }
+
         const updatePowerRecordsNew = async (configId: string) => {
             // 检测该批次温升过程数据在新表(tempRiseTestRecord)还是老表(commonTempRiseTestRecord)
             const hasNew = await TempRiseTestRecord.hasDataForTestInfoId(configId)
@@ -1098,6 +1191,22 @@ export default defineComponent({
             const _exportSource = testValuesNew.length > 0 ? (_oldCount > 0 ? 'NEW+OLD混合' : 'NEW新库') : (_oldCount > 0 ? 'OLD老库' : '空')
             logger.info(`[export] 导出数据来源判定 => ${_exportSource}`)
 
+            // 新库记录按通道名称映射为老结构，并入老库记录，供当前只支持老结构的打印端消费。
+            // 用户约定 线圈A/B/C、铁心、环境温度1..4 这 8 个通道一定存在；罩壳出/进风口、顶部若存在也一并映射。
+            var legacyFromNew: CommonTempRiseTestRecordDef[] = []
+            if (testValuesNew.length > 0) {
+                const configById = new Map((configs ?? []).map((c) => [c.ID, c]))
+                const defsByMode = new Map(channelDefsByMode.map((m) => [m.cooling_mode, m.defs]))
+                for (const rec of testValuesNew) {
+                    const cfg = configById.get(rec.test_info_id)
+                    const mode = cfg != null ? cfg.cooling_mode : null
+                    const defs = mode != null ? (defsByMode.get(mode) ?? []) : []
+                    legacyFromNew.push(convertNewToLegacy(rec, defs))
+                }
+                logger.info(`[export] 新库->老结构转换记录 count=${legacyFromNew.length}`)
+            }
+            const legacyRecords = [...(testValues ?? []), ...legacyFromNew]
+
             const data = {
                 workflow: workflow.value,
                 currentTempRiseResistanceConfig: currentTempRiseResistanceConfig,
@@ -1105,7 +1214,7 @@ export default defineComponent({
                 currentTempRiseCommonInfo: currentTempRiseCommonInfo.value,
                 sanraozuNoEqualLowPowerCommonInfo: sanraozuNoEqualLowPowerCommonInfo,
                 tempRiseResistanceTestConfigs: configs,
-                tempRiseResistanceTestRecords: testValues,
+                tempRiseResistanceTestRecords: legacyRecords,
                 coolResistance: tempRiseCoolResistance.value,
                 tempRiseTestResistances: tempRiseTestResistances,
                 resistanceStartTime: tempRiseResistanceStartTime.value,
