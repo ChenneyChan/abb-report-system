@@ -402,3 +402,48 @@ CREATE TABLE IF NOT EXISTS `tempRiseCommonInfo` (
   PRIMARY KEY (`workflow_id`, `TestingPhase`, `TestIndex`, `CoolingMode`),
   FOREIGN KEY (`workflow_id`) REFERENCES `workflow`(`id`) on update cascade on delete cascade
 )ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE IF NOT EXISTS tempRiseChannelDefinition (
+    id           BIGINT PRIMARY KEY AUTO_INCREMENT,
+    workflow_id  VARCHAR(128) NOT NULL COMMENT '产品工作令号',
+    cooling_mode VARCHAR(32)  NOT NULL COMMENT '冷却方式: AF / AF+ / AFWF',
+    channel_defs JSON         NOT NULL COMMENT '通道定义JSON数组',
+    updated_at   DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uk_workflow_cooling (workflow_id, cooling_mode)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='温升测试通道定义表';
+
+CREATE TABLE IF NOT EXISTS tempRiseTestRecord (
+    id                    BIGINT PRIMARY KEY AUTO_INCREMENT,
+    test_info_id          VARCHAR(36)  NOT NULL COMMENT '关联 commonTempRiseConfigRecord.ID',
+    workflow_id           VARCHAR(128) NOT NULL COMMENT '产品工作令号',
+    timestamp             DATETIME     NOT NULL COMMENT '采集时间点',
+    -- 固定字段: 电压/电流/功率/频率
+    ua FLOAT DEFAULT NULL COMMENT 'A相电压(V)',
+    ub FLOAT DEFAULT NULL COMMENT 'B相电压(V)',
+    uc FLOAT DEFAULT NULL COMMENT 'C相电压(V)',
+    u3 FLOAT DEFAULT NULL COMMENT '三相平均电压(V)',
+    ia FLOAT DEFAULT NULL COMMENT 'A相电流(A)',
+    ib FLOAT DEFAULT NULL COMMENT 'B相电流(A)',
+    ic FLOAT DEFAULT NULL COMMENT 'C相电流(A)',
+    i3 FLOAT DEFAULT NULL COMMENT '三相平均电流(A)',
+    p3 FLOAT DEFAULT NULL COMMENT '三相总有功功率(kW)',
+    fu FLOAT DEFAULT NULL COMMENT '频率(Hz)',
+    -- 动态字段: 用户自定义温度通道
+    temperatures          JSON         NOT NULL COMMENT '温度通道值',
+    -- 固定字段: 水冷设备 (仅 AFWF 模式有值)
+    outlet_water_temp     FLOAT DEFAULT NULL COMMENT '出水口温度(℃)',
+    inlet_water_temp      FLOAT DEFAULT NULL COMMENT '回水口温度(℃)',
+    ambient_temp_1        FLOAT DEFAULT NULL COMMENT '环境温度1(℃)',
+    ambient_temp_2        FLOAT DEFAULT NULL COMMENT '环境温度2(℃)',
+    outlet_air_temp_1     FLOAT DEFAULT NULL COMMENT '出风口温度1(℃)',
+    outlet_air_temp_2     FLOAT DEFAULT NULL COMMENT '出风口温度2(℃)',
+    outlet_air_temp_3     FLOAT DEFAULT NULL COMMENT '出风口温度3(℃)',
+    outlet_air_temp_4     FLOAT DEFAULT NULL COMMENT '出风口温度4(℃)',
+    outlet_air_temp_5     FLOAT DEFAULT NULL COMMENT '出风口温度5(℃)',
+    outlet_air_temp_6     FLOAT DEFAULT NULL COMMENT '出风口温度6(℃)',
+    outlet_air_temp_7     FLOAT DEFAULT NULL COMMENT '出风口温度7(℃)',
+    outlet_air_temp_8     FLOAT DEFAULT NULL COMMENT '出风口温度8(℃)',
+    water_flow_rate       FLOAT DEFAULT NULL COMMENT '水流量(m³/h)',
+    INDEX idx_workflow_time (workflow_id, timestamp),
+    INDEX idx_test_info (test_info_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='温升测试数据记录表';

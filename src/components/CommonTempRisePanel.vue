@@ -1034,6 +1034,33 @@ export default defineComponent({
             if (testValues != null) {
                 testValues.forEach(v => v.Timestamp = dateTimeFormat(v.Timestamp))
             }
+            // 新库批次过程数据：新老共存时各自独立读取，打印端按 test_info_id/cooling_mode 自行解析。
+            // 打印端暂未支持新结构，新库工作令导出过程数据为空属预期，待打印程序升级后再消费。
+            var testValuesNew: TempRiseTestRecordDef[] = []
+            try {
+                const _newRows = await TempRiseTestRecord.getByWorkflowId(workflow.value.ID)
+                if (_newRows != null) {
+                    testValuesNew = _newRows.map((r) => ({ ...r, timestamp: dateTimeFormat(r.timestamp) }))
+                }
+            } catch (e) {
+                logger.error('load tempRiseTestRecord for export failed', e)
+            }
+            // 通道定义按冷却方式去重加载，供打印端解析新库 temperatures JSON 的 key
+            var channelDefsByMode: { cooling_mode: string; defs: ChannelDef[] }[] = []
+            if (testValuesNew.length > 0 && configs != null) {
+                const seen = new Set<string>()
+                for (const cfg of configs) {
+                    const mode = cfg.cooling_mode
+                    if (!mode || seen.has(mode)) {
+                        continue
+                    }
+                    seen.add(mode)
+                    const defs = await TempRiseChannelDefinition.getChannelDefs(workflow.value.ID, mode)
+                    if (defs.length > 0) {
+                        channelDefsByMode.push({ cooling_mode: mode, defs })
+                    }
+                }
+            }
             var tempRiseTestResistances = await CommonTempRiseTestResistance.getByWorkflowId(workflow.value.ID)
             var powerConfig = currentTempRisePowerConfig
             if (powerConfig == null) {
@@ -1065,6 +1092,8 @@ export default defineComponent({
                 coolResistance: tempRiseCoolResistance.value,
                 tempRiseTestResistances: tempRiseTestResistances,
                 resistanceStartTime: tempRiseResistanceStartTime.value,
+                tempRiseTestRecordsNew: testValuesNew,
+                tempRiseChannelDefs: channelDefsByMode,
             } as CommTempRiseReport
             exportCommTempRise(data, () => { printing.value = false })
         }

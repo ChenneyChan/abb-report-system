@@ -13,6 +13,8 @@ import { CommonTempRiseTestRecordDef } from '@renderer/utils/bean/common-temp-ri
 import { TempRiseCoolResistanceDef } from '@renderer/utils/bean/temp-rise-cool-resistance'
 import { CommonTempRiseTestResistanceDef } from '@renderer/utils/bean/common-temp-rise-resistance'
 import { TempRiseCommonInfoDef } from '@renderer/utils/bean/temp-rise-common-info'
+import { TempRiseTestRecordDef } from '@renderer/utils/bean/temp-rise-test-record'
+import { ChannelDef } from '@renderer/utils/bean/temp-rise-channel-definition'
 
 export interface ReportEventData {
   template: string
@@ -83,8 +85,15 @@ export interface CommTempRiseReport {
   sanraozuNoEqualLowPowerCommonInfo: TempRiseCommonInfoDef
   currentTempRiseResistanceConfig: CommonTempRiseConfigDef
   tempRiseResistanceTestConfigs: CommonTempRiseConfigDef[]
+  // 老库批次的温升过程数据（老表固定列结构），当前打印端仅支持此结构
   tempRiseResistanceTestRecords: CommonTempRiseTestRecordDef[]
   tempRiseTestResistances: CommonTempRiseTestResistanceDef[]
   coolResistance: TempRiseCoolResistanceDef
   resistanceStartTime: string
+  // 新库批次的温升过程数据（tempRiseTestRecord 原始结构，temperatures 为 JSON 字符串）。
+  // 打印端尚未支持，待打印程序增加新数据格式支持后消费：按 test_info_id 关联 config 取
+  // cooling_mode，再按 cooling_mode 查 tempRiseChannelDefs 取通道定义，解析 temperatures JSON。
+  tempRiseTestRecordsNew?: TempRiseTestRecordDef[]
+  // 按冷却方式分组的温度通道定义，供打印端解析新库 temperatures JSON 的 key
+  tempRiseChannelDefs?: { cooling_mode: string; defs: ChannelDef[] }[]
 }
