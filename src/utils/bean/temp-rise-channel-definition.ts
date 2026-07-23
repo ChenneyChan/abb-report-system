@@ -7,11 +7,11 @@ const tableName = 'tempRiseChannelDefinition'
 
 /** 单个温度通道定义 */
 export interface ChannelDef {
-  index: number
-  roleKey: string
-  roleName: string
-  title: string
-  probe: string
+ index: number
+ roleKey: string
+ roleName: string
+ title: string
+ probe: string
 }
 
 /** 通道定义表数据结构 */
@@ -35,6 +35,8 @@ export class TempRiseChannelDefinition {
   static dbOp = new CommonBeanDbOp<TempRiseChannelDefinitionDef>(tableName)
 
   // 获取指定工作令与冷却方式的通道定义列表（解析 JSON）
+  // 采集系统写入的 channel_defs 为 PascalCase（RoleKey/Title/RoleName/Probe/IsActive/RowIndex），
+  // 这里归一化为代码使用的 camelCase ChannelDef，过滤 IsActive=false 的未启用通道，按 RowIndex/index 升序。
   static async getChannelDefs(workflow_id: string, cooling_mode: string): Promise<ChannelDef[]> {
     let rows: TempRiseChannelDefinitionDef[] = []
     try {
@@ -48,7 +50,23 @@ export class TempRiseChannelDefinition {
     }
     try {
       const defs = JSON.parse(rows[0].channel_defs)
-      return Array.isArray(defs) ? defs : []
+      if (!Array.isArray(defs)) {
+        return []
+      }
+      return defs
+        .map((d: any) => {
+          const isActive = d.IsActive ?? d.isActive
+          return {
+            index: d.index ?? d.RowIndex ?? 0,
+            roleKey: d.roleKey ?? d.RoleKey ?? '',
+            roleName: d.roleName ?? d.RoleName ?? '',
+            title: d.title ?? d.Title ?? '',
+            probe: d.probe ?? d.Probe ?? '',
+            isActive,
+          } as ChannelDef & { isActive?: boolean }
+        })
+        .filter((d) => d.isActive !== false)
+        .sort((a, b) => a.index - b.index)
     } catch (e) {
       console.error('parse channel_defs failed', e)
       return []
